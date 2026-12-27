@@ -1,0 +1,367 @@
+{
+ "bijgewerkt": "2026-12-27",
+ "reeks": "2e Klasse Hasselt",
+ "matchen": [
+  [
+   "2026-09-05",
+   "21.00",
+   "Yung Boys Hasselt",
+   0,
+   "Elckerlyc Hasselt",
+   7,
+   6
+  ],
+  [
+   "2026-09-26",
+   "20.00",
+   "FC MWFW",
+   1,
+   "Elckerlyc Hasselt",
+   5,
+   6
+  ],
+  [
+   "2026-10-24",
+   "20.00",
+   "De Wafels",
+   1,
+   "Elckerlyc Hasselt",
+   4,
+   8
+  ],
+  [
+   "2026-11-07",
+   "20.00",
+   "FC Qui Est Là",
+   1,
+   "Elckerlyc Hasselt",
+   9,
+   6
+  ],
+  [
+   "2026-11-12",
+   "19.00",
+   "FC MWFW",
+   0,
+   "Herkules Herk-de-Stad",
+   0,
+   5
+  ],
+  [
+   "2026-11-24",
+   "21.30",
+   "Atlético Spanza",
+   0,
+   "Kindsheid Jesu Hasselt",
+   2,
+   11
+  ],
+  [
+   "2026-12-07",
+   "21.30",
+   "FC Bijeenraapsel",
+   0,
+   "Kindsheid Jesu Hasselt",
+   8,
+   6
+  ],
+  [
+   "2026-12-19",
+   "20.00",
+   "Yung Boys Hasselt",
+   1,
+   "Elckerlyc Hasselt",
+   7,
+   4
+  ],
+  [
+   "2026-12-26",
+   "20.00",
+   "FC Diepintglas",
+   1,
+   "Elckerlyc Hasselt",
+   3,
+   8
+  ],
+  [
+   "2027-01-02",
+   "20.00",
+   "Los Diablos",
+   1,
+   "Elckerlyc Hasselt"
+  ],
+  [
+   "2027-01-30",
+   "20.00",
+   "Pilzen United",
+   1,
+   "Elckerlyc Hasselt"
+  ],
+  [
+   "2027-02-12",
+   "22.00",
+   "De Wafels",
+   0,
+   "Kindsheid Jesu Hasselt"
+  ],
+  [
+   "2027-02-19",
+   "20.00",
+   "Pilzen United",
+   0,
+   "Sporthal Kuringen"
+  ],
+  [
+   "2027-03-06",
+   "20.00",
+   "Atlético Spanza",
+   1,
+   "Elckerlyc Hasselt"
+  ],
+  [
+   "2027-03-24",
+   "20.00",
+   "Sporting Erma",
+   0,
+   "Elckerlyc Hasselt"
+  ],
+  [
+   "2027-04-03",
+   "20.00",
+   "Rapid Schulen",
+   1,
+   "Elckerlyc Hasselt"
+  ],
+  [
+   "2027-04-12",
+   "20.00",
+   "FC Qui Est Là",
+   0,
+   "Kneipp Bokrijk"
+  ],
+  [
+   "2027-04-21",
+   "22.00",
+   "Rapid Schulen",
+   0,
+   "Herkules Herk-de-Stad"
+  ],
+  [
+   "2027-04-30",
+   "21.30",
+   "Los Diablos",
+   0,
+   "De Raes Heers"
+  ],
+  [
+   "2027-05-08",
+   "20.00",
+   "Derde Helft FC'",
+   1,
+   "Elckerlyc Hasselt"
+  ]
+ ],
+ "zonderDatum": [
+  [
+   "FC Bijeenraapsel",
+   1
+  ],
+  [
+   "Sporting Erma",
+   1
+  ],
+  [
+   "FC Diepintglas",
+   0
+  ],
+  [
+   "Derde Helft FC'",
+   0
+  ]
+ ],
+ "stand": [
+  [
+   "FC Qui Est Là",
+   10,
+   21,
+   24
+  ],
+  [
+   "FC Diepintglas",
+   9,
+   18,
+   16
+  ],
+  [
+   "Pilzen United",
+   7,
+   15,
+   16
+  ],
+  [
+   "Los Diablos",
+   10,
+   -6,
+   13
+  ],
+  [
+   "Sporting Erma",
+   8,
+   -7,
+   12
+  ],
+  [
+   "Moos Herk FC",
+   9,
+   -15,
+   12
+  ],
+  [
+   "De Wafels",
+   7,
+   4,
+   12
+  ],
+  [
+   "FC MWFW",
+   8,
+   4,
+   10
+  ],
+  [
+   "Rapid Schulen",
+   9,
+   -4,
+   10
+  ],
+  [
+   "Atlético Spanza",
+   7,
+   6,
+   9
+  ],
+  [
+   "FC Bijeenraapsel",
+   8,
+   -18,
+   7
+  ],
+  [
+   "Yung Boys Hasselt",
+   8,
+   -18,
+   4
+  ],
+  [
+   "Derde Helft FC'",
+   0,
+   0,
+   0
+  ]
+ ],
+ "spelers": [
+  [
+   1,
+   "Devon Snoeckx",
+   5,
+   1,
+   3
+  ],
+  [
+   2,
+   "Rob Vanbockryck",
+   5,
+   2,
+   3
+  ],
+  [
+   6,
+   "Arnoud Bollen",
+   6,
+   1,
+   1
+  ],
+  [
+   7,
+   "Adrian Koruk",
+   5,
+   6,
+   7
+  ],
+  [
+   8,
+   "Lars Ponet",
+   0,
+   0,
+   0
+  ],
+  [
+   9,
+   "Maxime Menten",
+   7,
+   0,
+   0
+  ],
+  [
+   10,
+   "Pieter Neven",
+   7,
+   19,
+   7
+  ],
+  [
+   11,
+   "Adem Koruk",
+   7,
+   2,
+   4
+  ],
+  [
+   14,
+   "Staf Stiers",
+   2,
+   6,
+   2
+  ],
+  [
+   15,
+   "Thibe Claessen",
+   4,
+   2,
+   1
+  ],
+  [
+   17,
+   "Arthur Briers",
+   6,
+   1,
+   9
+  ],
+  [
+   20,
+   "Kamiel Smets",
+   4,
+   1,
+   2
+  ],
+  [
+   21,
+   "Rien Biesmans",
+   5,
+   2,
+   1
+  ]
+ ],
+ "palmares": [
+  [
+   "2024-2025",
+   "4e Klasse B Hasselt",
+   3
+  ],
+  [
+   "2025-2026",
+   "3e Klasse Hasselt",
+   1
+  ]
+ ]
+}
