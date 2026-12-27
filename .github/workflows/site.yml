@@ -20,6 +20,17 @@ jobs:
       url: ${{ steps.online.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Site uitpakken uit de zip (alleen de eerste keer)
+        run: |
+          if [ ! -f site/index.html ]; then
+            unzip -qo Moos_Herk_FC_automatische_site.zip 'site/*'
+            git config user.name "Moos Herk FC website"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add site
+            git rm -q Moos_Herk_FC_automatische_site.zip
+            git commit -qm "Site uitgepakt"
+            git push
+          fi
       - uses: actions/setup-node@v4
         with:
           node-version: 22
