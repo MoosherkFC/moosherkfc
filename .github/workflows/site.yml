@@ -1,0 +1,48 @@
+name: Site bijwerken
+on:
+  schedule:
+    - cron: '17 6 * * *'
+    - cron: '47 21 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: site
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.online.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Cijfers ophalen bij de LZV Cup
+        id: cijfers
+        continue-on-error: true
+        run: node bijwerken.mjs
+      - name: Cijfers bewaren
+        run: |
+          if ! git diff --quiet site/data.json; then
+            git config user.name "Moos Herk FC website"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Cijfers bijgewerkt" site/data.json
+            git push
+          fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: online
+        uses: actions/deploy-pages@v4
+      - name: Melden als ophalen mislukte
+        if: steps.cijfers.outcome == 'failure'
+        run: |
+          echo "::error::De cijfers konden niet opgehaald worden. De site toont de vorige."
+          exit 1
