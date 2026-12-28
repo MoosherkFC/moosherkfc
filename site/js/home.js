@@ -21,16 +21,19 @@ function hero(v) {
     const { shirt } = await import('./shirt.js');
     s = await shirt(vak, { kit: $('#kit [aria-pressed=true]').value, donker: sectie.classList.contains('uit') });
     s.rond();
+    $('#om').onclick = s.om;
     sectie.addEventListener('pointermove', e => e.pointerType === 'mouse' && s.kantel((e.clientX / innerWidth - .5) * .5, (e.clientY / innerHeight - .5) * .16));
     sectie.addEventListener('pointerleave', () => s.kantel(0, 0));
   };
-  (window.requestIdleCallback ?? (f => setTimeout(f, 200)))(() => laadShirt().catch(e => { console.error(e); $('#om').hidden = true; }));
+  const laad = () => laadShirt().catch(e => { console.error(e); $('#om').hidden = true; });
+  // wie databesparing aanzet, krijgt het 3D-shirt pas na een tik op 'Draai om'
+  if (navigator.connection?.saveData) $('#om').onclick = laad;
+  else (window.requestIdleCallback ?? (f => setTimeout(f, 200)))(laad);
   keuze($('#kit'), kit => {
     sectie.classList.toggle('uit', kit === 'uit');
     $('img', vak).src = `img/foto-${kit}.webp`;
     s?.zet({ kit, donker: kit === 'uit' ? false : undefined });
   });
-  $('#om').onclick = () => s?.om();
 }
 
 const zijde = (D, p) => `<div>${embleem(D, p)}<span>${esc(p)}</span></div>`;

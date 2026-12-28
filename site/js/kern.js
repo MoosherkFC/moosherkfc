@@ -8,7 +8,7 @@ export const stil = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- gegevens ---------- */
 const haal = async naam => {
-  const r = await fetch(`data/${naam}.json`, { cache: 'no-cache' });
+  const r = await fetch(`data/${naam}.json`);
   if (!r.ok) throw new Error(`data/${naam}.json: status ${r.status}`);
   return r.json();
 };
@@ -141,9 +141,9 @@ export function kader() {
   const hier = document.body.dataset.pagina;
   const links = MENU.map(([p, t]) => `<a href="${p}.html"${p === hier ? ' aria-current="page"' : ''}>${t}</a>`).join('');
   $('#kop').innerHTML = `<a class="merk" href="index.html"><img src="img/logo.webp" width="456" height="475" alt=""><span>Moos Herk FC</span></a>
-    <button type="button" id="menuknop" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+    <button type="button" id="menuknop" aria-expanded="false" aria-controls="menu" ><span>Menu</span><i></i><i></i></button>
     <nav id="menu" aria-label="Hoofdmenu">${links}<div class="acties"><a class="insta" href="https://www.instagram.com/moosherkfc/" aria-label="Moos Herk FC op Instagram">${INSTA}</a><a class="knop oranje" href="sponsors.html#contact">Sponsor worden</a></div></nav>`;
-  const knop = $('#menuknop'), zet = open => { document.body.classList.toggle('menu-open', open); knop.setAttribute('aria-expanded', open); };
+  const knop = $('#menuknop'), zet = open => { document.body.classList.toggle('menu-open', open); knop.setAttribute('aria-expanded', open); $('span', knop).textContent = open ? 'Sluit' : 'Menu'; };
   knop.onclick = () => zet(!document.body.classList.contains('menu-open'));
   $('#menu').onclick = e => e.target.closest('a') && zet(false);
   addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('menu-open')) { zet(false); knop.focus(); } });

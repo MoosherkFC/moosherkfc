@@ -4,10 +4,12 @@ import { spelerLink } from './onderdelen.js';
 start(D => {
   const f = { seizoen: D.nu.seizoen, status: 'alles', plaats: 'alles', maand: '' };
   const straks = volgende(D);
+  // op een smartphone: meteen wat eraan komt, en de andere filters dicht
+  if (innerWidth <= 700) { $('#meerfilters').open = false; if (straks) f.status = 'gepland'; }
   const alle = D.seizoenen.flatMap(z => z.wedstrijden.map(w => ({ ...w, seizoen: z.seizoen })));
 
   $('#seizoen').innerHTML = D.seizoenen.map(z => `<option>${z.seizoen}</option>`).join('');
-  $('#f-status .keus').innerHTML = knoppen([['alles', 'Alles'], ['gespeeld', 'Gespeeld'], ['gepland', 'Gepland']], 'alles');
+  $('#f-status .keus').innerHTML = knoppen([['alles', 'Alles'], ['gespeeld', 'Gespeeld'], ['gepland', 'Gepland']], f.status);
   $('#f-plaats .keus').innerHTML = knoppen([['alles', 'Alles'], ['thuis', 'Thuis'], ['uit', 'Uit']], 'alles');
 
   const maanden = () => {
@@ -32,6 +34,8 @@ start(D => {
       return;
     }
     const l = alle.filter(w => w.seizoen === f.seizoen && (f.status === 'alles' || (f.status === 'gespeeld') === w.gespeeld) && (f.plaats === 'alles' || (f.plaats === 'thuis') === w.thuisploeg) && (!f.maand || w.datum?.startsWith(f.maand)));
+    // gespeelde matchen: de recentste eerst
+    if (f.status === 'gespeeld') l.reverse();
     $('#aantal').textContent = l.length === 1 ? '1 wedstrijd' : `${l.length} wedstrijden`;
     const groepen = Object.groupBy ? Object.groupBy(l, w => w.datum?.slice(0, 7) || 'zonder') : l.reduce((o, w) => ((o[w.datum?.slice(0, 7) || 'zonder'] ??= []).push(w), o), {});
     $('#kalender').innerHTML = Object.entries(groepen).map(([m, ws]) => `<section class="maand"><h2>${m === 'zonder' ? 'Nog te plannen' : maandnaam(m)}</h2><ul>${ws.map(rij).join('')}</ul></section>`).join('') || '<p>Geen wedstrijden met deze filters. Kies een andere maand of toon alles.</p>';

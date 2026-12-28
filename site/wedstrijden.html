@@ -18,6 +18,15 @@
 <link rel="apple-touch-icon" href="favicon.png">
 <link rel="preload" href="fonts/barlow-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/stijl.css">
+<link rel="modulepreload" href="js/kern.js">
+<link rel="modulepreload" href="js/onderdelen.js">
+<link rel="modulepreload" href="js/shirt.js">
+<link rel="preload" href="data/club.json" as="fetch" crossorigin>
+<link rel="preload" href="data/players.json" as="fetch" crossorigin>
+<link rel="preload" href="data/matches.json" as="fetch" crossorigin>
+<link rel="preload" href="data/standings.json" as="fetch" crossorigin>
+<link rel="preload" href="data/sponsors.json" as="fetch" crossorigin>
+<link rel="preload" href="data/news.json" as="fetch" crossorigin>
 <script type="module" src="js/wedstrijden.js"></script>
 </head>
 <body data-pagina="wedstrijden">
@@ -25,7 +34,7 @@
 <header id="kop"></header>
 <main id="inhoud">
 <div class="paginakop"><h1 data-strepen="WEDSTRIJDEN">Wedstrijden</h1></div>
-<section class="in" style="padding-bottom:clamp(64px,9vw,136px)"><div class="filters"><label class="veld">Seizoen<select id="seizoen"></select></label><div class="veld" id="f-status"><span>Toon</span><div class="keus" role="group" aria-label="Gespeeld of gepland"></div></div><div class="veld" id="f-plaats"><span>Thuis of uit</span><div class="keus" role="group" aria-label="Thuis of uit"></div></div><label class="veld" id="f-maand">Maand<select id="maand"></select></label></div>
+<section class="in" style="padding-bottom:clamp(64px,9vw,136px)"><div class="filters"><div class="veld" id="f-status"><span>Toon</span><div class="keus" role="group" aria-label="Gespeeld of gepland"></div></div><details id="meerfilters" open><summary>Seizoen, maand, thuis of uit</summary><div class="filters"><label class="veld">Seizoen<select id="seizoen"></select></label><div class="veld" id="f-plaats"><span>Thuis of uit</span><div class="keus" role="group" aria-label="Thuis of uit"></div></div><label class="veld" id="f-maand">Maand<select id="maand"></select></label></div></details></div>
 <p id="aantal" class="klein" aria-live="polite" style="margin-bottom:12px"></p><div id="kalender"></div><div id="agenda" style="margin-top:56px"></div></section>
 </main>
 <footer id="voet"></footer>

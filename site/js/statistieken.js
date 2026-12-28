@@ -36,7 +36,8 @@ start(D => {
   puntenverloop($('#punten'), z);
   vormcurve($('#vorm'), D.nu.wedstrijden);
 
-  $('#thuisuit').innerHTML = `<table class="lijst"><thead><tr><th class="l"></th><th>Gespeeld</th><th>Winst</th><th>Gelijk</th><th>Verlies</th><th>Goals</th><th>Tegen</th><th>Punten per match</th></tr></thead><tbody>${[['Thuis', t.thuis], ['Uit', t.uit]].map(([n, r]) => `<tr><td class="l groot" style="font-size:28px">${n}</td><td>${r.gespeeld}</td><td>${r.winst}</td><td>${r.gelijk}</td><td>${r.verlies}</td><td>${r.voor}</td><td>${r.tegen}</td><td>${r.gespeeld ? getal((r.winst * 3 + r.gelijk) / r.gespeeld) : '-'}</td></tr>`).join('')}</tbody></table>`;
+const per = r => r.gespeeld ? getal((r.winst * 3 + r.gelijk) / r.gespeeld) : '-';
+  $('#thuisuit').innerHTML = `<table class="lijst"><thead><tr><th class="l"></th><th>Thuis</th><th>Uit</th></tr></thead><tbody>${[['Gespeeld', 'gespeeld'], ['Winst', 'winst'], ['Gelijk', 'gelijk'], ['Verlies', 'verlies'], ['Goals', 'voor'], ['Tegen', 'tegen']].map(([n, v]) => `<tr><td class="l">${n}</td><td>${t.thuis[v]}</td><td>${t.uit[v]}</td></tr>`).join('')}<tr><td class="l">Punten per match</td><td>${per(t.thuis)}</td><td>${per(t.uit)}</td></tr></tbody></table>`;
 
   /* vergelijken */
   const v = () => metCijfers(D, $('#vseizoen').value).filter(p => p.wedstrijden).sort((a, b) => b.bijdrage - a.bijdrage);
@@ -57,6 +58,6 @@ start(D => {
 
   /* historiek */
   const alle = metCijfers(D, SEIZOEN_ALLE).filter(p => p.wedstrijden).sort((a, b) => b.wedstrijden - a.wedstrijden || b.goals - a.goals), zs = [...D.seizoenen].reverse();
-  const per = zs.map(s => Object.fromEntries(metCijfers(D, s.seizoen).map(p => [p.naam, p])));
-  $('#historiek').innerHTML = `<table class="lijst" style="min-width:760px"><thead><tr><th class="l">Speler</th>${zs.map(s => `<th>${s.seizoen}</th>`).join('')}<th>Matchen</th><th>Goals</th><th>Assists</th></tr></thead><tbody>${alle.map(p => `<tr><td class="l"><a href="${spelerLink(p)}">${esc(p.naam)}</a></td>${per.map(s => { const x = s[p.naam]; return `<td>${x.wedstrijden ? `${x.goals} <small>in ${x.wedstrijden}</small>` : ''}</td>`; }).join('')}<td><strong>${p.wedstrijden}</strong></td><td><strong>${p.goals}</strong></td><td><strong>${p.assists}</strong></td></tr>`).join('')}</tbody></table><p class="klein" style="margin-top:12px">Per seizoen staan de goals en het aantal matchen.</p>`;
+  const perSeizoen = zs.map(s => Object.fromEntries(metCijfers(D, s.seizoen).map(p => [p.naam, p])));
+  $('#historiek').innerHTML = `<table class="lijst"><thead><tr><th class="l">Speler</th>${zs.map(s => `<th class="breed">${s.seizoen}</th>`).join('')}<th>Matchen</th><th>Goals</th><th>Assists</th></tr></thead><tbody>${alle.map(p => `<tr><td class="l"><a href="${spelerLink(p)}">${esc(p.naam)}</a></td>${perSeizoen.map(s => { const x = s[p.naam]; return `<td class="breed">${x.wedstrijden ? `${x.goals} <small>in ${x.wedstrijden}</small>` : ''}</td>`; }).join('')}<td><strong>${p.wedstrijden}</strong></td><td><strong>${p.goals}</strong></td><td><strong>${p.assists}</strong></td></tr>`).join('')}</tbody></table><p class="klein breed" style="margin-top:12px">Per seizoen staan de goals en het aantal matchen.</p>`;
 });

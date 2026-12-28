@@ -45,8 +45,18 @@ const sponsor = (X, { plek, tekst, logo }) => {
 };
 
 /* ---------- model ---------- */
+// Het model is klein opgeslagen: punten als verschil met het vorige punt (in tienden), driehoeken als afstand tot het hoogste punt tot dan
+const pakUit = m => {
+  for (const k of ['voor', 'achter']) {
+    const { p, i } = m[k];
+    for (let j = 3; j < p.length; j++) p[j] += p[j - 3];
+    let hoogste = 0;
+    m[k] = { p: p.map(v => v / 10), i: i.map(x => { const v = hoogste - x; if (!x) hoogste++; return v; }) };
+  }
+  return m;
+};
 export async function shirt(vak, start = {}) {
-  const [T, D] = await Promise.all([import('./three.module.min.js'), fetch('img/shirt-model.json').then(r => r.json()),
+  const [T, D] = await Promise.all([import('./three.module.min.js'), fetch('img/shirt-model.json').then(r => r.json()).then(pakUit),
     Promise.race([document.fonts.load('600 100px "Barlow Condensed"'), new Promise(r => setTimeout(r, 3000))])]);
   let st = { kit: 'thuis', soort: 'shirt', speler: null, sponsor: null, ...start };
 
