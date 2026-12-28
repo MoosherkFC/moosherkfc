@@ -1,4 +1,4 @@
-import { $, start, esc, cijfers, getal, strepen, datum, venster, SEIZOEN_ALLE } from './kern.js';
+import { $, start, esc, cijfers, getal, datum, venster, SEIZOEN_ALLE } from './kern.js';
 
 start(D => {
   let s;
@@ -14,7 +14,7 @@ start(D => {
     const matchen = D.nu.wedstrijden.filter(w => w.gespeeld).map(w => [w, w.opstelling.find(x => x.naam === p.naam)]).reverse();
     const fotos = D.club.fotos.filter(f => f.spelers.includes(p.naam));
     const actief = D.spelers.filter(x => x.actief), i = actief.indexOf(p), buur = n => actief[(i + n + actief.length) % actief.length];
-    $('#speler').innerHTML = `<section class="spelerkop zwart${p.positie === 'Keeper' ? ' keeper' : ''}"><div class="achtergrond" aria-hidden="true">${strepen(p.nr)}</div>
+    $('#speler').innerHTML = `<section class="spelerkop zwart${p.positie === 'Keeper' ? ' keeper' : ''}"><div class="achtergrond" aria-hidden="true"><span>${p.nr}</span></div>
       <div style="position:relative"><h1><span>${esc(p.voornaam)}</span><span>${esc(p.achternaam)}</span></h1>
         <dl class="cijferrij">${[['nummer', p.nr], ...(p.positie ? [['positie', p.positie]] : []), ['matchen', c.wedstrijden], [c.goals === 1 ? 'goal' : 'goals', c.goals], [c.assists === 1 ? 'assist' : 'assists', c.assists], ['goals per match', getal(c.gemiddeld)], ['goals en assists', c.bijdrage]].map(([t, w]) => `<div><dt>${t}</dt><dd>${esc(w)}</dd></div>`).join('')}</dl>
         <div class="rij"><button type="button" class="knop oranje" id="story">Maak een Instagram Story</button><button type="button" class="knop lijn" id="deel">Deel deze pagina</button></div><p id="melding" role="status" class="klein" style="margin-top:12px"></p></div>

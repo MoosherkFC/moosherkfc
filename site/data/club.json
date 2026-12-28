@@ -21,9 +21,15 @@
     "De Raes Heers": "Raes Van Heerslaan 2, Heers"
   },
   "tegenstanders": {
-    "FC Qui Est Là": { "logo": "" }
+    "FC Qui Est Là": {
+      "logo": ""
+    }
   },
-  "bestuur": ["Pieter Neven", "Adem Koruk", "Arnoud Bollen"],
+  "bestuur": [
+    "Pieter Neven",
+    "Adem Koruk",
+    "Arnoud Bollen"
+  ],
   "naamUitleg": "Moos-Herk is dialect voor Sint-Lambrechts-Herk. Moos betekent modder.",
   "logoUitleg": "In het schild staat de skyline van Sint-Lambrechts-Herk, met de twee strepen van ons thuisshirt erboven en eronder. Het oranje komt van de aspi's van Chiro Herk, waar de ploeg begon.",
   "tijdlijn": [
@@ -57,20 +63,115 @@
     }
   ],
   "prijzen": [
-    { "seizoen": "2025-2026", "plaats": 1, "reeks": "3e Klasse Hasselt" },
-    { "seizoen": "2024-2025", "plaats": 3, "reeks": "4e Klasse B Hasselt" }
+    {
+      "seizoen": "2025-2026",
+      "plaats": 1,
+      "reeks": "3e Klasse Hasselt"
+    },
+    {
+      "seizoen": "2024-2025",
+      "plaats": 3,
+      "reeks": "4e Klasse B Hasselt"
+    }
   ],
   "shirts": [
-    { "naam": "Thuisshirt", "foto": "img/foto-thuis.webp", "tekst": "Zwart met twee oranje strepen. Ook te zien op de kampioenenfoto van 2025-2026." },
-    { "naam": "Uitshirt", "foto": "img/foto-uit.webp", "tekst": "Wit met vier smalle oranje strepen." },
-    { "naam": "Keepershirt", "foto": "img/foto-keeper.webp", "tekst": "Oranje met vier smalle witte strepen." }
+    {
+      "naam": "Thuisshirt",
+      "foto": "img/foto-thuis.webp",
+      "tekst": "Zwart met twee oranje strepen. Ook te zien op de kampioenenfoto van 2025-2026."
+    },
+    {
+      "naam": "Uitshirt",
+      "foto": "img/foto-uit.webp",
+      "tekst": "Wit met vier smalle oranje strepen."
+    },
+    {
+      "naam": "Keepershirt",
+      "foto": "img/foto-keeper.webp",
+      "tekst": "Oranje met vier smalle witte strepen."
+    }
   ],
   "fotos": [
-    { "foto": "img/kampioen.webp", "alt": "Kampioenenfoto 3e Klasse LZV 2025-2026", "spelers": [] },
-    { "foto": "img/actie-3.webp", "alt": "Neven en Claessen na een aanval", "spelers": ["Pieter Neven", "Thibe Claessen"] },
-    { "foto": "img/actie-2.webp", "alt": "Aan de bal, met Biesmans vooraan", "spelers": ["Rien Biesmans"] },
-    { "foto": "img/ploeg.webp", "alt": "Ploegfoto op het gras", "spelers": [] },
-    { "foto": "img/actie-4.webp", "alt": "De keeper trapt uit", "spelers": [] },
-    { "foto": "img/actie-1.webp", "alt": "Twee spelers in het thuisshirt", "spelers": [] }
+    {
+      "foto": "img/kampioen.webp",
+      "alt": "Kampioenenfoto 3e Klasse LZV 2025-2026",
+      "spelers": []
+    },
+    {
+      "foto": "img/actie-3.webp",
+      "alt": "Neven en Claessen na een aanval",
+      "spelers": [
+        "Pieter Neven",
+        "Thibe Claessen"
+      ]
+    },
+    {
+      "foto": "img/actie-2.webp",
+      "alt": "Aan de bal, met Biesmans vooraan",
+      "spelers": [
+        "Rien Biesmans"
+      ]
+    },
+    {
+      "foto": "img/ploeg.webp",
+      "alt": "Ploegfoto op het gras",
+      "spelers": []
+    },
+    {
+      "foto": "img/actie-4.webp",
+      "alt": "De keeper trapt uit",
+      "spelers": []
+    },
+    {
+      "foto": "img/actie-1.webp",
+      "alt": "Twee spelers in het thuisshirt",
+      "spelers": []
+    }
+  ],
+  "fotoband": [
+    [
+      {
+        "foto": "img/band/match-1.webp",
+        "klein": "img/band/match-1-klein.webp",
+        "alt": "De ploeg staat met de armen om elkaar op het veld"
+      },
+      {
+        "foto": "img/band/match-2.webp",
+        "klein": "img/band/match-2-klein.webp",
+        "alt": "Koruk, Stiers en Neven wandelen 's avonds het veld op"
+      },
+      {
+        "foto": "img/band/match-3.webp",
+        "klein": "img/band/match-3-klein.webp",
+        "alt": "Een speler wandelt lachend over het veld"
+      },
+      {
+        "foto": "img/band/match-4.webp",
+        "klein": "img/band/match-4-klein.webp",
+        "alt": "Koruk, nummer 11, werkt af op doel"
+      }
+    ],
+    [
+      {
+        "foto": "img/band/match-5.webp",
+        "klein": "img/band/match-5-klein.webp",
+        "alt": "Biesmans, nummer 21, loopt weg op het veld"
+      },
+      {
+        "foto": "img/band/match-6.webp",
+        "klein": "img/band/match-6-klein.webp",
+        "alt": "Drie spelers overleggen voor het doel"
+      },
+      {
+        "foto": "img/band/match-7.webp",
+        "klein": "img/band/match-7-klein.webp",
+        "alt": "Stiers, nummer 14, kijkt toe tijdens een avondmatch"
+      },
+      {
+        "foto": "img/band/match-8.webp",
+        "klein": "img/band/match-8-klein.webp",
+        "alt": "De ploeg staat samen tijdens de rust"
+      }
+    ]
   ]
 }

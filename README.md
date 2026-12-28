@@ -82,4 +82,12 @@ Zet het logo in `site/img` (zwart op een doorzichtige achtergrond, png of webp) 
 - Nieuws: `news.json`. Het nieuwste wedstrijdnieuws staat groot op de homepage.
 - Tegenstander: `"tegenstanders": { "Los Diablos": { "logo": "img/los-diablos.png" } }` in `club.json`. Zonder logo staat er een schild met initialen.
 
+### Bewegende fotoband (`club.json`)
+
+De twee rijen foto's op de homepage staan bij `fotoband`: eerst de bovenste rij, dan de onderste. Elke foto heeft een grote (`foto`, 1200 x 800) en een kleine versie (`klein`, 600 x 400) in `site/img/band`. De alt-tekst beschrijft wat erop staat. Gebruik in elke rij minstens vier foto's.
+
+### Draaiende kledij
+
+De stof van shirts, opwarmtrui en broekje staat in `site/img/kledij`, met kleinere versies voor smartphones in `klein`. Verandert een shirt, vervang dan beide.
+
 Let bij beelden op hoofdletters: `Foto.JPG` en `foto.jpg` zijn verschillende bestanden.

@@ -1,4 +1,4 @@
-import { $, $$, start, esc, kern, getal, aantal, strepen, keuze } from './kern.js';
+import { $, $$, start, esc, kern, getal, aantal, keuze } from './kern.js';
 import { portret, spelerLink } from './onderdelen.js';
 
 const KOLOM = [['nr', 'Nr'], ['achternaam', 'Speler'], ['wedstrijden', 'Matchen'], ['goals', 'Goals'], ['assists', 'Assists'], ['gemiddeld', 'Goals per match'], ['bijdrage', 'Samen']];
@@ -23,7 +23,7 @@ start(D => {
 
   const profiel = () => {
     const p = gekozen;
-    $('#achtergrond').innerHTML = strepen(p.nr);
+    $('#achtergrond').innerHTML = `<span>${p.nr}</span>`;
     $('#podiumvak').classList.toggle('keeper', p.positie === 'Keeper');
     $('#profiel').innerHTML = `<h2>${esc(p.naam)}</h2><dl class="cijferrij">${[['nummer', p.nr], ...(p.positie ? [['positie', p.positie]] : []), ['matchen', p.wedstrijden], [p.goals === 1 ? 'goal' : 'goals', p.goals], [p.assists === 1 ? 'assist' : 'assists', p.assists], ['goals per match', getal(p.gemiddeld)], ['samen', p.bijdrage]].map(([t, w]) => `<div><dt>${t}</dt><dd>${esc(w)}</dd></div>`).join('')}</dl><div class="rij"><a class="knop oranje" href="${spelerLink(p)}">Volledig profiel</a><button type="button" class="knop lijn" id="om">Draai om</button><span class="blader"><button type="button" class="knop lijn" value="-1" aria-label="Vorige speler"><i></i></button><button type="button" class="knop lijn" value="1" aria-label="Volgende speler"><i></i></button></span></div>`;
     $('#om').onclick = () => s?.om();

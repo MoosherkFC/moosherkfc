@@ -1,4 +1,4 @@
-// Gedeelde functies: gegevens laden, statistieken, datums, streepletters, menu en voettekst.
+// Gedeelde functies: gegevens laden, statistieken, datums, menu en voettekst.
 export const PLOEG = 'Moos Herk FC';
 export const $ = (s, el = document) => el.querySelector(s);
 export const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -112,17 +112,6 @@ export const agendaKnop = (D, wedstrijden, naam, tekst, klas = 'knop') => `<a cl
 export const route = (D, w) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(zaal(D, w));
 export const lzvLink = w => w.id ? `https://www.lzvcup.be/results/detail/${w.id}` : 'https://www.lzvcup.be/teams/overview/2207';
 
-/* ---------- streepletters: elke stam is een streep van het thuisshirt ---------- */
-export const LETTERS = {
-  A: 'M0 110V0H100V110M0 58H100', B: 'M0 0H84V48H0ZM0 48H100V100H0Z', C: 'M100 28V0H0V100H100V72', D: 'M0 0H74L100 12V88L74 100H0Z', E: 'M110 0H0V100H110M0 49H90',
-  F: 'M0 110V0H110M0 49H90', G: 'M100 26V0H0V100H100V52H46', H: 'M0 -10V110M100 -10V110M0 50H100', I: 'M50 -10V110', J: 'M100 -10V100H0V70', K: 'M0 -10V110M109 -10L0 62M36 40L109 110',
-  L: 'M0 -10V100H110', M: 'M0 110V-10M100 110V-10M0 0L50 62L100 0', N: 'M0 110V-10M100 110V-10M0 0L100 100', O: 'M0 0H100V100H0Z', P: 'M0 110V0H100V54H0', R: 'M0 110V0H100V52H0M42 52L104 110',
-  S: 'M100 26V0H0V48H100V100H0V74', T: 'M-10 0H110M50 0V110', U: 'M0 -10V100H100V-10', V: 'M-4 -10L50 100L104 -10', W: 'M0 -10V110M100 -10V110M0 100L50 38L100 100', X: 'M-4 -10L104 110M104 -10L-4 110', Y: 'M-5 -10L50 54L105 -10M50 50V110', Z: 'M0 0H100L0 100H100', Q: 'M0 0H100V100H0ZM58 66L112 116',
-  0: 'M0 0H100V100H0Z', 1: 'M-60 0H100V110', 2: 'M0 26V0H100V50H0V100H110', 3: 'M0 0H100V100H0M24 48H100', 4: 'M0 -10V62H100M100 -10V110', 5: 'M110 0H0V46H100V100H0V76', 6: 'M100 26V0H0V100H100V46H0',
-  7: 'M-10 0H100L46 110', 8: 'M0 0H100V100H0ZM0 48H100', 9: 'M0 76V100H100V0H0V52H100', '-': 'M-10 50H110', ':': 'M50 22V36M50 66V80', ',': 'M50 84V120' };
-export const SMAL = { I: 0, 1: .6, '-': .9, ':': 0, ',': 0, ' ': .3 };
-export const strepen = t => `<span class="sl" aria-hidden="true">${[...String(t).toUpperCase()].map(c => `<b style="--w:${SMAL[c] ?? 1}">${LETTERS[c] ? `<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="${LETTERS[c]}"/></svg>` : ''}</b>`).join('')}</span>`;
-
 /* ---------- onderdelen ---------- */
 const SCHILD = 'M50 2C66 8 82 13 97 18C100 48 92 82 50 103C8 82 0 48 3 18C18 13 34 8 50 2Z';
 // Embleem van een ploeg. Zonder echt logo tonen we een neutraal schild met initialen.
@@ -152,7 +141,6 @@ export function kader() {
     <nav aria-label="Voettekst">${links}</nav>
     <address><a href="mailto:moosherkfc@gmail.com">moosherkfc@gmail.com</a><a href="https://www.instagram.com/moosherkfc/">@moosherkfc op Instagram</a><a href="https://www.lzvcup.be/teams/detail/2207">Onze pagina bij de LZV Cup</a></address>
     <p id="stand-van"></p><p>Skyline in ons logo: met dank aan <a href="https://st-lambrechts-herk.be">Sint-Lambrechts-Herk.be</a></p></div>`;
-  for (const el of $$('[data-strepen]')) el.innerHTML = `<span class="vh">${el.innerHTML}</span>` + el.dataset.strepen.split('|').map(strepen).join('');
 }
 
 // Start van elke pagina: kader tekenen, gegevens laden, pagina vullen. Fouten komen leesbaar op de pagina.
@@ -194,7 +182,7 @@ export function telop(el) {
     const doelen = $$('[data-tel]', el), t0 = performance.now();
     const stap = t => {
       const f = Math.min(1, (t - t0) / 900), k = 1 - (1 - f) ** 3;
-      for (const x of doelen) { const n = Math.round(x.dataset.tel * k); if (x.dataset.nu != n) { x.dataset.nu = n; x.innerHTML = strepen(n); } }
+      for (const x of doelen) { const n = Math.round(x.dataset.tel * k); if (x.dataset.nu != n) { x.dataset.nu = n; x.textContent = n; } }
       if (f < 1) requestAnimationFrame(stap);
     };
     requestAnimationFrame(stap);

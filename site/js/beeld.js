@@ -1,27 +1,22 @@
 // Maakt deelbeelden (matchday, full time, speler) op een canvas, in postformaat en storyformaat
-import { $, esc, datum, uur, hoofdletter, venster, keuze, knoppen, LETTERS, SMAL, PLOEG, getal } from './kern.js';
+import { $, esc, datum, uur, hoofdletter, venster, keuze, knoppen, getal } from './kern.js';
 import { CIJFER } from './shirt.js';
 
 const O = '#fe6a00', Z = '#111', W = '#fff', B = 1080;
 const beeld = url => new Promise((ok, fout) => { const i = new Image(); i.onload = () => ok(i); i.onerror = fout; i.src = url; });
 
-function strepen(X, tekst, x, y, b, h, s, kleur) {
-  const c = [...String(tekst).toUpperCase()], gat = s * .72, breed = c.map(t => SMAL[t] ?? 1), vrij = b - gat * (c.length - 1) - s * breed.filter(w => !w).length, maat = vrij / (breed.reduce((a, w) => a + w, 0) || 1);
-  X.save(); X.strokeStyle = kleur; X.lineWidth = s; X.miterLimit = 3;
-  c.forEach((t, i) => {
-    const lb = breed[i] ? breed[i] * maat : s;
-    if (LETTERS[t]) {
-      const p = new Path2D; p.addPath(new Path2D(LETTERS[t]), new DOMMatrix([(lb - s) / 100, 0, 0, (h - s) / 100, x + s / 2, y + s / 2]));
-      X.save(); X.beginPath(); X.rect(x, y, lb, h); X.clip(); X.stroke(p); X.restore();
-    }
-    x += lb + gat;
-  });
-  X.restore();
+// Tekst in hoofdletters met de bovenkant op y, zo groot als past binnen b bij h. Geeft de echte hoogte terug.
+function letters(X, tekst, x, y, b, h, kleur, uitlijning = 'left') {
+  const t = String(tekst).toUpperCase(), zet = px => { X.font = `600 ${px}px "Barlow Condensed"`; };
+  zet(h / .7);
+  const hoog = h * Math.min(1, b / X.measureText(t).width);
+  zet(hoog / .7); X.fillStyle = kleur; X.textAlign = uitlijning; X.textBaseline = 'alphabetic'; X.fillText(t, x, y + hoog);
+  return hoog;
 }
 const baan = (X, y, h, kleur = O) => { X.fillStyle = kleur; X.fillRect(B / 2 - 45, y, 30, h); X.fillRect(B / 2 + 15, y, 30, h); };
 const dek = (X, i, x, y, b, h, fy = .4) => { const f = Math.max(b / i.width, h / i.height), w = b / f, k = h / f; X.drawImage(i, (i.width - w) / 2, (i.height - k) * fy, w, k, x, y, b, h); };
-const regel = (X, t, x, y, h, max, kleur, uitlijning = 'left', font = '700 # "Barlow Condensed"') => { X.fillStyle = kleur; X.textAlign = uitlijning; X.textBaseline = 'alphabetic'; X.font = font.replace('#', h + 'px'); const f = Math.min(1, max / X.measureText(t).width); if (f < 1) X.font = font.replace('#', h * f + 'px'); X.fillText(t, x, y); };
-const GEWOON = '600 # Inter';
+const regel = (X, t, x, y, h, max, kleur, uitlijning = 'left', font = '600 # "Barlow Condensed"') => { X.fillStyle = kleur; X.textAlign = uitlijning; X.textBaseline = 'alphabetic'; X.font = font.replace('#', h + 'px'); const f = Math.min(1, max / X.measureText(t).width); if (f < 1) X.font = font.replace('#', h * f + 'px'); X.fillText(t, x, y); };
+const GEWOON = '600 # Barlow';
 
 async function teken(X, D, o) {
   const H = X.canvas.height, story = H > 1400, m = 72;
@@ -30,7 +25,7 @@ async function teken(X, D, o) {
   if (o.soort === 'speler') {
     const p = o.speler, keeper = p.positie === 'Keeper', stof = keeper ? '#0e0e10' : '#ececec', img = await beeld(`img/rug-${keeper ? 'keeper' : 'thuis'}.webp`), top = story ? 230 : 60;
     X.fillStyle = O; X.fillRect(0, 0, B, H);
-    strepen(X, p.nr, String(p.nr).length > 1 ? m : 150, top, String(p.nr).length > 1 ? B - 2 * m : 780, story ? 980 : 780, String(p.nr).length > 1 ? 120 : 84, Z);
+    letters(X, p.nr, B / 2, top, B - 2 * m, story ? 980 : 780, Z, 'center');
     const g = story ? 1000 : 800, x = (B - g) / 2, y = top + (story ? 60 : 40), e = g / 100;
     X.drawImage(img, x, y, g, g);
     X.setTransform(.78, 0, 0, 1, B / 2, y + 25.8 * e); regel(X, p.achternaam.toUpperCase(), 0, 0, 11.3 * e, 42 * e, stof, 'center', '600 # "Barlow Condensed"'); X.setTransform(1, 0, 0, 1, 0, 0);
@@ -53,19 +48,19 @@ async function teken(X, D, o) {
   const y = fh - 70;
   if (klaar) {
     X.fillStyle = Z; X.fillRect(0, fh - 1, B, H);
-    strepen(X, 'FULL TIME', m, y, B - 2 * m, 150, 22, O);
-    const sy = y + 210, sh = story ? 330 : 230, s = 44, l = String(w.score[0]).length, r = String(w.score[1]).length, bl = sh * .48;
-    strepen(X, w.score[0], B / 2 - 70 - bl * l, sy, bl * l, sh, s, W); X.fillStyle = W; X.fillRect(B / 2 - 32, sy + sh / 2 - 22, 64, 44); strepen(X, w.score[1], B / 2 + 70, sy, bl * r, sh, s, W);
+    const kop = letters(X, 'Full time', m, y, B - 2 * m, 220, O);
+    const sy = y + kop + 60, sh = story ? 330 : 230;
+    letters(X, w.score[0], B / 2 - 70, sy, 400, sh, W, 'right'); X.fillRect(B / 2 - 32, sy + sh / 2 - 16, 64, 32); letters(X, w.score[1], B / 2 + 70, sy, 400, sh, W);
     regel(X, w.thuis, m, sy + sh + 90, 64, 440, w.thuisploeg ? O : W); regel(X, w.uit, B - m, sy + sh + 90, 64, 440, w.thuisploeg ? W : O, 'right');
     const maker = w.opstelling.filter(p => p.goals).sort((a, b) => b.goals - a.goals).map(p => p.naam + (p.goals > 1 ? ` ${p.goals}` : '')).join(', ');
     if (maker) regel(X, maker, m, sy + sh + 150, 32, B - 2 * m, '#d5d5d5', 'left', GEWOON);
     regel(X, `${hoofdletter(datum(w.d))}, ${w.zaal}`, m, sy + sh + 198, 28, B - 2 * m, '#a8a8a8', 'left', GEWOON);
   } else {
     X.fillStyle = O; X.fillRect(0, fh, B, H - fh);
-    strepen(X, 'MATCHDAY', m, y, B - 2 * m, story ? 300 : 250, 32, W);
+    const kop = letters(X, 'Matchday', m, y, B - 2 * m, 300, W);
     // onderste deel van de letters valt op het oranje vlak: daar in het zwart
-    X.save(); X.beginPath(); X.rect(0, fh, B, H); X.clip(); X.fillStyle = O; X.fillRect(0, fh, B, 400); strepen(X, 'MATCHDAY', m, y, B - 2 * m, story ? 300 : 250, 32, Z); X.restore();
-    const ty = y + (story ? 440 : 360);
+    X.save(); X.beginPath(); X.rect(0, fh, B, H); X.clip(); X.fillStyle = O; X.fillRect(0, fh, B, 400); letters(X, 'Matchday', m, y, B - 2 * m, 300, Z); X.restore();
+    const ty = y + kop + (story ? 170 : 130);
     regel(X, w.thuis, m, ty, 118, B - 2 * m, Z); regel(X, w.uit, m, ty + 112, 118, B - 2 * m, Z);
     regel(X, `${hoofdletter(datum(w.d))} om ${uur(w)} uur`, m, ty + 190, 44, B - 2 * m, Z, 'left', GEWOON); regel(X, w.zaal, m, ty + 246, 44, B - 2 * m, Z, 'left', GEWOON);
   }
@@ -79,7 +74,7 @@ export function maker(D, o) {
     ${o.soort === 'speler' ? '' : `<label class="veld">Foto<select id="m-foto">${fotos.map(f => `<option value="${esc(f.foto)}">${esc(f.alt)}</option>`).join('')}</select></label>`}
     <div class="rij"><button type="button" class="knop oranje" id="m-bewaar">Download beeld</button><button type="button" class="knop lijn" id="m-deel" hidden>Deel beeld</button></div><p class="klein" role="status" id="m-melding"></p></div></div></div>`, 'Deelbeeld maken');
   const cv = $('canvas', d);
-  const af = () => { cv.height = st.hoogte; return Promise.all(['700 80px "Barlow Condensed"', '600 80px "Barlow Condensed"', '600 30px Inter'].map(f => document.fonts.load(f))).then(() => teken(cv.getContext('2d'), D, st)); };
+  const af = () => { cv.height = st.hoogte; return Promise.all(['600 80px "Barlow Condensed"', '600 30px Barlow'].map(f => document.fonts.load(f))).then(() => teken(cv.getContext('2d'), D, st)); };
   const blob = () => new Promise(r => cv.toBlob(r, 'image/png'));
   keuze($('#m-formaat', d), h => { st.hoogte = +h; af(); });
   const kf = $('#m-foto', d); if (kf) kf.onchange = () => { st.foto = kf.value; af(); };

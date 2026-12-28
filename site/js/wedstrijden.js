@@ -1,4 +1,4 @@
-import { $, start, esc, datum, uur, zaal, route, volgende, embleem, strepen, agendaKnop, lzvLink, hoofdletter, keuze, knoppen, venster, ics, PLOEG } from './kern.js';
+import { $, start, esc, datum, uur, zaal, route, volgende, embleem, agendaKnop, lzvLink, hoofdletter, keuze, knoppen, venster, ics, PLOEG } from './kern.js';
 import { spelerLink } from './onderdelen.js';
 
 start(D => {
@@ -44,7 +44,7 @@ start(D => {
   const detail = async w => {
     const met = (v, t) => { const l = w.opstelling.filter(s => s[v]).sort((a, b) => b[v] - a[v]); return l.length ? `<div><h3>${t}</h3><ul>${l.map(s => `<li><a href="${spelerLink(s)}">${esc(s.naam)}</a> ${s[v]}</li>`).join('')}</ul></div>` : ''; };
     const tot = w.opstelling.reduce((t, s) => t + s.goals, 0);
-    const d = venster(`<div class="top ${w.gespeeld ? 'zwart' : 'oranje-vlak'}"><div class="duel"><div>${embleem(D, w.thuis)}<span>${esc(w.thuis)}</span></div><div>${w.gespeeld ? `<span class="vh">${w.score.join('-')}</span><div class="eind" aria-hidden="true"><span class="cijfer">${strepen(w.score[0])}</span><span class="cijfer">${strepen('-')}</span><span class="cijfer">${strepen(w.score[1])}</span></div>` : `<strong class="groot" style="font-size:44px">${w.uur ? uur(w) : ''}</strong>`}</div><div>${embleem(D, w.uit)}<span>${esc(w.uit)}</span></div></div></div>
+    const d = venster(`<div class="top ${w.gespeeld ? 'zwart' : 'oranje-vlak'}"><div class="duel"><div>${embleem(D, w.thuis)}<span>${esc(w.thuis)}</span></div><div>${w.gespeeld ? `<span class="vh">${w.score.join('-')}</span><div class="eind" aria-hidden="true"><span class="cijfer">${w.score[0]}</span><span class="cijfer">-</span><span class="cijfer">${w.score[1]}</span></div>` : `<strong class="groot" style="font-size:44px">${w.uur ? uur(w) : ''}</strong>`}</div><div>${embleem(D, w.uit)}<span>${esc(w.uit)}</span></div></div></div>
       <div class="in"><div class="gegevens" style="margin-bottom:24px"><strong>${w.d ? `${hoofdletter(datum(w.d, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }))} om ${uur(w)} uur` : 'Datum volgt'}</strong><span>${w.thuisploeg ? 'Thuis' : 'Uit'}${w.zaal ? ' in ' + esc(zaal(D, w)) : ''}</span>${w.forfait ? '<span>Forfait. De match is niet gespeeld, de uitslag telt mee in het klassement.</span>' : ''}</div>
       ${w.gespeeld && !w.forfait ? `<div class="twee">${met('goals', 'Goals')}${met('assists', 'Assists')}</div>${tot && tot < w.voor ? `<p class="klein" style="margin-top:12px">Van ${w.voor - tot === 1 ? 'één goal' : w.voor - tot + ' goals'} staat bij de LZV Cup geen maker.</p>` : ''}
       <h3 style="margin:28px 0 8px">Opstelling</h3>${w.opstelling.length ? `<p>${[...w.opstelling].sort((a, b) => a.nr - b.nr).map(s => `${s.nr} <a href="${spelerLink(s)}">${esc(s.naam)}</a>`).join(', ')}</p>` : '<p>Niet beschikbaar.</p>'}

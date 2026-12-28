@@ -1,14 +1,14 @@
-import { $, start, esc, strepen, keuze, knoppen } from './kern.js';
+import { $, start, esc, keuze, knoppen } from './kern.js';
 
 // plaats: [naam, soort kledij, hoek om te tonen, pakket]
-const PLEK = { borst: ['Borst', 'shirt', 0, 'Hoofdsponsor'], rug: ['Rug', 'shirt', Math.PI, 'Hoofdsponsor'], mouw: ['Mouw', 'shirt', -.55, 'Kledingsponsor'], trui: ['Opwarmtrui', 'trui', 0, 'Kledingsponsor'], broek: ['Broekje', 'broek', 0, 'Kledingsponsor'] };
+const PLEK = { borst: ['Borst', 'shirt', 0, 'Hoofdsponsor'], rug: ['Rug', 'shirt', Math.PI, 'Hoofdsponsor'], mouw: ['Mouw', 'shirt', -.75, 'Kledingsponsor'], trui: ['Opwarmtrui', 'trui', Math.PI - .15, 'Kledingsponsor'], broek: ['Broekje', 'broek', Math.PI + .12, 'Kledingsponsor'] };
 
 start(D => {
   const S = D.sponsors, pakket = n => S.pakketten.find(p => p.naam === n);
   $('#onze').innerHTML = S.sponsors.map(s => `<article class="sponsor"><img src="${esc(s.logo)}" width="${s.breedte}" height="${s.hoogte}" loading="lazy" alt="Logo ${esc(s.naam)}"><div><h2 style="font-size:clamp(32px,3.6vw,48px)">${esc(s.naam)}</h2><p>${esc(s.tekst)}</p><p class="klein">${esc(s.plaats)}</p><a class="meer" href="${esc(s.link)}">${esc(s.linktekst)}</a></div></article>`).join('');
   $('#bereik').innerHTML = S.bereik.map(b => `<div style="display:flex;flex-direction:column"><dt style="order:2;margin-top:16px;font-weight:500">${esc(b.tekst)}</dt><dd class="groot" style="font-size:clamp(64px,8vw,116px)">${esc(b.cijfer)}</dd></div>`).join('');
   $('#voorwaarden').textContent = S.voorwaarden;
-  $('#pakketlijst').innerHTML = S.pakketten.map(p => `<article><h3>${esc(p.naam)}</h3><div class="euro"><span aria-hidden="true">€</span><span class="cijfer" aria-hidden="true">${strepen(p.prijs)}</span><span class="vh">${p.prijs} euro per seizoen</span></div><ul>${p.voordelen.map(v => `<li>${esc(v)}</li>`).join('')}</ul><button type="button" class="knop" value="${esc(p.naam)}">Kies ${esc(p.naam)}</button></article>`).join('');
+  $('#pakketlijst').innerHTML = S.pakketten.map(p => `<article><h3>${esc(p.naam)}</h3><div class="euro"><span aria-hidden="true">€</span><span class="cijfer" aria-hidden="true">${p.prijs}</span><span class="vh">${p.prijs} euro per seizoen</span></div><ul>${p.voordelen.map(v => `<li>${esc(v)}</li>`).join('')}</ul><button type="button" class="knop" value="${esc(p.naam)}">Kies ${esc(p.naam)}</button></article>`).join('');
   $('#pakket').innerHTML = S.pakketten.map(p => `<option value="${esc(p.naam)}">${esc(p.naam)}, €${p.prijs}</option>`).join('') + '<option value="">Weet ik nog niet</option>';
 
   /* uw logo op het shirt */
@@ -18,7 +18,7 @@ start(D => {
   const wit = beeld => { const f = Math.min(1, 1200 / Math.max(beeld.width, beeld.height)), c = document.createElement('canvas'); c.width = Math.max(1, beeld.width * f); c.height = Math.max(1, beeld.height * f); const X = c.getContext('2d'); X.drawImage(beeld, 0, 0, c.width, c.height); if ($('#wit').checked) { X.globalCompositeOperation = 'source-in'; X.fillStyle = '#f6f6f6'; X.fillRect(0, 0, c.width, c.height); } return c; };
   const teken = () => {
     const [, soort, hoek, p] = PLEK[plek];
-    $('#prijs').innerHTML = `<span class="euro"><span aria-hidden="true">€</span><span class="cijfer" aria-hidden="true">${strepen(pakket(p).prijs)}</span></span><span><strong>${p}</strong><br><span class="vh">${pakket(p).prijs} euro </span>per seizoen</span>`;
+    $('#prijs').innerHTML = `<span class="euro"><span aria-hidden="true">€</span><span class="cijfer" aria-hidden="true">${pakket(p).prijs}</span></span><span><strong>${p}</strong><br><span class="vh">${pakket(p).prijs} euro </span>per seizoen</span>`;
     s?.zet({ soort, sponsor: { plek, tekst: tekst(), logo: logo && wit(logo) } });
     s?.draai(hoek);
   };

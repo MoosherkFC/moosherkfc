@@ -1,4 +1,4 @@
-import { $, $$, start, esc, strepen, route, venster, stil } from './kern.js';
+import { $, $$, start, esc, route, venster, stil } from './kern.js';
 
 start(D => {
   const c = D.club;
@@ -11,7 +11,7 @@ start(D => {
 
   $('#naam-uitleg').textContent = c.naamUitleg;
   $('#logo-uitleg').textContent = c.logoUitleg;
-  $('#kast').innerHTML = c.prijzen.map(p => `<article><span class="cijfer" aria-hidden="true">${strepen(p.plaats)}</span><div><h3>${p.plaats === 1 ? 'Kampioen' : `Plaats ${p.plaats}`} in ${esc(p.reeks)}</h3><small>Seizoen ${esc(p.seizoen)}</small></div></article>`).join('');
+  $('#kast').innerHTML = c.prijzen.map(p => `<article><span class="cijfer" aria-hidden="true">${p.plaats}</span><div><h3>${p.plaats === 1 ? 'Kampioen' : `Plaats ${p.plaats}`} in ${esc(p.reeks)}</h3><small>Seizoen ${esc(p.seizoen)}</small></div></article>`).join('');
   $('#shirtlijst').innerHTML = c.shirts.map(s => `<figure><img src="${esc(s.foto)}" width="760" height="760" loading="lazy" alt="${esc(s.naam)} van Moos Herk FC"><figcaption><h3>${esc(s.naam)}</h3><p>${esc(s.tekst)}</p></figcaption></figure>`).join('');
   $('#fotolijst').innerHTML = c.fotos.map((f, i) => `<button type="button" value="${i}" aria-label="Vergroot: ${esc(f.alt)}"><img src="${esc(f.foto)}" loading="lazy" alt=""></button>`).join('');
   $('#fotolijst').onclick = e => { const b = e.target.closest('button'); if (b) { const f = c.fotos[b.value]; venster(`<img src="${esc(f.foto)}" alt="${esc(f.alt)}"><p>${esc(f.alt)}</p>`, f.alt).classList.add('lichtbak'); } };

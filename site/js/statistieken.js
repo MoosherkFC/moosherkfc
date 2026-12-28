@@ -1,4 +1,4 @@
-import { $, start, esc, metCijfers, ploegcijfers, spelersVanDeMaand, getal, aantal, strepen, keuze, knoppen, datum, SEIZOEN_ALLE } from './kern.js';
+import { $, start, esc, metCijfers, ploegcijfers, spelersVanDeMaand, getal, aantal, keuze, knoppen, datum, SEIZOEN_ALLE } from './kern.js';
 import { portret, spelerLink } from './onderdelen.js';
 import { puntenverloop, vormcurve } from './grafiek.js';
 
@@ -15,7 +15,7 @@ start(D => {
   $('#categorie').innerHTML = knoppen(CAT, cat);
   const podium = () => {
     const l = metCijfers(D, $('#seizoen').value).filter(p => p.wedstrijden).sort((a, b) => b[cat] - a[cat] || a.wedstrijden - b.wedstrijden || b.bijdrage - a.bijdrage), max = l[0][cat] || 1;
-    $('#podium').innerHTML = [l[1], l[0], l[2]].map((p, i) => `<a href="${spelerLink(p)}">${portret(p)}<span class="trede"><span class="cijfer" aria-hidden="true">${strepen([2, 1, 3][i])}</span><span><strong>${esc(p.naam)}</strong><br>${p[cat] === 1 && EEN[cat] ? '1 ' + EEN[cat] : `${toon(p, cat)} ${CAT.find(c => c[0] === cat)[1].toLowerCase()}`}</span></span></a>`).join('');
+    $('#podium').innerHTML = [l[1], l[0], l[2]].map((p, i) => `<a href="${spelerLink(p)}">${portret(p)}<span class="trede"><span class="cijfer" aria-hidden="true">${[2, 1, 3][i]}</span><span><strong>${esc(p.naam)}</strong><br>${p[cat] === 1 && EEN[cat] ? '1 ' + EEN[cat] : `${toon(p, cat)} ${CAT.find(c => c[0] === cat)[1].toLowerCase()}`}</span></span></a>`).join('');
     $('#balken').innerHTML = l.filter(p => p[cat]).map(p => `<li><span>${esc(p.naam)}</span><b style="width:${p[cat] / max * 100}%"></b><span>${toon(p, cat)}</span></li>`).join('');
   };
   keuze($('#categorie'), c => { cat = c; podium(); });
@@ -23,7 +23,7 @@ start(D => {
   podium();
 
   /* ploeg */
-  const t = ploegcijfers(D.nu.wedstrijden), groot = n => `<span class="cijfer" aria-hidden="true">${strepen(n)}</span>`;
+  const t = ploegcijfers(D.nu.wedstrijden), groot = n => `<span class="cijfer" aria-hidden="true">${n}</span>`;
   $('#h-ploeg').textContent = `De ploeg in ${D.nu.seizoen}`;
   $('#feiten').innerHTML = [
     [groot(getal(t.perMatch)) + `<span class="vh">${getal(t.perMatch)}</span>`, 'Goals per match', `${getal(t.tegenPerMatch)} tegen. Forfaits niet meegeteld.`],

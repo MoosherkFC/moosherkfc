@@ -1,5 +1,4 @@
-// 3D-shirt, opwarmtrui en broekje van Moos Herk FC.
-// Model en belichting komen van de vorige website en de sponsorbrochure; hier samen in één module.
+// Draaibaar 3D-shirt, opwarmtrui en broekje, gemaakt van foto's van onze eigen kledij.
 import { stil } from './kern.js';
 
 // Cijfers getekend naar onze echte shirts: [breedte, vorm] bij hoogte 1000
@@ -9,10 +8,13 @@ const KIT = {
   uit: { inkt: '#0e0e10', boord: 0xfafafa, binnen: 0xcfc9c4 },
   keeper: { inkt: '#0e0e10', boord: 0xf67c08, binnen: 0xb85a08 },
 };
-const Q = 2048 / 1760, WIT = '#f6f6f6', ZWART = '#1c1c1e';
-const beeld = url => new Promise((ok, fout) => { const i = new Image(); i.onload = () => ok(i); i.onerror = fout; i.src = url; });
-const basis = {};
-const kitBeelden = kit => basis[kit] ??= Promise.all([beeld(`img/${kit}-voor.webp`), beeld(`img/${kit}-achter.webp`)]);
+// beeldvulling per kledingstuk: [hoogte, breedte, kijkpunt, dikte van de boord]
+const KADER = { shirt: [1880, 1640, 0], trui: [1840, 1360, -30, 7], broek: [1800, 1460, 0, 5] };
+const Q = 2048 / 1760;
+// een smartphone krijgt kleinere beelden van de stof
+const MAP = innerWidth <= 860 ? 'img/kledij/klein/' : 'img/kledij/';
+const beelden = {};
+const beeld = naam => beelden[naam] ??= new Promise((ok, fout) => { const i = new Image(); i.onload = () => ok(i); i.onerror = fout; i.src = MAP + naam + '.webp'; });
 
 /* ---------- opdruk ---------- */
 const woord = (X, t, x, y, h, max, hoek = 0) => {
@@ -34,7 +36,8 @@ const rug = (X, { nr, achternaam }) => {
   X.setTransform(1, 0, 0, 1, 0, 0);
 };
 // Plaats van een sponsor op de stof: [midden x, midden y, letterhoogte, breedte, logohoogte, hoek]
-const PLEK = { borst: [1024, 838, 166, 760, 280, 0], rug: [1024, 1490, 166, 800, 380, 0], mouw: [1758, 640, 84, 230, 170, -.78], trui: [1024, 1090, 166, 820, 330, 0], broek: [655, 1346, 130, 420, 260, 0] };
+const PLEK = { borst: [1024, 850, 176, 760, 270, 0], rug: [1024, 1500, 170, 700, 360, 0], mouw: [1652, 664, 72, 200, 150, -.75], trui: [1024, 540, 170, 760, 260, 0], broek: [600, 1690, 130, 440, 200, 0] };
+const ACHTERAAN = ['rug', 'trui', 'broek'];
 const sponsor = (X, { plek, tekst, logo }) => {
   const [x, y, h, max, hoogte, hoek] = PLEK[plek];
   if (!logo) return woord(X, tekst, x, y, h, max, hoek);
@@ -55,113 +58,81 @@ const pakUit = m => {
   }
   return m;
 };
+const haalModel = soort => fetch(`img/kledij/${soort}.json`).then(r => r.json()).then(pakUit);
+
 export async function shirt(vak, start = {}) {
-  const [T, D] = await Promise.all([import('./three.module.min.js'), fetch('img/shirt-model.json').then(r => r.json()).then(pakUit),
-    Promise.race([document.fonts.load('600 100px "Barlow Condensed"'), new Promise(r => setTimeout(r, 3000))])]);
+  const [T] = await Promise.all([import('./three.module.min.js'), Promise.race([document.fonts.load('600 100px "Barlow Condensed"'), new Promise(r => setTimeout(r, 3000))])]);
   let st = { kit: 'thuis', soort: 'shirt', speler: null, sponsor: null, ...start };
 
   const R = new T.WebGLRenderer({ antialias: true, alpha: true });
-  R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
   const S = new T.Scene, C = new T.PerspectiveCamera(24, 1, 100, 12000);
-  S.add(new T.HemisphereLight(0xffffff, 0x8d8a8c, 1.15));
-  const L = new T.DirectionalLight(0xffffff, 2.35); L.position.set(-1500, 1700, 1900); L.castShadow = true; L.shadow.mapSize.set(1024, 1024);
-  Object.assign(L.shadow.camera, { left: -1300, right: 1300, top: 1300, bottom: -1300, near: 500, far: 5500 }); L.shadow.bias = -.002; L.shadow.normalBias = 9; L.shadow.radius = 9; S.add(L);
-  const L2 = new T.DirectionalLight(0xffd0a8, .8); L2.position.set(1900, 300, -1300); S.add(L2);
-  // tegenlicht, anders valt het zwarte shirt weg op een zwarte achtergrond
-  const L3 = new T.DirectionalLight(0xffffff, 0); L3.position.set(1700, 900, 500); S.add(L3);
+  // de foto's van de stof bevatten al licht en plooien, dus het licht hier is zacht
+  const zacht = new T.AmbientLight(0xffffff, 2.05); S.add(zacht);
+  for (const [kleur, sterkte, ...plaats] of [[0xffffff, 1.25, -900, 1500, 2300], [0xffffff, 1.25, 900, 1500, -2300], [0xffe2c8, .35, 2200, 200, 0]]) { const l = new T.DirectionalLight(kleur, sterkte); l.position.set(...plaats); S.add(l); }
 
   const doek = () => { const c = document.createElement('canvas'); c.width = c.height = 2048; const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return { X: c.getContext('2d'), t }; };
-  const voor = doek(), achter = doek();
-  const stof = [voor, achter].map(d => new T.MeshStandardMaterial({ map: d.t, roughness: .82, shadowSide: T.DoubleSide }));
-  const binnen = new T.MeshStandardMaterial({ color: 0x2a2a2d, roughness: 1, side: T.BackSide });
-  const boord = new T.MeshStandardMaterial({ color: 0x1b1b1e, roughness: .9, side: T.DoubleSide });
-  const donkerBoord = new T.MeshStandardMaterial({ color: 0x232326, roughness: .92, side: T.DoubleSide });
+  const voor = doek(), achter = doek(), inkt = document.createElement('canvas').getContext('2d');
+  inkt.canvas.width = inkt.canvas.height = 2048;
+  const stof = [voor, achter].map(d => new T.MeshStandardMaterial({ map: d.t, roughness: .78 }));
+  const binnen = [new T.MeshStandardMaterial({ roughness: 1, side: T.BackSide }), new T.MeshStandardMaterial({ map: achter.t, color: 0x9a9a9a, roughness: 1, side: T.BackSide })];
+  const boord = new T.MeshStandardMaterial({ roughness: .9, side: T.DoubleSide }), donkerBoord = new T.MeshStandardMaterial({ color: 0x232326, roughness: .9 });
   const geo = (p, i, uv) => { const g = new T.BufferGeometry; g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); if (uv) g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setIndex(i); g.computeVertexNormals(); return g; };
-  const vorm = (g, m) => { const h = new T.Mesh(g, m); h.castShadow = h.receiveShadow = true; h.position.y = 30; return h; };
   // normalen op de naad gelijk maken, zodat voor- en achterpand vloeiend aansluiten
   const naad = gs => { const q = {}; for (const g of gs) { const p = g.attributes.position, N = g.attributes.normal; for (let j = 0; j < p.count; j++) (q[[p.getX(j).toFixed(1), p.getY(j).toFixed(1), p.getZ(j).toFixed(1)]] ??= []).push([N, j]); }
     for (const l of Object.values(q)) if (l.length > 1) { const v = new T.Vector3; l.forEach(([N, j]) => v.add(new T.Vector3().fromBufferAttribute(N, j))); v.normalize(); l.forEach(([N, j]) => N.setXYZ(j, v.x, v.y, v.z)); } };
-  const panden = ['voor', 'achter'].map((n, k) => { const p = D[n].p, uv = []; for (let i = 0; i < p.length; i += 3) uv.push(((k ? -p[i] : p[i]) + 880) / 1760, 1 - (860 - p[i + 1]) / 1760); return geo(p, D[n].i, uv); });
-  naad(panden);
 
-  // halslijn
-  const K = new T.CatmullRomCurve3(Array.from({ length: D.kraag.length / 3 }, (_, i) => new T.Vector3(...D.kraag.slice(i * 3, i * 3 + 3))), true);
-  const n = 160, P = K.getSpacedPoints(n).slice(0, n), c = P.reduce((s, p) => s.add(p), new T.Vector3).divideScalar(n);
-
-  const groepen = {
-    shirt() {
-      const G = new T.Group; panden.forEach((g, k) => G.add(vorm(g, stof[k]), vorm(g, binnen)));
-      const w = 14, ps = [], ix = [];
-      P.forEach((p, i) => { const t = P[(i + 1) % n].clone().sub(P[(i + n - 1) % n]).normalize(), d = new T.Vector3(c.x - p.x, 0, c.z - p.z).normalize().multiplyScalar(.75); d.y = .8; d.addScaledVector(t, -d.dot(t)).normalize(); const o = t.clone().cross(d);
-        for (let j = 0; j < w; j++) { const q = j / w * 2 * Math.PI, v = p.clone().addScaledVector(d, 13 + 21 * Math.cos(q)).addScaledVector(o, 6 * Math.sin(q)); ps.push(v.x, v.y, v.z); const A = i * w + j, B = i * w + (j + 1) % w, E = ((i + 1) % n) * w + j, F = ((i + 1) % n) * w + (j + 1) % w; ix.push(A, B, E, B, F, E); } });
-      G.add(vorm(geo(ps, ix), boord));
-      return G;
-    },
-    // opwarmtrui: hetzelfde shirt met lange mouwen en een opstaande kraag
-    trui() {
-      const U = new T.Group;
- const lang=p=>{const sm=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)},h0=-.823,pad=[[470,480,h0]];
-  for(let q=1;q<=1200;q++){const[x,y]=pad[q-1],h=h0-.42*sm(60,700,q);pad.push([x+Math.cos(h),y+Math.sin(h),h])}
-  for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),ax=Math.abs(x),w=sm(425,540,ax);if(!w||y<60)continue;
-   const s=(ax-470)*Math.cos(h0)+(y-480)*Math.sin(h0),q=-(ax-470)*Math.sin(h0)+(y-480)*Math.cos(h0);if(s<=0)continue;
-   const L=Math.min(1199,s*(1+1.6*sm(0,330,s))),[X0,Y0,h]=pad[L|0],k=1-.3*sm(150,900,L),v=(q+30)*k-30+3.5*Math.sin(L*.028+z*.01)*sm(120,400,L);
-   const nx=X0-Math.sin(h)*v,ny=Y0+Math.cos(h)*v;p.setXYZ(i,Math.sign(x)*(ax+(nx-ax)*w),y+(ny-y)*w,z*(1+(k-1)*w)+4*Math.sin(L*.03+q*.012)*sm(120,400,L))}};
-
-      const gs = panden.map(g => { const h = g.clone(); lang(h.attributes.position); h.computeVertexNormals(); return h; });
-      naad(gs); gs.forEach((g, k) => U.add(vorm(g, stof[k]), vorm(g, binnen)));
- {const ps=[],ix=[],h=9;P.forEach((p,i)=>{for(let j=0;j<h;j++){const f=j/(h-1),e=1-.1*f;ps.push(c.x+(p.x-c.x)*e,p.y-14+f*(118-.42*(p.y-c.y)),c.z+(p.z-c.z)*e+Math.sin(f*3)*5);if(j<h-1){const A=i*h+j,E=((i+1)%n)*h+j;ix.push(A,E,A+1,E,E+1,A+1)}}});
-  const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(ps,3));g.setIndex(ix);g.computeVertexNormals();const m=new T.Mesh(g,donkerBoord);m.castShadow=m.receiveShadow=true;m.position.y=30;U.add(m)}
-
-      U.scale.setScalar(.88); U.position.y = 40;
-      return U;
-    },
-    // broekje: twee pijpen die bovenaan in elkaar overlopen
-    broek() {
-      const B = new T.Group;
- {const mix=(a,b,f)=>a+(b-a)*f,gl=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)},rij=70,kol=96;
-  const [mv,ma]=stof.map(m=>{const x=m.clone();x.side=T.DoubleSide;x.shadowSide=null;return x});
-  for(const kant of[-1,1]){const ps=[],uv=[],ix=[[],[]];
-   for(let i=0;i<=rij;i++){const f=i/rij,y=560-1130*f,m=gl(.46,.7,f),W=mix(mix(425,520,gl(0,.45,f)),610,gl(.4,1,f)),D=mix(185,235,gl(0,.5,f));
-    for(let j=0;j<=kol;j++){const t=j/kol*2*Math.PI,C=Math.cos(t),Z=Math.sin(t),bx=C>0?W*C:0,bz=C>0?D*Z:D*Math.sign(Z)*(1-Math.min(1,-C*1.02))**.6;
-     const cx=(W+18)/2,rx=W-cx;let x=mix(bx,cx+rx*C,m),z=mix(bz,D*1.02*Z,m);
-     const pl=gl(.1,1,f)*(11*Math.sin(t*5+f*3+kant)+7*Math.sin(t*9-f*5));x+=pl*C*(C>0?1:m);z+=pl*Z;
-     ps.push(kant*x,y-(m*24*C*f),z);uv.push((kant*x+880)/1760,1-(860-y)/1760)}}
-   for(let i=0;i<rij;i++)for(let j=0;j<kol;j++){const a=i*(kol+1)+j,b=a+1,d=a+kol+1,e=d+1,l=ix[j<kol/2?0:1];kant>0?l.push(a,b,d,b,e,d):l.push(a,d,b,b,d,e)}
-   ix.forEach((l,k)=>{const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(ps,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex([...ix[0],...ix[1]]);g.computeVertexNormals();g.setIndex(l);const h=new T.Mesh(g,k?ma:mv);h.castShadow=h.receiveShadow=true;B.add(h)})}
-  // elastische band
-  const ps=[],ix=[],N=240;for(let i=0;i<N;i++){const t=i/N*2*Math.PI,q=1+.004*(i%4<2?1:-1);for(const[y,o]of[[482,1.012],[490,1.02],[582,1.012],[592,1],[592,.96],[485,.95]])ps.push(438*o*q*Math.cos(t),y,194*o*q*Math.sin(t));for(let j=0;j<5;j++){const a=i*6+j,b=((i+1)%N)*6+j;ix.push(a,b,a+1,b,b+1,a+1)}}
-  const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(ps,3));g.setIndex(ix);g.computeVertexNormals();const h=new T.Mesh(g,donkerBoord);h.castShadow=h.receiveShadow=true;B.add(h);B.position.y=30;B.scale.setScalar(1.08)}
-
-      return B;
-    },
+  // platte boord langs de halsopening van het shirt
+  const halsboord = K => {
+    const n = 160, w = 14, ps = [], ix = [], P = K.getSpacedPoints(n).slice(0, n), c = P.reduce((s, p) => s.add(p), new T.Vector3).divideScalar(n);
+    P.forEach((p, i) => { const t = P[(i + 1) % n].clone().sub(P[(i + n - 1) % n]).normalize(), d = new T.Vector3(c.x - p.x, 0, c.z - p.z).normalize().multiplyScalar(.75); d.y = .8; d.addScaledVector(t, -d.dot(t)).normalize(); const o = t.clone().cross(d);
+      for (let j = 0; j < w; j++) { const q = j / w * 2 * Math.PI, v = p.clone().addScaledVector(d, -1 + 7 * Math.cos(q)).addScaledVector(o, 4.5 * Math.sin(q)); ps.push(v.x, v.y, v.z); const A = i * w + j, B = i * w + (j + 1) % w, E = ((i + 1) % n) * w + j, F = ((i + 1) % n) * w + (j + 1) % w; ix.push(A, B, E, B, F, E); } });
+    return geo(ps, ix);
   };
-  const gebouwd = {};
-  const groep = () => { const s = st.soort; if (!gebouwd[s]) S.add(gebouwd[s] = groepen[s]()); for (const k in gebouwd) gebouwd[k].visible = k === s; return gebouwd[s]; };
+  const bouw = async soort => {
+    const D = await haalModel(soort), G = new T.Group;
+    const panden = ['voor', 'achter'].map((n, k) => { const p = D[n].p, uv = []; for (let i = 0; i < p.length; i += 3) uv.push(((k ? -p[i] : p[i]) + 880) / 1760, 1 - (860 - p[i + 1]) / 1760); return geo(p, D[n].i, uv); });
+    naad(panden);
+    panden.forEach((g, k) => G.add(new T.Mesh(g, stof[k]), new T.Mesh(g, binnen[k])));
+    const punten = Array.from({ length: D.kraag.length / 3 }, (_, i) => new T.Vector3(...D.kraag.slice(i * 3, i * 3 + 3)));
+    G.add(soort === 'shirt' ? new T.Mesh(halsboord(new T.CatmullRomCurve3(punten, true)), boord)
+      : new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(punten, true, 'catmullrom', .01), 200, KADER[soort][3], 8, true), donkerBoord));
+    if (soort === 'shirt') G.children.forEach(m => { m.position.y = 30; });
+    G.visible = false; S.add(G);
+    return G;
+  };
+  const groepen = {};
+  const groep = soort => groepen[soort] ??= bouw(soort);
 
   /* ---------- stof bedrukken ---------- */
-  const vlak = (X, kleur, ...r) => { X.fillStyle = kleur; X.fillRect(...r); };
-  const druk = ([v, a]) => {
+  const haalStof = ({ soort, kit, speler }) => { const n = soort === 'shirt' ? kit : soort; return Promise.all([beeld(n + '-voor'), beeld(n + '-achter'), speler && soort === 'shirt' ? beeld(kit + '-plooi') : null]); };
+  const druk = ([v, a, plooi]) => {
     const { kit, soort, speler, sponsor: sp } = st, k = KIT[kit], F = voor.X, A = achter.X;
     F.drawImage(v, 0, 0, 2048, 2048); A.drawImage(a, 0, 0, 2048, 2048);
-    if (soort === 'broek') {
-      vlak(F, ZWART, 0, 0, 2048, 2048); vlak(A, ZWART, 0, 0, 2048, 2048); F.drawImage(v, 690, 480, 210, 130, 1330, 1270, 190, 118);
-    } else if (soort === 'trui') {
-      vlak(F, ZWART, 640, 680, 780, 320); vlak(F, ZWART, 895, 0, 265, 2048); vlak(A, '#1b1a1d', 600, 1270, 850, 470); vlak(A, '#1b1a1d', 860, 0, 330, 2048);
-      for (const X of [F, A]) { vlak(X, '#4a4b50', 500, 762, 1048, 118); vlak(X, WIT, 500, 750, 1048, 14); }
-      vlak(F, '#0b0b0c', 1017, 0, 14, 590); vlak(F, '#8c8c90', 1019, 560, 10, 42);
-    } else {
-      if (sp?.plek === 'borst') vlak(F, ZWART, 640, 680, 780, 320);
-      if (sp?.plek === 'rug') vlak(A, '#1b1a1d', 600, 1270, 850, 470);
-      A.fillStyle = k.inkt; if (speler) rug(A, speler);
+    // een plaats leegmaken: een effen stuk stof van de rug eroverheen, met zachte randen zodat je de lap niet ziet
+    const m = a.width / 2048, leeg = (X, van, naar, h, rand) => {
+      const x = 630, b = 788;
+      inkt.setTransform(1, 0, 0, 1, 0, 0); inkt.globalCompositeOperation = 'source-over'; inkt.clearRect(0, 0, 2048, 2048);
+      inkt.drawImage(a, x * m, van * m, b * m, h * m, x, naar, b, h);
+      inkt.globalCompositeOperation = 'destination-in';
+      for (const [g, r] of [[inkt.createLinearGradient(x, 0, x + b, 0), 60 / b], [inkt.createLinearGradient(0, naar, 0, naar + h), rand / h]]) { g.addColorStop(0, '#0000'); g.addColorStop(r, '#000'); g.addColorStop(1 - r, '#000'); g.addColorStop(1, '#0000'); inkt.fillStyle = g; inkt.fillRect(x, naar, b, h); }
+      X.drawImage(inkt.canvas, 0, 0);
+    };
+    if (soort === 'shirt' && sp?.plek === 'borst') leeg(F, 690, 688, 328, 22);
+    if (soort === 'shirt' && sp?.plek === 'rug') leeg(A, 780, 1270, 478, 40);
+    if (speler && soort === 'shirt') {
+      inkt.globalCompositeOperation = 'source-over'; inkt.clearRect(0, 0, 2048, 2048); inkt.fillStyle = k.inkt; rug(inkt, speler);
+      // de plooien van de stof lopen door over naam en nummer
+      inkt.globalCompositeOperation = 'source-atop'; inkt.drawImage(plooi, 0, 0, 2048, 2048);
+      A.globalAlpha = .97; A.drawImage(inkt.canvas, 0, 0); A.globalAlpha = 1;
     }
-    if (sp) { const X = sp.plek === 'rug' ? A : F; X.fillStyle = k.inkt; sponsor(X, sp); }
+    if (sp) { const X = ACHTERAAN.includes(sp.plek) ? A : F; X.fillStyle = k.inkt; sponsor(X, sp); }
     voor.t.needsUpdate = achter.t.needsUpdate = true;
-    binnen.color.set(k.binnen); boord.color.set(k.boord);
+    binnen[0].color.set(k.binnen); boord.color.set(k.boord);
   };
 
   /* ---------- bewegen ---------- */
-  let hoek = st.hoek ?? 0, doel = null, snel = 6, sleep = null, raf = 0, vorig = 0, zicht = true, kx = 0, ky = 0, tx = 0, ty = 0;
-  const teken = () => { const G = groep(); L3.intensity = st.donker ? 2.2 : 0; G.rotation.set(ky, hoek + kx, 0); R.render(S, C); };
+  let nu = null, hoek = st.hoek ?? 0, doel = null, snel = 6, sleep = null, raf = 0, vorig = 0, zicht = true, kx = 0, ky = 0, tx = 0, ty = 0;
+  const teken = () => { zacht.intensity = st.donker ? 2.9 : 2.05; nu.rotation.set(ky, hoek + kx, 0); R.render(S, C); };
   const stap = t => {
     raf = 0; const dt = Math.min(.05, (t - vorig) / 1000 || 0); vorig = t;
     if (!sleep && doel != null) { hoek = stil ? doel : hoek + (doel - hoek) * Math.min(1, dt * snel); if (Math.abs(doel - hoek) < .002) { hoek = doel; doel = null; } }
@@ -172,10 +143,18 @@ export async function shirt(vak, start = {}) {
   const aan = () => { raf ||= requestAnimationFrame(stap); };
   const naar = (h, s = 6) => { snel = s; doel = h; aan(); };
   const kort = h => h + Math.round((hoek - h) / (2 * Math.PI)) * 2 * Math.PI;
-  const maat = () => { const w = vak.clientWidth, h = vak.clientHeight; if (!w || !h) return; R.setPixelRatio(Math.min(2, devicePixelRatio)); R.setSize(w, h, false); C.aspect = w / h; const H = Math.max(1900, 1800 / C.aspect); C.position.set(0, 120, H / 2 / Math.tan(12 * Math.PI / 180) + 250); C.lookAt(0, 0, 0); C.updateProjectionMatrix(); teken(); };
+  const maat = () => { const w = vak.clientWidth, h = vak.clientHeight; if (!w || !h) return; const [H0, B0, y] = KADER[st.soort]; R.setPixelRatio(Math.min(2, devicePixelRatio)); R.setSize(w, h, false); C.aspect = w / h; C.position.set(0, 120, Math.max(H0, B0 / C.aspect) / 2 / Math.tan(12 * Math.PI / 180) + 250); C.lookAt(0, y, 0); C.updateProjectionMatrix(); teken(); };
 
   let beurt = 0;
-  const zet = async nieuw => { st = { ...st, ...nieuw }; const b = ++beurt, beelden = await kitBeelden(st.kit); if (b === beurt) { druk(beelden); aan(); } };
+  const zet = async nieuw => {
+    st = { ...st, ...nieuw };
+    const b = ++beurt, [G, s] = await Promise.all([groep(st.soort), haalStof(st)]);
+    if (b !== beurt) return;
+    const ander = nu !== G;
+    if (nu) nu.visible = false;
+    nu = G; G.visible = true;
+    druk(s); if (ander) maat(); else aan();
+  };
   await zet({});
   const canvas = R.domElement; canvas.setAttribute('role', 'img'); canvas.setAttribute('aria-label', $label(st));
   maat();
