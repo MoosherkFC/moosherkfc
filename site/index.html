@@ -4,6 +4,9 @@
 <title>Moos Herk FC</title>
 <meta name="description" content="Zaalvoetbalploeg uit Sint-Lambrechts-Herk. Ploeg, wedstrijden, stand en sponsors van Moos Herk FC in de LZV Cup.">
 <meta property="og:title" content="Moos Herk FC"><meta property="og:description" content="Zaalvoetbal uit Sint-Lambrechts-Herk"><meta property="og:type" content="website">
+<meta property="og:url" content="https://moosherkfc.github.io/moosherkfc/">
+<meta property="og:image" content="https://moosherkfc.github.io/moosherkfc/deel.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="De ploeg van Moos Herk FC, kampioen 3e Klasse LZV">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="favicon.png">
 <style>
 @font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(barlow-latin-400-normal.woff2) format("woff2")}
@@ -35,7 +38,7 @@ nav{display:flex;align-items:center;flex-wrap:wrap;gap:0 24px}nav img{width:64px
 nav a{min-height:44px;display:flex;align-items:center;text-decoration:none}nav a:hover{text-decoration:underline}
 .kop h1{position:absolute;z-index:0;left:0;right:0;top:calc(var(--h)*.47);transform:translateY(-54%);display:flex;justify-content:space-between;padding:0 1.6vw;font-size:calc((48.2vw - .21*var(--h))/1.76);line-height:.8;color:var(--naam);transition:color .35s}
 .kop:before{content:"";position:absolute;z-index:0;top:0;left:50%;height:var(--h);--sh:var(--h);width:calc(var(--sh)*.4);transform:translateX(-50%);--i:linear-gradient(var(--str),var(--str));--d:calc(var(--sh)*var(--w)) 100% no-repeat;background:var(--i) calc(50% - var(--sh)*var(--a)) 0/var(--d),var(--i) calc(50% + var(--sh)*var(--a)) 0/var(--d),var(--i) calc(50% - var(--sh)*var(--b)) 0/var(--d),var(--i) calc(50% + var(--sh)*var(--b)) 0/var(--d)}
-.vlg{max-width:min(calc(50% - .245*var(--h)),400px)}.vlg .rug{font-size:clamp(28px,3vw,42px);margin:2px 0 8px;text-wrap:balance}.vlg p{margin:0}
+.vlg{max-width:min(calc(50% - .245*var(--h)),400px)}.vlg .rug{font-size:clamp(28px,3vw,42px);margin:2px 0 8px;text-wrap:balance}.vlg p{margin:0}#ag{display:inline-block;padding:9px 0}
 .dr{z-index:1;position:sticky;top:0;height:max(600px,min(100vh,900px));align-self:start;pointer-events:none}
 .vat{position:absolute;inset:0 27% 0;transform:translateX(calc(var(--p,0)*24vw)) scale(calc(1 - var(--p,0)*.17));pointer-events:auto;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .vat:active{cursor:grabbing}
@@ -64,18 +67,18 @@ nav{gap:0 18px}nav img{width:48px;margin:0}
 .lijst{width:auto;padding:28px var(--g) 48px;scroll-margin-top:400px}}
 </style>
 <header class="top" id="top">
-<div class="dr" id="dr"><div class="vat" id="vat"><img id="ps" src="foto-thuis.png" alt="Het thuisshirt van Moos Herk FC"></div>
+<div class="dr" id="dr"><div class="vat" id="vat"><img id="ps" src="foto-thuis.webp" alt="Het thuisshirt van Moos Herk FC"></div>
 <div class="ks"><button type="button" data-k="thuis">Thuis</button><button type="button" data-k="uit">Uit</button><button type="button" id="om">Draai om</button></div></div>
 <div class="inh">
-<div class="kop"><nav aria-label="Menu"><img class="lz" src="logo-zwart.png" width="456" height="475" alt=""><img class="lw" src="logo.png" width="456" height="475" alt=""><a href="#ploeg">Ploeg</a><a href="#seizoen">Seizoen</a><a href="#club">Club</a><a href="#sponsors">Sponsors</a></nav>
+<div class="kop"><nav aria-label="Menu"><img class="lz" src="logo-zwart.webp" width="456" height="475" alt=""><img class="lw" src="logo.webp" width="456" height="475" alt=""><a href="#ploeg">Ploeg</a><a href="#seizoen">Seizoen</a><a href="#club">Club</a><a href="#sponsors">Sponsors</a></nav>
 <h1 aria-label="Moos Herk FC"><span aria-hidden="true">MOOS</span><span aria-hidden="true">HERK</span></h1>
-<div class="vlg" id="vlg"><span>Volgende match</span><div class="rug">Moos Herk FC - Los Diablos</div><p>Zaterdag 2 januari om 20.00 uur in Elckerlyc, Hasselt</p></div></div>
+<div class="vlg" id="vlg"><span>Volgende match</span><div class="rug">Moos Herk FC - Los Diablos</div><p>Zaterdag 2 januari om 20.00 uur in Elckerlyc, Hasselt</p><a id="ag" download="moos-herk-fc.ics">Zet in agenda</a></div></div>
 <div class="lijst" id="ploeg"><h2>Ploeg</h2>
 <table class="sel"><thead><tr><th></th><th>Kies een speler</th><th>Match</th><th>Goal</th><th>Assist</th></tr></thead><tbody id="sq"></tbody></table>
 <p>Cijfers van dit seizoen, <a href="https://www.lzvcup.be/teams/detail/2207">LZV Cup</a>, <span class="dag">27 december 2026</span>.</p></div>
 </div>
 </header>
-<div class="kamp"><img src="kampioen.jpg" width="1350" height="1133" alt="Kampioen 3e Klasse LZV 2025-2026: de ploeg van Moos Herk FC in het zwarte thuisshirt, met de keeper in het oranje"></div>
+<div class="kamp"><img loading="lazy" src="kampioen.webp" width="1350" height="1133" alt="Kampioen 3e Klasse LZV 2025-2026: de ploeg van Moos Herk FC in het zwarte thuisshirt, met de keeper in het oranje"></div>
 <style>
 .kamp{background:#050506}.kamp img{display:block;width:min(100%,1060px,120vh);height:auto;margin:0 auto;-webkit-mask:linear-gradient(90deg,transparent,#000 12% 88%,transparent),linear-gradient(#000 86%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 12% 88%,transparent),linear-gradient(#000 86%,transparent);mask-composite:intersect}
 
@@ -90,10 +93,11 @@ section{padding:80px var(--g)}
 .szn .bron{margin-top:16px;font-size:15px;color:var(--soft)}
 #club{margin-top:64px}#club>p{margin-top:20px}#club h3{margin-top:24px}#club h3+p{margin-top:0}
 .pal td{padding:11px 0;border-top:1px solid var(--line);vertical-align:baseline}.pal td:last-child{text-align:right}.pal .rug{font-size:27px}
-@media(max-width:700px){section{padding-block:56px}.szn{grid-template-columns:minmax(0,1fr)}}
+#ma{display:none}
+@media(max-width:700px){#mt:not(.alles) .meer{display:none}#ma{display:block;width:100%;min-height:48px;border-top:1px solid var(--line);font-weight:600;text-decoration:underline;text-underline-offset:4px}section{padding-block:56px}.szn{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="seizoen"><div class="szn">
-<div><h2 id="hs">Seizoen 2026-2027</h2><table class="mt"><tbody id="mt"></tbody></table><p class="bron">Onze goals staan eerst.<span id="zd"></span></p></div>
+<div><h2 id="hs">Seizoen 2026-2027</h2><table class="mt"><tbody id="mt"></tbody></table><button type="button" id="ma" aria-expanded="false" aria-controls="mt">Toon alle matchen</button><p class="bron">Onze goals staan eerst.<span id="zd"></span></p></div>
 <div><h2 id="hr">Stand 2e Klasse Hasselt</h2><table class="sd"><thead><tr><th></th><th>Ploeg</th><th>Match</th><th>Saldo</th><th>Ptn</th></tr></thead><tbody id="tb"></tbody></table><p class="bron">Op <span class="dag">27 december 2026</span>. <a href="https://www.lzvcup.be/teams/overview/2207">Actuele stand bij de LZV Cup</a></p>
 <div id="club"><h2 id="hp">Elk jaar een klasse hoger</h2><table class="pal"><tbody id="pal"><tr><td>2024-2025</td><td>4e Klasse B</td><td class="rug">3e</td></tr><tr><td>2025-2026</td><td>3e Klasse</td><td class="rug">Kampioen</td></tr><tr><td>2026-2027</td><td>2e Klasse</td><td>bezig</td></tr></tbody></table>
 <p>In april 2024 richtten de aspi's van Chiro Herk een zaalvoetbalploeg op, de Herkse Aspi's. Na een zomer vol tornooien wilden ook jongeren van buiten de Chiro meedoen. Zo werd het Moos Herk FC, met het oranje van de aspi's en de skyline van Sint-Lambrechts-Herk in het logo.</p><p>Moos-Herk is dialect voor het dorp. Moos betekent modder.</p>
@@ -104,7 +108,7 @@ section{padding:80px var(--g)}
 .act{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.act img{display:block;width:100%;height:auto;aspect-ratio:1.85;object-fit:cover}
 @media(max-width:700px){.act{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.act img{flex:0 0 88%;scroll-snap-align:center}}
 </style>
-<div class="act" tabindex="0" role="group" aria-label="Foto's van de ploeg"><img src="actie-1.jpg" width="1080" height="622" loading="lazy" alt="Twee spelers in het zwarte thuisshirt tijdens een match" style="object-position:50% 40%"><img src="actie-2.jpg" width="1080" height="504" loading="lazy" alt="Een speler aan de bal, met nummer 21 Biesmans op de voorgrond"><img src="actie-3.jpg" width="1080" height="557" loading="lazy" alt="Spelers Neven en Claessen na een goal, met de keeper voor zijn doel"><img src="actie-4.jpg" width="1080" height="702" loading="lazy" alt="De keeper in het geel trapt uit" style="object-position:50% 45%"></div>
+<div class="act" tabindex="0" role="group" aria-label="Foto's van de ploeg"><img src="actie-1.webp" width="1080" height="622" loading="lazy" alt="Twee spelers in het zwarte thuisshirt tijdens een match" style="object-position:50% 40%"><img src="actie-2.webp" width="1080" height="504" loading="lazy" alt="Een speler aan de bal, met nummer 21 Biesmans op de voorgrond"><img src="actie-3.webp" width="1080" height="557" loading="lazy" alt="Spelers Neven en Claessen na een goal, met de keeper voor zijn doel"><img src="actie-4.webp" width="1080" height="702" loading="lazy" alt="De keeper in het geel trapt uit" style="object-position:50% 45%"></div>
 <style>
 .shirt{background:var(--k);color:#f6f6f6;padding:0 var(--g);text-align:center}
 .str{height:clamp(110px,15vw,200px);width:clamp(96px,17vw,204px);margin:0 auto;background:linear-gradient(90deg,var(--o) 34%,transparent 34% 66%,var(--o) 66%)}
@@ -121,18 +125,18 @@ footer{padding:clamp(36px,5vw,64px) 0 48px}footer p{margin:0 auto 6px}footer a{d
 @media(max-width:700px){.pk{grid-template-columns:minmax(0,1fr)}.pk .bd{height:240px}.shirt .bd.duo img{width:auto;height:88%}.shirt .bd.duo img+img{margin-left:-14%}}
 </style>
 <div class="shirt" id="sponsors"><h2 class="vh">Sponsors</h2><div class="str"></div>
-<article><img class="inv" src="sponsor-olearys.png" width="880" height="310" alt="O'Learys" style="width:min(600px,84vw)"><p>Sportsbar met bowling en karaoke<br>Maastrichterstraat 49, Hasselt<br><a href="https://olearys.be/hasselt/nl-be">olearys.be</a></p></article>
+<article><img class="inv" loading="lazy" src="sponsor-olearys.webp" width="880" height="310" alt="O'Learys" style="width:min(600px,84vw)"><p>Sportsbar met bowling en karaoke<br>Maastrichterstraat 49, Hasselt<br><a href="https://olearys.be/hasselt/nl-be">olearys.be</a></p></article>
 <div class="str"></div>
-<article><img class="inv" src="sponsor-bapoli.png" width="800" height="448" alt="Pizza's Bapoli" style="width:min(420px,72vw)"><p>Pizza's uit Sint-Lambrechts-Herk<br><a href="https://www.instagram.com/pizzas_bapoli/">@pizzas_bapoli</a></p></article>
+<article><img class="inv" loading="lazy" src="sponsor-bapoli.webp" width="800" height="448" alt="Pizza's Bapoli" style="width:min(420px,72vw)"><p>Pizza's uit Sint-Lambrechts-Herk<br><a href="https://www.instagram.com/pizzas_bapoli/">@pizzas_bapoli</a></p></article>
 <div class="str"></div>
 <article class="uw" id="sponsor-worden"><div class="rug">UW LOGO HIER</div><p>Drie pakketten voor seizoen 2026-2027. Onze sociale media halen elke maand zo'n 17.000 weergaven bij 2.000 accounts.</p>
 <div class="pk">
-<div><div class="bd"><img src="matchday.jpg" width="324" height="405" alt="Matchdaybeeld met bovenaan plaats voor uw logo"></div><div class="rug">€50</div><h3>Sociale media</h3><p>Uw naam in onze verhalen op matchdagen en vast in onze bio.</p></div>
-<div><div class="bd"><img src="pakket-mouw.png" width="620" height="640" alt="Shirt met uw logo op de mouw"></div><div class="rug">€150</div><h3>Sociale media en mouw</h3><p>Alles van €50, plus uw logo of slogan op de mouw van onze shirts.</p></div>
-<div><div class="bd duo"><img src="pakket-voor.png" width="620" height="640" alt="Shirt met uw logo vooraan"><img src="pakket-achter.png" width="620" height="640" alt="Shirt met uw logo achteraan"></div><div class="rug">€200</div><h3>Sociale media en hoofdsponsor</h3><p>Alles van €50, plus uw logo groot op de voor- of achterkant van onze shirts.</p></div>
+<div><div class="bd"><img loading="lazy" src="matchday.webp" width="324" height="405" alt="Matchdaybeeld met bovenaan plaats voor uw logo"></div><div class="rug">€50</div><h3>Sociale media</h3><p>Uw naam in onze verhalen op matchdagen en vast in onze bio.</p></div>
+<div><div class="bd"><img loading="lazy" src="pakket-mouw.webp" width="620" height="640" alt="Shirt met uw logo op de mouw"></div><div class="rug">€150</div><h3>Sociale media en mouw</h3><p>Alles van €50, plus uw logo of slogan op de mouw van onze shirts.</p></div>
+<div><div class="bd duo"><img loading="lazy" src="pakket-voor.webp" width="620" height="640" alt="Shirt met uw logo vooraan"><img loading="lazy" src="pakket-achter.webp" width="620" height="640" alt="Shirt met uw logo achteraan"></div><div class="rug">€200</div><h3>Sociale media en hoofdsponsor</h3><p>Alles van €50, plus uw logo groot op de voor- of achterkant van onze shirts.</p></div>
 </div>
 <p>Interesse? Mail ons.</p><div class="rug ml"><a href="mailto:moosherkfc@gmail.com?subject=Sponsoring%20Moos%20Herk%20FC">moosherkfc@gmail.com</a></div></article>
-<footer><img src="logo-wit.png" width="456" height="475" alt="Moos Herk FC" style="width:120px"><p><a href="https://www.instagram.com/moosherkfc/">@moosherkfc op Instagram</a></p></footer></div>
+<footer><img loading="lazy" src="logo-wit.webp" width="456" height="475" alt="Moos Herk FC" style="width:120px"><p><a href="https://www.instagram.com/moosherkfc/">@moosherkfc op Instagram</a></p></footer></div>
 <script>(async()=>{
 const $=i=>document.getElementById(i);
 // Cijfers: data.json wordt automatisch ververst; hieronder staat een reserve voor als dat bestand ontbreekt.
@@ -141,9 +145,13 @@ try{const x=await Promise.race([fetch('data.json',{cache:'no-cache'}),new Promis
 const net=x=>Array.isArray(x)?x.map(net):typeof x=='string'?x.replace(/[<>&"]/g,''):x;for(const k in D)D[k]=net(D[k]);
 const M=D.matchen.map(([d,u,t,h,z,a,b])=>{const [y,m,g]=d.split('-').map(Number),[k,l]=u.split('.').map(Number);return{at:new Date(y,m-1,g,k,l),u,t,h,z,a,b}});
 const f=(d,o)=>d.toLocaleDateString('nl-BE',o),now=Date.now(),over=x=>+x.at+36e5<now,n=M.find(x=>x.a==null&&!over(x));
-$('mt').innerHTML=M.map(x=>`<tr${x==n?' class="nu"':''}><td>${f(x.at,{weekday:'short',day:'numeric',month:'short'})}</td><td>${x.t}<small>${x.h?'Thuis':'Uit'}, ${x.z}</small></td><td>${x.a!=null?`<span class="rug${x.a>x.b?' w':''}">${x.a}-${x.b}</span>`:over(x)?'<small>volgt</small>':x.u}</td></tr>`).join('');
+const mid=n?M.indexOf(n):M.length;
+$('mt').innerHTML=M.map((x,i)=>`<tr class="${x==n?'nu':''}${i<mid-3||i>mid+2?' meer':''}"><td>${f(x.at,{weekday:'short',day:'numeric',month:'short'})}</td><td>${x.t}<small>${x.h?'Thuis':'Uit'}, ${x.z}</small></td><td>${x.a!=null?`<span class="rug${x.a>x.b?' w':''}">${x.a}-${x.b}</span>`:over(x)?'<small>volgt</small>':x.u}</td></tr>`).join('');
+$('ma').onclick=e=>{const a=$('mt').classList.toggle('alles');e.target.textContent=a?'Toon minder matchen':'Toon alle matchen';e.target.setAttribute('aria-expanded',a)};
 const q=$('vlg');
-if(n){const s=f(n.at,{weekday:'long',day:'numeric',month:'long'});const dg=Math.round((new Date(n.at.getFullYear(),n.at.getMonth(),n.at.getDate())-new Date().setHours(0,0,0,0))/864e5);q.children[0].textContent=dg<1?'Vandaag spelen we':dg==1?'Morgen spelen we':`Volgende match, over ${dg} dagen`;q.children[1].textContent=n.h?`Moos Herk FC - ${n.t}`:`${n.t} - Moos Herk FC`;q.children[2].textContent=`${s[0].toUpperCase()+s.slice(1)} om ${n.u} uur in ${n.z.replace(' Hasselt',', Hasselt')}`}else q.hidden=true;
+if(n){const s=f(n.at,{weekday:'long',day:'numeric',month:'long'});const dg=Math.round((new Date(n.at.getFullYear(),n.at.getMonth(),n.at.getDate())-new Date().setHours(0,0,0,0))/864e5);q.children[0].textContent=dg<1?'Vandaag spelen we':dg==1?'Morgen spelen we':`Volgende match, over ${dg} dagen`;q.children[1].textContent=n.h?`Moos Herk FC - ${n.t}`:`${n.t} - Moos Herk FC`;q.children[2].textContent=`${s[0].toUpperCase()+s.slice(1)} om ${n.u} uur in ${n.z.replace(' Hasselt',', Hasselt')}`
+ const p2=x=>String(x).padStart(2,'0'),ts=d=>`${d.getFullYear()}${p2(d.getMonth()+1)}${p2(d.getDate())}T${p2(d.getHours())}${p2(d.getMinutes())}00`,es=x=>x.replace(/[\\,;]/g,'\\$&');
+ $('ag').href=URL.createObjectURL(new Blob([['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Moos Herk FC//Website//NL','BEGIN:VEVENT',`UID:${ts(n.at)}@moosherkfc`,`DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g,'')}`,`DTSTART:${ts(n.at)}`,`DTEND:${ts(new Date(+n.at+36e5))}`,`SUMMARY:${es(q.children[1].textContent)}`,`LOCATION:${es(n.z)}`,'END:VEVENT','END:VCALENDAR',''].join('\r\n')],{type:'text/calendar'}))}else q.hidden=true;
 // teksten die mee veranderen met het seizoen
 const dag=new Date(D.bijgewerkt+'T12:00').toLocaleDateString('nl-BE',{day:'numeric',month:'long',year:'numeric'});
 for(const e of document.querySelectorAll('.dag'))e.textContent=dag;
@@ -174,10 +182,9 @@ for(const n of['pointerup','pointercancel'])vat.addEventListener(n,()=>{drag=nul
 $('om').onclick=()=>go(Math.cos(goal??a)>0?Math.PI:0);
 const marks=()=>{for(const r of $('sq').rows){const j=PL[r.dataset.i]==wie;r.classList.toggle('aan',j);r.querySelector('button').setAttribute('aria-pressed',j)}
  for(const b of KK){b.disabled=isK();b.setAttribute('aria-pressed',!isK()&&b.dataset.k==kit)}
- $('top').classList.toggle('keeper',isK());$('top').classList.toggle('uit',!isK()&&kit=='uit');const sh=isK()?'keeper':kit;$('ps').src=`foto-${sh}.png`;$('ps').alt=`Het ${sh}shirt van Moos Herk FC`;show?.();kick()};
+ $('top').classList.toggle('keeper',isK());$('top').classList.toggle('uit',!isK()&&kit=='uit');const sh=isK()?'keeper':kit;$('ps').src=`foto-${sh}.webp`;$('ps').alt=`Het ${sh}shirt van Moos Herk FC`;show?.();kick()};
 $('sq').onclick=e=>{const r=e.target.closest('tr');if(r){wie=PL[r.dataset.i];marks();go(Math.PI)}};
 for(const b of KK)b.onclick=()=>{kit=b.dataset.k;marks()};
-for(const k of['uit','keeper'])new Image().src=`foto-${k}.png`;
 marks();
 // naar beneden scrollen: het shirt schuift naast de ploeglijst en toont de rug
 let rug=false;
@@ -186,18 +193,18 @@ const schuif=()=>{const smal=innerWidth<=1040,y=$('ploeg').getBoundingClientRect
  const nu=smal?y<h+60:p>.45;if(nu!=rug){rug=nu;go(nu?Math.PI:0)}};
 addEventListener('scroll',schuif,{passive:true});addEventListener('resize',schuif);schuif();
 const start=async()=>{
- const T=THREE,D=window.SD?SD.j:await(await fetch('shirt.json')).json();
- const im=n=>new T.ImageLoader().loadAsync(window.SD?SD[n]:n+'.jpg');
- const [tv,ta,uv0,ua,kv,ka]=await Promise.all(['thuis-voor','thuis-achter','uit-voor','uit-achter','keeper-voor','keeper-achter'].map(im));
+ const T=THREE,D=await(await fetch('shirt.json')).json();
+ const soort=()=>isK()?'keeper':kit;
+ const KT={thuis:{ink:'#f6f6f6',boord:0x1b1b1e,bin:0x2a2a2d},uit:{ink:'#0e0e10',boord:0xfafafa,bin:0xcfc9c4},keeper:{ink:'#0e0e10',boord:0xf67c08,bin:0xb85a08}};
+ // haalt de beelden van een shirt pas op als het gekozen wordt
+ const haal=async n=>{const[v,b]=await Promise.all(['voor','achter'].map(z=>new T.ImageLoader().loadAsync(`${n}-${z}.webp`)));const t=new T.Texture(v);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;t.needsUpdate=true;KT[n].a=b;KT[n].v=t};
+ await haal('thuis');
  await Promise.race([document.fonts.load('600 100px "Barlow Condensed"','KORUK'),new Promise(r=>setTimeout(r,3000))]).catch(()=>{});
  const cv=document.createElement('canvas');cv.width=cv.height=2048;const X=cv.getContext('2d'),Q=2048/1760;
- const tex=i=>{const t=new T.Texture(i);t.needsUpdate=true;return t};
- const KT={thuis:{v:tex(tv),a:ta,ink:'#f6f6f6',boord:0x1b1b1e,bin:0x2a2a2d},uit:{v:tex(uv0),a:ua,ink:'#0e0e10',boord:0xfafafa,bin:0xcfc9c4},keeper:{v:tex(kv),a:ka,ink:'#0e0e10',boord:0xf67c08,bin:0xb85a08}};
  const tx=[KT.thuis.v,new T.CanvasTexture(cv)];
  // naam en nummer op de rug; lange namen worden smaller gedrukt
  // cijfers getekend naar het voorbeeld van onze echte shirts: [breedte, vorm] bij hoogte 1000
  const CF={"0":[483,"M241 1000Q128 1000 66 953Q5 906 4 819Q1 716 0 608Q0 500 0 392Q1 283 4 181Q5 93 66 46Q128 0 241 0Q354 0 415 46Q476 93 479 181Q481 258 482 338Q483 419 483 500Q483 582 482 662Q481 742 479 819Q476 906 415 953Q354 1000 241 1000ZM241 910Q338 910 341 837Q345 717 347 599Q348 481 347 371Q345 260 341 163Q339 89 241 89Q143 89 140 163Q138 251 137 339Q135 427 135 513Q135 599 137 681Q138 762 140 837Q143 910 241 910Z"],"2":[486,"M4 1000Q3 977 3 960Q2 944 2 930Q1 916 1 900Q1 884 1 863Q1 842 2 811Q4 731 27 676Q50 621 91 583Q132 546 187 517L265 474Q314 445 329 410Q343 375 345 339Q348 296 348 253Q348 209 345 166Q343 127 318 108Q293 90 238 90Q188 90 164 108Q141 127 139 166Q138 214 138 263Q138 311 140 360H4Q2 329 1 298Q1 266 0 237Q0 207 1 184Q6 85 62 43Q117 0 240 0Q327 0 379 18Q431 37 455 77Q480 118 484 183Q485 200 486 220Q486 241 486 262Q486 284 486 303Q486 323 485 339Q482 398 462 439Q442 481 405 513Q368 545 314 575L229 619Q198 637 179 668Q160 698 151 735Q142 772 142 811V903H478V1000Z"],"3":[494,"M251 1000Q122 1000 64 957Q5 914 1 815Q1 789 0 765Q0 741 0 714Q1 687 1 652H140V828Q140 870 167 890Q193 910 247 910Q301 910 326 890Q352 870 352 828Q355 775 355 717Q355 659 352 609Q350 563 325 539Q299 515 230 515L129 516L124 424L334 97H6V0H494L492 91L276 420Q387 425 437 469Q486 513 490 607Q492 640 493 670Q494 699 494 724Q494 750 493 772Q492 795 490 815Q486 914 430 957Q374 1000 251 1000Z"],"4":[557,"M306 1000V708H0V618L241 0H438V611H557V708H438V1000ZM136 611H306L324 351L339 98H306L226 351Z"],"5":[496,"M251 1000Q122 1000 64 957Q6 914 2 815Q0 771 0 732Q0 693 2 652H141Q139 679 138 711Q138 742 138 772Q139 802 140 828Q144 870 169 890Q193 910 247 910Q300 910 325 890Q350 870 353 828Q358 755 359 688Q359 620 354 548Q352 509 329 490Q306 472 258 472Q224 472 201 481Q177 491 163 508Q150 526 149 550H17V0H481V97H155V437H182Q198 414 233 397Q269 380 317 380Q403 380 446 423Q488 466 493 546Q495 596 496 641Q496 686 495 729Q494 773 491 815Q484 881 459 922Q434 963 384 981Q334 1000 251 1000Z"],"7":[497,"M66 1000 356 98H0V0H497V97L211 1000Z"],"8":[480,"M239 1000Q118 1000 63 957Q8 915 2 817Q0 793 0 765Q0 738 1 705Q2 672 4 631Q9 575 34 543Q59 511 110 494V474Q70 463 44 436Q19 410 11 366Q9 333 7 300Q5 267 5 238Q5 208 6 182Q11 85 66 42Q120 0 239 0Q359 0 413 42Q467 85 473 182Q475 208 474 238Q474 267 472 300Q471 333 467 366Q460 410 435 436Q410 463 370 474V494Q417 512 443 544Q469 575 476 631Q480 693 480 737Q480 780 477 817Q472 915 416 957Q361 1000 239 1000ZM239 910Q292 910 316 891Q340 871 340 830Q341 793 342 759Q342 725 342 691Q341 656 340 620Q339 577 315 557Q291 536 239 536Q188 536 164 557Q140 577 139 620Q138 675 138 725Q138 775 139 830Q140 871 164 891Q188 910 239 910ZM239 434Q291 434 315 413Q340 393 340 350Q341 302 342 260Q342 217 340 170Q339 128 315 109Q292 89 239 89Q188 89 164 109Q140 128 139 170Q139 193 138 216Q138 238 138 260Q138 282 138 304Q139 326 139 350Q140 393 164 413Q188 434 239 434Z"],"1":[213,"M0 0H213V1000H80V122H0Z"],"6":[493,"M327 0L204 0L181 46L151 126L89 266L82 285L30 446L16 497L5 545L4 558L0 572L0 630L2 647L2 710L6 754L6 783L10 811L14 826L21 846L40 885L63 919L84 942L111 963L144 979L175 989L207 996L228 998L232 1000L253 1000L255 998L262 997L308 992L350 977L391 954L414 936L442 905L458 881L476 841L485 804L488 762L490 638L492 608L493 604L493 544L488 515L481 493L471 469L451 431L429 402L404 378L378 360L342 345L308 337L275 336L258 337L236 342L200 352L196 352L194 350L195 340L208 302L248 198L330 10L330 6ZM232 457L262 457L281 459L300 465L317 476L334 494L344 510L356 540L360 553L367 592L364 640L363 755L358 789L351 814L340 837L326 856L308 872L286 885L267 891L252 893L241 893L225 888L190 874L173 863L159 847L149 831L144 821L134 791L127 754L122 698L121 620L123 597L133 551L144 525L161 498L171 486L187 472L196 466L213 459Z"],"9":[493,"M166 1000L289 1000L312 954L342 874L404 734L411 715L464 554L477 503L488 455L489 442L493 428L493 370L492 353L491 290L487 246L487 217L483 189L480 174L472 154L453 115L431 81L409 58L383 37L350 21L319 11L286 4L266 2L261 0L240 0L239 2L231 3L185 8L144 23L103 46L80 64L51 95L35 119L17 159L8 196L5 238L4 362L2 392L0 396L0 456L5 485L12 507L22 531L43 569L64 598L89 622L115 640L151 655L185 663L219 664L235 663L257 658L293 648L297 648L300 650L298 660L285 698L246 802L164 990L163 994ZM262 543L231 543L212 541L194 535L177 524L159 506L149 490L137 460L134 447L127 408L129 360L130 245L135 211L142 186L153 163L167 144L185 128L207 115L227 109L241 107L252 107L268 112L303 126L320 137L334 153L344 169L349 179L359 209L367 246L371 302L372 380L370 403L360 449L349 475L333 502L322 514L306 528L297 534L280 541Z"]};
- const soort=()=>isK()?'keeper':kit;
  const druk=()=>{const k=KT[soort()];X.setTransform(1,0,0,1,0,0);X.drawImage(k.a,0,0,2048,2048);X.fillStyle=k.ink;X.textAlign='center';
   const nm=wie[1].split(' ').slice(1).join(' ').toUpperCase(),h=148;X.font=`600 ${h/.7}px "Barlow Condensed","Arial Narrow",sans-serif`;
   const w=X.measureText(nm).width*.78,f=Math.min(1,630/w),v=Math.sqrt(f);X.setTransform(Q*.78*f/v*v,0,0,Q*v,1024,(458-(1-v)*h/2-40)*Q);X.fillText(nm,0,0);
@@ -216,7 +223,7 @@ const start=async()=>{
   for(let i=0;i<p.length;i+=3)uv.push(((k?-p[i]:p[i])+880)/1760,1-(860-p[i+1])/1760);
   g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(D[n].i);g.computeVertexNormals();
   const N=g.attributes.normal;for(let i=0;i<p.length;i+=3)(seam[[p[i],p[i+1],p[i+2]]]??=[]).push([N,i/3]);
-  const t=tx[k];for(const q of[t,KT.thuis.v,KT.uit.v,KT.keeper.v]){q.colorSpace=T.SRGBColorSpace;q.anisotropy=R.capabilities.getMaxAnisotropy()}
+  const t=tx[k];t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;
   const m=new T.Mesh(g,new T.MeshStandardMaterial({map:t,roughness:.82}));m.castShadow=m.receiveShadow=true;m.material.shadowSide=T.DoubleSide;if(!k)voor=m.material;
   const b=new T.Mesh(g,inn);b.receiveShadow=true;G.add(m,b)});
  for(const q of Object.values(seam))if(q.length>1){const v=new T.Vector3;q.forEach(([N,i])=>v.add(new T.Vector3().fromBufferAttribute(N,i)));v.normalize();q.forEach(([N,i])=>N.setXYZ(i,v.x,v.y,v.z))}
@@ -227,14 +234,13 @@ const start=async()=>{
  const kg=new T.BufferGeometry;kg.setAttribute('position',new T.Float32BufferAttribute(ps,3));kg.setIndex(ix);kg.computeVertexNormals();
  const km=new T.Mesh(kg,new T.MeshStandardMaterial({color:0xfafafa,roughness:.9,side:T.DoubleSide}));km.castShadow=km.receiveShadow=true;G.add(km);
  G.children.forEach(m=>m.position.y=30);
- show=()=>{const k=KT[soort()];voor.map=k.v;km.material.color.set(k.boord);inn.color.set(k.bin);druk()};show();
+ show=()=>{const n=soort(),k=KT[n];if(!k.v){haal(n).then(()=>{if(n==soort()){show();kick()}}).catch(console.error);return}voor.map=k.v;km.material.color.set(k.boord);inn.color.set(k.bin);druk()};show();
  const size=()=>{const W=innerWidth>1040?document.documentElement.clientWidth:el.clientWidth,H=el.clientHeight-(innerWidth>1040?0:46);if(!W)return;R.setPixelRatio(Math.min(2,devicePixelRatio));R.setSize(W,H,false);C.aspect=W/H;const h=Math.max(1900,1800/C.aspect);C.position.set(0,120,h/2/Math.tan(12*Math.PI/180)+250);C.lookAt(0,0,0);C.updateProjectionMatrix();kick()};
  draw=r=>{G.rotation.y=r;R.render(S,C);if(!R.domElement.parentNode){vat.append(R.domElement);$('ps').style.display='none';if(!stil&&!rug){goal=a+2*Math.PI;snel=1.7}}};
  const ro=new ResizeObserver(size);ro.observe(el);size();
 };
 // lukt 3D niet, dan blijft de afbeelding staan
-const sd=document.createElement('script');sd.src='shirts.js';document.head.append(sd);
 const s=document.createElement('script'),fail=()=>{$('om').style.display='none'};
-s.src='three.min.js';const sdk=new Promise((g,x)=>{sd.onload=g;sd.onerror=x});s.onload=()=>sdk.then(start).catch(e=>{console.error(e);fail()});s.onerror=fail;document.head.append(s);
+s.src='three.min.js';s.onload=()=>start().catch(e=>{console.error(e);fail()});s.onerror=fail;document.head.append(s);
 const seen=new IntersectionObserver(([e])=>{vis=e.isIntersecting;if(vis)kick()});seen.observe(el);
 })()</script></body></html>
