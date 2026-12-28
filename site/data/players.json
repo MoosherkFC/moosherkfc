@@ -1,0 +1,236 @@
+[
+  {
+    "nr": 1,
+    "voornaam": "Devon",
+    "achternaam": "Snoeckx",
+    "positie": "Keeper",
+    "foto": "",
+    "actief": true,
+    "historiek": {
+      "2024-2025": { "wedstrijden": 12, "goals": 5, "assists": 7 },
+      "2025-2026": { "wedstrijden": 8, "goals": 2, "assists": 7 }
+    }
+  },
+  {
+    "nr": 1,
+    "voornaam": "Thibault",
+    "achternaam": "Meeus",
+    "positie": "",
+    "foto": "",
+    "actief": false,
+    "verborgen": true,
+    "historiek": {
+      "2024-2025": { "wedstrijden": 9, "goals": 0, "assists": 2 },
+      "2025-2026": { "wedstrijden": 5, "goals": 0, "assists": 0 }
+    }
+  },
+  {
+    "nr": 2,
+    "voornaam": "Rob",
+    "achternaam": "Vanbockryck",
+    "positie": "",
+    "foto": "",
+    "actief": true,
+    "historiek": {
+      "2024-2025": { "wedstrijden": 13, "goals": 10, "assists": 10 },
+      "2025-2026": { "wedstrijden": 7, "goals": 6, "assists": 0 }
+    }
+  },
+  {
+    "nr": 6,
+    "voornaam": "Arnoud",
+    "achternaam": "Bollen",
+    "positie": "",
+    "foto": "",
+    "actief": true,
+    "historiek": {
+      "2024-2025": { "wedstrijden": 17, "goals": 6, "assists": 4 },
+      "2025-2026": { "wedstrijden": 12, "goals": 3, "assists": 1 }
+    }
+  },
+  {
+    "nr": 7,
+    "voornaam": "Adrian",
+    "achternaam": "Koruk",
+    "positie": "",
+    "foto": "",
+    "actief": true,
+    "historiek": {
+      "2024-2025": { "wedstrijden": 16, "goals": 27, "assists": 26 },
+      "2025-2026": { "wedstrijden": 5, "goals": 5, "assists": 3 }
+    }
+  },
+  {
+    "nr": 8,
+    "voornaam": "Lars",
+    "achternaam": "Ponet",
+    "positie": "",
+    "foto": "",
+    "actief": true,
+    "historiek": {
+      "2024-2025": { "wedstrijden": 5, "goals": 9, "assists": 5 },
+      "2025-2026": { "wedstrijden": 11, "goals": 5, "assists": 13 }
+    }
+  },
+  {
+    "nr": 9,
+    "voornaam": "Maxime",
+    "achternaam": "Menten",
+    "positie": "",
+    "foto": "",
+    "actief": true,
+    "historiek": {
+      "2024-2025": { "wedstrijden": 8, "goals": 2, "assists": 1 },
+      "2025-2026": { "wedstrijden": 8, "goals": 2, "assists": 2 }
+    }
+  },
+  {
+    "nr": 10,
+    "voornaam": "Pieter",
+    "achternaam": "Neven",
+    "positie": "",
+    "foto": "",
+    "actief": true,
+    "historiek": {
+      "2024-2025": { "wedstrijden": 12, "goals": 31, "assists": 25 },
+      "2025-2026": { "wedstrijden": 15, "goals": 31, "assists": 24 }
+    }
+  },
+  {
+    "nr": 11,
+    "voornaam": "Adem",
+    "achternaam": "Koruk",
+    "positie": "",
+    "foto": "",
+    "actief": true,
+    "historiek": {
+      "2024-2025": { "wedstrijden": 15, "goals": 10, "assists": 13 },
+      "2025-2026": { "wedstrijden": 17, "goals": 4, "assists": 20 }
+    }
+  },
+  {
+    "nr": 14,
+    "voornaam": "Staf",
+    "achternaam": "Stiers",
+    "positie": "",
+    "foto": "",
+    "actief": true,
+    "historiek": {
+      "2024-2025": { "wedstrijden": 8, "goals": 13, "assists": 5 },
+      "2025-2026": { "wedstrijden": 16, "goals": 34, "assists": 21 }
+    }
+  },
+  {
+    "nr": 15,
+    "voornaam": "Thibe",
+    "achternaam": "Claessen",
+    "positie": "",
+    "foto": "",
+    "actief": true,
+    "historiek": {
+      "2024-2025": { "wedstrijden": 12, "goals": 13, "assists": 13 },
+      "2025-2026": { "wedstrijden": 15, "goals": 9, "assists": 8 }
+    }
+  },
+  {
+    "nr": 17,
+    "voornaam": "Arthur",
+    "achternaam": "Briers",
+    "positie": "",
+    "foto": "",
+    "actief": true,
+    "historiek": {
+      "2024-2025": { "wedstrijden": 6, "goals": 0, "assists": 0 },
+      "2025-2026": { "wedstrijden": 13, "goals": 16, "assists": 13 }
+    }
+  },
+  {
+    "nr": 20,
+    "voornaam": "Kamiel",
+    "achternaam": "Smets",
+    "positie": "",
+    "foto": "",
+    "actief": true,
+    "historiek": {}
+  },
+  {
+    "nr": 21,
+    "voornaam": "Rien",
+    "achternaam": "Biesmans",
+    "positie": "",
+    "foto": "",
+    "actief": true,
+    "historiek": {
+      "2024-2025": { "wedstrijden": 10, "goals": 7, "assists": 4 },
+      "2025-2026": { "wedstrijden": 5, "goals": 0, "assists": 0 }
+    }
+  },
+  {
+    "nr": 19,
+    "voornaam": "Daan",
+    "achternaam": "Stiers",
+    "positie": "",
+    "foto": "",
+    "actief": false,
+    "historiek": {
+      "2025-2026": { "wedstrijden": 2, "goals": 1, "assists": 2 }
+    }
+  },
+  {
+    "nr": 8,
+    "voornaam": "Noah",
+    "achternaam": "Polders",
+    "positie": "",
+    "foto": "",
+    "actief": false,
+    "historiek": {
+      "2024-2025": { "wedstrijden": 10, "goals": 10, "assists": 13 }
+    }
+  },
+  {
+    "nr": 20,
+    "voornaam": "Michiel",
+    "achternaam": "Martens",
+    "positie": "",
+    "foto": "",
+    "actief": false,
+    "historiek": {
+      "2024-2025": { "wedstrijden": 1, "goals": 0, "assists": 2 }
+    }
+  },
+  {
+    "nr": 23,
+    "voornaam": "Ethan",
+    "achternaam": "Katunda",
+    "positie": "",
+    "foto": "",
+    "actief": false,
+    "historiek": {
+      "2024-2025": { "wedstrijden": 1, "goals": 0, "assists": 0 },
+      "2025-2026": { "wedstrijden": 1, "goals": 0, "assists": 0 }
+    }
+  },
+  {
+    "nr": 35,
+    "voornaam": "Gaby",
+    "achternaam": "Ndayizeye",
+    "positie": "",
+    "foto": "",
+    "actief": false,
+    "historiek": {
+      "2025-2026": { "wedstrijden": 1, "goals": 4, "assists": 2 }
+    }
+  },
+  {
+    "nr": 99,
+    "voornaam": "Wout",
+    "achternaam": "Paenhuysen",
+    "positie": "",
+    "foto": "",
+    "actief": false,
+    "historiek": {
+      "2024-2025": { "wedstrijden": 4, "goals": 7, "assists": 4 },
+      "2025-2026": { "wedstrijden": 5, "goals": 0, "assists": 2 }
+    }
+  }
+]

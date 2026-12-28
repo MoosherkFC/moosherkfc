@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://moosherkfc.github.io/moosherkfc/sitemap.xml

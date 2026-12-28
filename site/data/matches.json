@@ -1,0 +1,367 @@
+{
+  "bijgewerkt": "2026-12-28",
+  "seizoenen": [
+    {
+      "seizoen": "2026-2027",
+      "reeks": "2e Klasse Hasselt",
+      "wedstrijden": [
+        {
+          "id": 113679,
+          "datum": "2026-09-05",
+          "uur": "21:00",
+          "thuis": "Yung Boys Hasselt",
+          "uit": "Moos Herk FC",
+          "zaal": "Elckerlyc Hasselt",
+          "score": [6, 7],
+          "spelers": [
+            { "nr": 1, "naam": "Thibault Meeus", "goals": 0, "assists": 0 },
+            { "nr": 10, "naam": "Pieter Neven", "goals": 3, "assists": 2 },
+            { "nr": 14, "naam": "Staf Stiers", "goals": 2, "assists": 1 },
+            { "nr": 21, "naam": "Rien Biesmans", "goals": 1, "assists": 0 },
+            { "nr": 7, "naam": "Adrian Koruk", "goals": 0, "assists": 2 },
+            { "nr": 2, "naam": "Rob Vanbockryck", "goals": 0, "assists": 1 },
+            { "nr": 11, "naam": "Adem Koruk", "goals": 0, "assists": 1 },
+            { "nr": 9, "naam": "Maxime Menten", "goals": 0, "assists": 0 },
+            { "nr": 17, "naam": "Arthur Briers", "goals": 0, "assists": 0 }
+          ],
+          "verslag": "",
+          "fotos": []
+        },
+        {
+          "id": 113692,
+          "datum": "2026-09-26",
+          "uur": "20:00",
+          "thuis": "Moos Herk FC",
+          "uit": "FC MWFW",
+          "zaal": "Elckerlyc Hasselt",
+          "score": [5, 6],
+          "spelers": [
+            { "nr": 10, "naam": "Pieter Neven", "goals": 2, "assists": 1 },
+            { "nr": 7, "naam": "Adrian Koruk", "goals": 1, "assists": 2 },
+            { "nr": 20, "naam": "Kamiel Smets", "goals": 1, "assists": 2 },
+            { "nr": 15, "naam": "Thibe Claessen", "goals": 1, "assists": 0 },
+            { "nr": 2, "naam": "Rob Vanbockryck", "goals": 0, "assists": 0 },
+            { "nr": 9, "naam": "Maxime Menten", "goals": 0, "assists": 0 }
+          ],
+          "verslag": "",
+          "fotos": []
+        },
+        {
+          "id": 113709,
+          "datum": "2026-10-24",
+          "uur": "20:00",
+          "thuis": "Moos Herk FC",
+          "uit": "De Wafels",
+          "zaal": "Elckerlyc Hasselt",
+          "score": [4, 8],
+          "spelers": [
+            { "nr": 1, "naam": "Devon Snoeckx", "goals": 1, "assists": 0 },
+            { "nr": 2, "naam": "Rob Vanbockryck", "goals": 2, "assists": 0 },
+            { "nr": 10, "naam": "Pieter Neven", "goals": 1, "assists": 0 },
+            { "nr": 6, "naam": "Arnoud Bollen", "goals": 0, "assists": 0 },
+            { "nr": 9, "naam": "Maxime Menten", "goals": 0, "assists": 0 },
+            { "nr": 11, "naam": "Adem Koruk", "goals": 0, "assists": 0 },
+            { "nr": 15, "naam": "Thibe Claessen", "goals": 0, "assists": 0 },
+            { "nr": 20, "naam": "Kamiel Smets", "goals": 0, "assists": 0 }
+          ],
+          "verslag": "",
+          "fotos": []
+        },
+        {
+          "id": 113717,
+          "datum": "2026-11-07",
+          "uur": "20:00",
+          "thuis": "Moos Herk FC",
+          "uit": "FC Qui Est Là",
+          "zaal": "Elckerlyc Hasselt",
+          "score": [9, 6],
+          "spelers": [
+            { "nr": 1, "naam": "Devon Snoeckx", "goals": 0, "assists": 1 },
+            { "nr": 10, "naam": "Pieter Neven", "goals": 4, "assists": 2 },
+            { "nr": 7, "naam": "Adrian Koruk", "goals": 2, "assists": 0 },
+            { "nr": 15, "naam": "Thibe Claessen", "goals": 1, "assists": 1 },
+            { "nr": 17, "naam": "Arthur Briers", "goals": 1, "assists": 1 },
+            { "nr": 2, "naam": "Rob Vanbockryck", "goals": 0, "assists": 2 },
+            { "nr": 6, "naam": "Arnoud Bollen", "goals": 0, "assists": 1 },
+            { "nr": 11, "naam": "Adem Koruk", "goals": 0, "assists": 1 }
+          ],
+          "verslag": "",
+          "fotos": []
+        },
+        {
+          "id": 113683,
+          "datum": "2026-11-12",
+          "uur": "19:00",
+          "thuis": "FC MWFW",
+          "uit": "Moos Herk FC",
+          "zaal": "Herkules Herk-de-Stad",
+          "score": [5, 0],
+          "forfait": true,
+          "spelers": [],
+          "verslag": "",
+          "fotos": []
+        },
+        {
+          "id": 113727,
+          "datum": "2026-11-24",
+          "uur": "21:30",
+          "thuis": "Atlético Spanza",
+          "uit": "Moos Herk FC",
+          "zaal": "Kindsheid Jesu Hasselt",
+          "score": [11, 2],
+          "spelers": [
+            { "nr": 1, "naam": "Devon Snoeckx", "goals": 0, "assists": 0 },
+            { "nr": 11, "naam": "Adem Koruk", "goals": 1, "assists": 1 },
+            { "nr": 21, "naam": "Rien Biesmans", "goals": 1, "assists": 0 },
+            { "nr": 17, "naam": "Arthur Briers", "goals": 0, "assists": 1 },
+            { "nr": 6, "naam": "Arnoud Bollen", "goals": 0, "assists": 0 },
+            { "nr": 9, "naam": "Maxime Menten", "goals": 0, "assists": 0 }
+          ],
+          "verslag": "",
+          "fotos": []
+        },
+        {
+          "id": 113736,
+          "datum": "2026-12-07",
+          "uur": "21:30",
+          "thuis": "FC Bijeenraapsel",
+          "uit": "Moos Herk FC",
+          "zaal": "Kindsheid Jesu Hasselt",
+          "score": [6, 8],
+          "spelers": [
+            { "nr": 1, "naam": "Devon Snoeckx", "goals": 0, "assists": 2 },
+            { "nr": 10, "naam": "Pieter Neven", "goals": 4, "assists": 1 },
+            { "nr": 14, "naam": "Staf Stiers", "goals": 4, "assists": 1 },
+            { "nr": 17, "naam": "Arthur Briers", "goals": 0, "assists": 3 },
+            { "nr": 21, "naam": "Rien Biesmans", "goals": 0, "assists": 1 },
+            { "nr": 6, "naam": "Arnoud Bollen", "goals": 0, "assists": 0 },
+            { "nr": 9, "naam": "Maxime Menten", "goals": 0, "assists": 0 },
+            { "nr": 11, "naam": "Adem Koruk", "goals": 0, "assists": 0 },
+            { "nr": 20, "naam": "Kamiel Smets", "goals": 0, "assists": 0 }
+          ],
+          "verslag": "",
+          "fotos": []
+        },
+        {
+          "id": 113744,
+          "datum": "2026-12-19",
+          "uur": "20:00",
+          "thuis": "Moos Herk FC",
+          "uit": "Yung Boys Hasselt",
+          "zaal": "Elckerlyc Hasselt",
+          "score": [7, 4],
+          "spelers": [
+            { "nr": 1, "naam": "Devon Snoeckx", "goals": 0, "assists": 0 },
+            { "nr": 10, "naam": "Pieter Neven", "goals": 3, "assists": 0 },
+            { "nr": 7, "naam": "Adrian Koruk", "goals": 2, "assists": 1 },
+            { "nr": 11, "naam": "Adem Koruk", "goals": 1, "assists": 1 },
+            { "nr": 6, "naam": "Arnoud Bollen", "goals": 1, "assists": 0 },
+            { "nr": 17, "naam": "Arthur Briers", "goals": 0, "assists": 4 },
+            { "nr": 2, "naam": "Rob Vanbockryck", "goals": 0, "assists": 0 },
+            { "nr": 9, "naam": "Maxime Menten", "goals": 0, "assists": 0 },
+            { "nr": 15, "naam": "Thibe Claessen", "goals": 0, "assists": 0 },
+            { "nr": 21, "naam": "Rien Biesmans", "goals": 0, "assists": 0 }
+          ],
+          "verslag": "",
+          "fotos": []
+        },
+        {
+          "id": 113705,
+          "datum": "2026-12-26",
+          "uur": "20:00",
+          "thuis": "Moos Herk FC",
+          "uit": "FC Diepintglas",
+          "zaal": "Elckerlyc Hasselt",
+          "score": [3, 8],
+          "spelers": [
+            { "nr": 11, "naam": "Adem Koruk", "goals": 0, "assists": 0 },
+            { "nr": 10, "naam": "Pieter Neven", "goals": 2, "assists": 1 },
+            { "nr": 7, "naam": "Adrian Koruk", "goals": 1, "assists": 2 },
+            { "nr": 6, "naam": "Arnoud Bollen", "goals": 0, "assists": 0 },
+            { "nr": 9, "naam": "Maxime Menten", "goals": 0, "assists": 0 },
+            { "nr": 17, "naam": "Arthur Briers", "goals": 0, "assists": 0 },
+            { "nr": 20, "naam": "Kamiel Smets", "goals": 0, "assists": 0 },
+            { "nr": 21, "naam": "Rien Biesmans", "goals": 0, "assists": 0 }
+          ],
+          "verslag": "",
+          "fotos": []
+        },
+        {
+          "datum": "2027-01-02",
+          "uur": "20:00",
+          "thuis": "Moos Herk FC",
+          "uit": "Los Diablos",
+          "zaal": "Elckerlyc Hasselt",
+          "score": null,
+          "spelers": [],
+          "verslag": "",
+          "fotos": []
+        },
+        {
+          "datum": "2027-01-30",
+          "uur": "20:00",
+          "thuis": "Moos Herk FC",
+          "uit": "Pilzen United",
+          "zaal": "Elckerlyc Hasselt",
+          "score": null,
+          "spelers": [],
+          "verslag": "",
+          "fotos": []
+        },
+        {
+          "datum": "2027-02-12",
+          "uur": "22:00",
+          "thuis": "De Wafels",
+          "uit": "Moos Herk FC",
+          "zaal": "Kindsheid Jesu Hasselt",
+          "score": null,
+          "spelers": [],
+          "verslag": "",
+          "fotos": []
+        },
+        {
+          "datum": "2027-02-19",
+          "uur": "20:00",
+          "thuis": "Pilzen United",
+          "uit": "Moos Herk FC",
+          "zaal": "Sporthal Kuringen",
+          "score": null,
+          "spelers": [],
+          "verslag": "",
+          "fotos": []
+        },
+        {
+          "datum": "2027-03-06",
+          "uur": "20:00",
+          "thuis": "Moos Herk FC",
+          "uit": "Atlético Spanza",
+          "zaal": "Elckerlyc Hasselt",
+          "score": null,
+          "spelers": [],
+          "verslag": "",
+          "fotos": []
+        },
+        {
+          "datum": "2027-03-24",
+          "uur": "20:00",
+          "thuis": "Sporting Erma",
+          "uit": "Moos Herk FC",
+          "zaal": "Elckerlyc Hasselt",
+          "score": null,
+          "spelers": [],
+          "verslag": "",
+          "fotos": []
+        },
+        {
+          "datum": "2027-04-03",
+          "uur": "20:00",
+          "thuis": "Moos Herk FC",
+          "uit": "Rapid Schulen",
+          "zaal": "Elckerlyc Hasselt",
+          "score": null,
+          "spelers": [],
+          "verslag": "",
+          "fotos": []
+        },
+        {
+          "datum": "2027-04-12",
+          "uur": "20:00",
+          "thuis": "FC Qui Est Là",
+          "uit": "Moos Herk FC",
+          "zaal": "Kneipp Bokrijk",
+          "score": null,
+          "spelers": [],
+          "verslag": "",
+          "fotos": []
+        },
+        {
+          "datum": "2027-04-21",
+          "uur": "22:00",
+          "thuis": "Rapid Schulen",
+          "uit": "Moos Herk FC",
+          "zaal": "Herkules Herk-de-Stad",
+          "score": null,
+          "spelers": [],
+          "verslag": "",
+          "fotos": []
+        },
+        {
+          "datum": "2027-04-30",
+          "uur": "21:30",
+          "thuis": "Los Diablos",
+          "uit": "Moos Herk FC",
+          "zaal": "De Raes Heers",
+          "score": null,
+          "spelers": [],
+          "verslag": "",
+          "fotos": []
+        },
+        {
+          "datum": "2027-05-08",
+          "uur": "20:00",
+          "thuis": "Moos Herk FC",
+          "uit": "Derde Helft FC'",
+          "zaal": "Elckerlyc Hasselt",
+          "score": null,
+          "spelers": [],
+          "verslag": "",
+          "fotos": []
+        },
+        {
+          "datum": "",
+          "uur": "",
+          "thuis": "Moos Herk FC",
+          "uit": "FC Bijeenraapsel",
+          "zaal": "",
+          "score": null,
+          "spelers": [],
+          "verslag": "",
+          "fotos": []
+        },
+        {
+          "datum": "",
+          "uur": "",
+          "thuis": "Moos Herk FC",
+          "uit": "Sporting Erma",
+          "zaal": "",
+          "score": null,
+          "spelers": [],
+          "verslag": "",
+          "fotos": []
+        },
+        {
+          "datum": "",
+          "uur": "",
+          "thuis": "FC Diepintglas",
+          "uit": "Moos Herk FC",
+          "zaal": "",
+          "score": null,
+          "spelers": [],
+          "verslag": "",
+          "fotos": []
+        },
+        {
+          "datum": "",
+          "uur": "",
+          "thuis": "Derde Helft FC'",
+          "uit": "Moos Herk FC",
+          "zaal": "",
+          "score": null,
+          "spelers": [],
+          "verslag": "",
+          "fotos": []
+        }
+      ]
+    },
+    {
+      "seizoen": "2025-2026",
+      "reeks": "3e Klasse Hasselt",
+      "wedstrijden": []
+    },
+    {
+      "seizoen": "2024-2025",
+      "reeks": "4e Klasse B Hasselt",
+      "wedstrijden": []
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "seizoen": "2026-2027",
+  "sponsors": [
+    {
+      "naam": "O'Learys Hasselt",
+      "logo": "img/sponsor-olearys.webp",
+      "breedte": 880,
+      "hoogte": 310,
+      "tekst": "Sportsbar met bowling en karaoke in de Maastrichterstraat 49 in Hasselt.",
+      "plaats": "Op de borst van onze wedstrijdshirts",
+      "link": "https://olearys.be/hasselt/nl-be",
+      "linktekst": "olearys.be"
+    },
+    {
+      "naam": "Pizza's Bapoli",
+      "logo": "img/sponsor-bapoli.webp",
+      "breedte": 800,
+      "hoogte": 448,
+      "tekst": "Pizza's uit Sint-Lambrechts-Herk.",
+      "plaats": "Op de rug van onze wedstrijdshirts",
+      "link": "https://www.instagram.com/pizzas_bapoli/",
+      "linktekst": "@pizzas_bapoli"
+    }
+  ],
+  "bereik": [
+    { "cijfer": "17.000", "tekst": "weergaven per maand op onze sociale media, bij benadering" },
+    { "cijfer": "2.000", "tekst": "accounts die we daarmee bereiken" },
+    { "cijfer": "2 op 3", "tekst": "weergaven komen van mensen die ons nog niet volgen" }
+  ],
+  "pakketten": [
+    {
+      "naam": "Supporter",
+      "prijs": 50,
+      "voordelen": ["Elke week in onze verhalen op matchdagen", "Vast in onze bio", "Uw logo met link op deze website"]
+    },
+    {
+      "naam": "Partner",
+      "prijs": 125,
+      "voordelen": ["Alles van Supporter", "Eén filmpje met onze spelers in uw zaak", "Eén winactie of kortingscode"]
+    },
+    {
+      "naam": "Kledingsponsor",
+      "prijs": 250,
+      "voordelen": ["Alles van Partner", "Uw logo op één plaats: opwarmtrui, mouw of broekje"]
+    },
+    {
+      "naam": "Hoofdsponsor",
+      "prijs": 400,
+      "voordelen": ["Alles van Partner", "Uw logo groot op de borst of de rug", "We nemen dan geen nieuwe sponsor uit uw sector"]
+    }
+  ],
+  "voorwaarden": "Prijzen per seizoen. We leggen alles vast in een contract."
+}

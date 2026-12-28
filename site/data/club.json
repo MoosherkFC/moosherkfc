@@ -1,0 +1,76 @@
+{
+  "naam": "Moos Herk FC",
+  "opgericht": 2024,
+  "plaats": "Sint-Lambrechts-Herk, Hasselt",
+  "reeks": "2e Klasse Hasselt",
+  "email": "moosherkfc@gmail.com",
+  "instagram": "moosherkfc",
+  "lzv": "https://www.lzvcup.be/teams/detail/2207",
+  "lzvAgenda": "https://www.lzvcup.be/icalendar.php?id=2207",
+  "thuisbasis": {
+    "naam": "Sporthal Elckerlyc",
+    "adres": "Pastorijstraat 4, 3500 Hasselt",
+    "uitleg": "Thuismatchen spelen we meestal op zaterdag om 20.00 uur."
+  },
+  "zalen": {
+    "Elckerlyc Hasselt": "Pastorijstraat 4, Hasselt",
+    "Herkules Herk-de-Stad": "Ursulinenstraat 1, Herk-de-Stad",
+    "Kindsheid Jesu Hasselt": "Kempische Steenweg 400, Hasselt",
+    "Sporthal Kuringen": "Grote Baan 171, Kuringen",
+    "Kneipp Bokrijk": "Kneippstraat, Bokrijk, Genk",
+    "De Raes Heers": "Raes Van Heerslaan 2, Heers"
+  },
+  "tegenstanders": {
+    "FC Qui Est Là": { "logo": "" }
+  },
+  "bestuur": ["Pieter Neven", "Adem Koruk", "Arnoud Bollen"],
+  "naamUitleg": "Moos-Herk is dialect voor Sint-Lambrechts-Herk. Moos betekent modder.",
+  "logoUitleg": "In het schild staat de skyline van Sint-Lambrechts-Herk, met de twee strepen van ons thuisshirt erboven en eronder. Het oranje komt van de aspi's van Chiro Herk, waar de ploeg begon.",
+  "tijdlijn": [
+    {
+      "jaar": "2024",
+      "titel": "De aspi's van Chiro Herk beginnen een ploeg",
+      "tekst": "In april 2024 richten de aspi's een zaalvoetbalploeg op, de Herkse Aspi's. Na een zomer vol tornooien willen ook jongeren van buiten de Chiro meedoen. Sinds 12 juni 2024 heet de ploeg Moos Herk FC, met een eigen logo.",
+      "foto": "img/ploeg.webp",
+      "alt": "De ploeg op een grasveld in het zwarte shirt met twee oranje strepen en het oude embleem"
+    },
+    {
+      "jaar": "2024-2025",
+      "titel": "Derde in 4e Klasse B Hasselt",
+      "tekst": "Het eerste seizoen in de LZV Cup. Twaalf zeges in twintig matchen en 156 goals.",
+      "foto": "img/actie-3.webp",
+      "alt": "Spelers van Moos Herk FC voor het doel, met Neven en Claessen op de rug"
+    },
+    {
+      "jaar": "2025-2026",
+      "titel": "Kampioen in 3e Klasse Hasselt",
+      "tekst": "Achttien zeges in 24 matchen, acht punten voor op Sporting Erma. De eerste titel van de club.",
+      "foto": "img/kampioen.webp",
+      "alt": "Kampioenenfoto van Moos Herk FC, 3e Klasse LZV 2025-2026"
+    },
+    {
+      "jaar": "2026-2027",
+      "titel": "Promotie naar 2e Klasse Hasselt",
+      "tekst": "Twee jaar na de start in de vierde klasse spelen we in de tweede, tegen twaalf andere ploegen.",
+      "foto": "img/actie-1.webp",
+      "alt": "Twee spelers van Moos Herk FC in het zwarte thuisshirt"
+    }
+  ],
+  "prijzen": [
+    { "seizoen": "2025-2026", "plaats": 1, "reeks": "3e Klasse Hasselt" },
+    { "seizoen": "2024-2025", "plaats": 3, "reeks": "4e Klasse B Hasselt" }
+  ],
+  "shirts": [
+    { "naam": "Thuisshirt", "foto": "img/foto-thuis.webp", "tekst": "Zwart met twee oranje strepen. Ook te zien op de kampioenenfoto van 2025-2026." },
+    { "naam": "Uitshirt", "foto": "img/foto-uit.webp", "tekst": "Wit met vier smalle oranje strepen." },
+    { "naam": "Keepershirt", "foto": "img/foto-keeper.webp", "tekst": "Oranje met vier smalle witte strepen." }
+  ],
+  "fotos": [
+    { "foto": "img/kampioen.webp", "alt": "Kampioenenfoto 3e Klasse LZV 2025-2026", "spelers": [] },
+    { "foto": "img/actie-3.webp", "alt": "Neven en Claessen na een aanval", "spelers": ["Pieter Neven", "Thibe Claessen"] },
+    { "foto": "img/actie-2.webp", "alt": "Aan de bal, met Biesmans vooraan", "spelers": ["Rien Biesmans"] },
+    { "foto": "img/ploeg.webp", "alt": "Ploegfoto op het gras", "spelers": [] },
+    { "foto": "img/actie-4.webp", "alt": "De keeper trapt uit", "spelers": [] },
+    { "foto": "img/actie-1.webp", "alt": "Twee spelers in het thuisshirt", "spelers": [] }
+  ]
+}

@@ -1,21 +1,85 @@
 # Website Moos Herk FC
 
-De site staat in de map `site`. Elke ochtend en elke avond haalt GitHub de uitslagen, de stand, de spelerscijfers en het palmares op bij de LZV Cup en zet de site opnieuw online.
+Gewone HTML, CSS en JavaScript. Geen bouwstap, geen betalende diensten.
 
-## Online zetten (eenmalig)
+```
+site/                 de website zelf
+  data/               alle gegevens die je kunt aanpassen
+    matches.json      wedstrijden, uitslagen, opstellingen, verslagen
+    standings.json    klassement en alle uitslagen van de reeks
+    players.json      spelers
+    sponsors.json     sponsors en pakketten
+    news.json         nieuws
+    club.json         verhaal, tijdlijn, prijzen, shirts, foto's, zalen
+  img/                foto's en logo's
+  css/  js/           opmaak en code
+bijwerken.mjs         haalt de cijfers op bij de LZV Cup
+lees.mjs              leest de pagina's van de LZV Cup
+test.mjs              controleert de gegevens voor elke publicatie
+.github/workflows/    draait dat alles elke ochtend en avond
+```
 
-1. Maak een gratis account op github.com.
-2. Klik op **New repository**. Naam: `moosherkfc`. Kies **Public** en klik op **Create repository**.
-3. Ga in die repository naar **Settings > Pages** en kies bij **Source** voor **GitHub Actions**.
-4. Ga terug naar **Code**, klik op **uploading an existing file** en sleep de *inhoud* van deze map erin, ook de map `.github`. Klik op **Commit changes**.
-5. Open **Actions**. Na een paar minuten staat er een groen vinkje. Het adres is `https://JOUWNAAM.github.io/moosherkfc/`.
+## Lokaal openen
 
-Staat de map `.github` er niet bij? Klik op **Add file > Create new file**, typ als naam `.github/workflows/site.yml` en plak de inhoud van dat bestand erin.
+Dubbelklikken op `index.html` werkt niet: de browser weigert dan de databestanden te laden. Start een kleine server in de map `site`:
 
-## Zelf iets doen
+- met Node: `npx serve site`
+- met Python: `python -m http.server 8000 -d site` en open http://localhost:8000
+- met VS Code: de extensie Live Server
 
-- **Nu meteen bijwerken:** Actions > Site bijwerken > Run workflow.
-- **Een speler altijd of nooit tonen:** pas `ALTIJD` of `NOOIT` aan bovenaan `lees.mjs`. Andere spelers verschijnen vanzelf zodra ze een wedstrijd gespeeld hebben.
-- **Eigen domeinnaam:** Settings > Pages > Custom domain.
+## Publiceren via GitHub Pages
 
-Een rood kruisje bij Actions betekent dat de cijfers niet opgehaald konden worden, bijvoorbeeld omdat de LZV Cup haar website veranderd heeft. De site toont dan de vorige cijfers.
+De repository `MoosherkFC/moosherkfc` bestaat al en staat goed ingesteld.
+
+1. Verwijder in de repository de oude map `site`, `lees.mjs` en `bijwerken.mjs`.
+2. Klik op **Add file > Upload files** en sleep de inhoud van deze map erin, ook `.github`. Klik op **Commit changes**.
+3. Onder **Actions** staat na een paar minuten een groen vinkje. De site staat op https://moosherkfc.github.io/moosherkfc/.
+
+Begin je met een nieuwe repository, zet dan bij **Settings > Pages > Source** de keuze op **GitHub Actions**. Heet de repository anders, pas dan het adres aan in de html-bestanden (`canonical`, `og:url`, `og:image`), in `404.html` (`base`), `sitemap.xml` en `robots.txt`.
+
+## Wat gaat vanzelf
+
+Elke ochtend en avond haalt GitHub bij de LZV Cup op: uitslagen, kalender, opstellingen, goals, assists, klassement en de uitslagen van de hele reeks. Nieuwe spelers verschijnen na hun eerste match. Alle statistieken op de site worden daaruit berekend, die hoef je nooit in te vullen.
+
+Nu meteen bijwerken: **Actions > Site bijwerken > Run workflow**.
+
+Een rood kruisje betekent dat ophalen mislukte of dat er een fout in een databestand zit. De melding zegt welk bestand. De vorige versie blijft dan online.
+
+## Zelf aanpassen
+
+Open het bestand op GitHub, klik op het potlood, pas aan en klik op **Commit changes**. De site volgt na een paar minuten.
+
+### Speler toevoegen of aanpassen (`players.json`)
+
+```json
+{ "nr": 12, "voornaam": "Jan", "achternaam": "Peeters", "positie": "", "foto": "img/jan-peeters.jpg", "actief": true, "historiek": {} }
+```
+
+- `foto` leeg laten toont de achterkant van het shirt met naam en nummer. Vierkante foto's van ongeveer 800 px werken het best.
+- `positie` op `Keeper` geeft het keepershirt.
+- `actief` op `false`: niet meer in de ploeg, wel nog in de cijfers van vroeger.
+- `"verborgen": true` haalt iemand overal van de site.
+- `historiek` bevat seizoenen van voor deze website.
+
+### Uitslag of verslag aanpassen (`matches.json`)
+
+- **Verslag:** vul `verslag` in. Een nieuwe regel schrijf je als `\n`.
+- **Foto's:** `"fotos": ["img/match-1.jpg", "img/match-2.jpg"]`
+- **Uitslag:** `score` is altijd [thuisploeg, uitploeg]. De LZV Cup overschrijft wat je zelf invult. Wil je dat niet, zet dan `"handmatig": true` bij die wedstrijd.
+- **Oude seizoenen:** voeg wedstrijden toe in de lijst `wedstrijden` van dat seizoen. Dan krijgt ook dat seizoen een kalender.
+
+### Statistieken
+
+Die volgen uit `matches.json`: pas de goals en assists aan bij `spelers` van de wedstrijd en topscorers, vormcurve, speler van de maand en vergelijking rekenen zichzelf opnieuw uit.
+
+### Sponsor toevoegen (`sponsors.json`)
+
+Zet het logo in `site/img` (zwart op een doorzichtige achtergrond, png of webp) en kopieer een bestaande sponsor. Op de homepage kleurt het logo vanzelf wit. Prijzen en voordelen staan in hetzelfde bestand bij `pakketten`. De brochure is een apart bestand en verandert niet mee.
+
+### Foto's, nieuws en logo's van tegenstanders
+
+- Fotogalerij: `fotos` in `club.json`. Bij `spelers` zet je wie erop staat, dan komt de foto ook op zijn spelerspagina.
+- Nieuws: `news.json`. Het nieuwste wedstrijdnieuws staat groot op de homepage.
+- Tegenstander: `"tegenstanders": { "Los Diablos": { "logo": "img/los-diablos.png" } }` in `club.json`. Zonder logo staat er een schild met initialen.
+
+Let bij beelden op hoofdletters: `Foto.JPG` en `foto.jpg` zijn verschillende bestanden.

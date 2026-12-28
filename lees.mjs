@@ -48,3 +48,49 @@ export function controle(d) {
   if (d.stand.length < 6 || !d.stand.some(r => r[0] === PLOEG)) f.push('stand onvolledig');
   return f;
 }
+
+/* ---------- uitgebreide gegevens voor site/data ---------- */
+const items = h => [...schoon(h).matchAll(/<li class="item[^"]*"[^>]*>([\s\S]*?)<\/li>/g)].map(m => m[1]);
+const kolommen = li => [...li.matchAll(/<div class="item-col[^"]*"[^>]*>([\s\S]*?)(?=<div class="item-col|$)/g)].map(c => tekst(c[1]));
+
+// Alle wedstrijden op een LZV-pagina: gespeeld, gepland en nog te plannen
+export function leesWedstrijden(html) {
+  return items(html).flatMap(li => {
+    const c = kolommen(li);
+    if (c.length < 5 || !c[1] || !c[3] || !/^[\d\s-]*-[\d\s-]*$/.test(c[2])) return [];
+    const d = c[0].match(/(\d\d)\/(\d\d)\/(\d{4}) (\d\d?)u(\d\d)/), s = c[2].match(/^(\d+)\s*-\s*(\d+)/), id = li.match(/\/results\/detail\/(\d+)/);
+    return [{ ...(id ? { id: +id[1] } : {}), datum: d ? `${d[3]}-${d[2]}-${d[1]}` : '', uur: d ? `${d[4].padStart(2, '0')}:${d[5]}` : '', thuis: c[1], uit: c[3], zaal: c[4], score: s ? [+s[1], +s[2]] : null }];
+  });
+}
+
+export function leesStand(html) {
+  return items(html).flatMap(li => {
+    const c = kolommen(li), p = c[0]?.match(/^(\d+) (.+)$/);
+    if (!p || c.length < 9 || !c.slice(1, 9).every(x => /^-?\d+$/.test(x))) return [];
+    const [gespeeld, winst, gelijk, verlies, voor, tegen, , punten] = c.slice(1, 9).map(Number);
+    return [{ ploeg: p[2], gespeeld, winst, gelijk, verlies, voor, tegen, punten }];
+  });
+}
+
+// Detailpagina van één wedstrijd: onze opstelling met goals en assists
+export function leesMatch(html) {
+  const h = schoon(html), vak = h.split(/<div class="card-title">/).slice(1).find(x => tekst(x.split('</div>')[0]) === PLOEG) ?? '';
+  const spelers = [...vak.matchAll(/<tr>\s*<th scope="row">(\d+)<\/th>\s*<td>([\s\S]*?)<\/td>\s*<td>(\d+)<\/td>\s*<td>(\d+)<\/td>/g)]
+    .map(m => ({ nr: +m[1], naam: tekst(m[2]).replace(/\s*\(K\)$/, ''), goals: +m[3], assists: +m[4] }));
+  return { forfait: /\bForfait\b/i.test(h.split(/<div class="card-title">/)[0]), spelers };
+}
+
+export const reeksPad = overzicht => overzicht.match(/\/results\/\d+\/\d+\/\d+/)?.[0] ?? null;
+export const seizoenVan = wedstrijden => { const [j, m] = wedstrijden.map(w => w.datum).filter(Boolean).sort()[0].split('-').map(Number), s = m < 7 ? j - 1 : j; return `${s}-${s + 1}`; };
+
+// Nieuwe LZV-gegevens over de bestaande heen. Verslagen en foto's blijven staan; "handmatig": true blijft helemaal staan.
+export function voegSamen(oud, nieuw) {
+  const zelfde = (a, b) => a.thuis === b.thuis && a.uit === b.uit;
+  const uit = nieuw.map(n => { const o = oud.find(x => zelfde(x, n)); return o?.handmatig ? o : { spelers: [], verslag: '', fotos: [], ...o, ...n }; });
+  uit.push(...oud.filter(o => o.handmatig && !uit.some(x => zelfde(x, o))));
+  return uit.sort((a, b) => (a.datum || '9') === (b.datum || '9') ? a.uur.localeCompare(b.uur) : (a.datum || '9').localeCompare(b.datum || '9'))
+    .map(({ id, datum, uur, thuis, uit, zaal, score, forfait, handmatig, spelers, verslag, fotos }) => ({ ...(id ? { id } : {}), datum, uur, thuis, uit, zaal, score, ...(forfait ? { forfait } : {}), ...(handmatig ? { handmatig } : {}), spelers, verslag, fotos }));
+}
+
+// JSON die ook met de hand goed te lezen is: korte rijen op één lijn
+export const netjes = o => JSON.stringify(o, null, 2).replace(/\{\s+("nr"|"ploeg"|"datum": "[^"]+",\s+"thuis"|"wedstrijden": \d)[^{}[\]]*(\[[^\]]*\][^{}[\]]*)?\}/g, m => m.replace(/\s*\n\s*/g, ' ')).replace(/\[\s+(\d+),\s+(\d+)\s+\]/g, '[$1, $2]') + '\n';
