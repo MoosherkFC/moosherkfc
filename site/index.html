@@ -117,11 +117,12 @@ section{padding:80px var(--g)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 footer{padding:clamp(36px,5vw,64px) 0 48px}footer p{margin:0 auto 6px}footer a{display:inline-block;padding:9px 0}
 .shirt .uw{padding-bottom:0}.uw .rug{font-size:clamp(68px,14vw,168px);line-height:.9;margin-bottom:24px}
-.pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px clamp(24px,4vw,64px);max-width:1240px;margin:56px auto 64px;text-align:left}
-.pk .bd{height:clamp(220px,25vw,320px);display:flex;align-items:center;margin-bottom:20px}.shirt .bd img{margin:0;height:100%;width:auto;max-width:100%;object-fit:contain;object-position:0 50%}
+.pk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px clamp(24px,3vw,44px);max-width:1240px;margin:56px auto 64px;text-align:left}
+.pk .bd{height:clamp(200px,19vw,250px);display:flex;align-items:center;margin-bottom:20px}.shirt .bd img{margin:0;height:100%;width:auto;max-width:100%;object-fit:contain;object-position:0 50%}
 .shirt .bd.duo img{width:58%;height:auto}.shirt .bd.duo img+img{margin-left:-16%}
-.pk .rug{font-size:56px}.pk h3{font-size:20px;margin:4px 0 8px}.shirt .pk p{margin:0;max-width:36ch}
+.shirt .bd img.ft{object-fit:cover;aspect-ratio:.8;height:100%}.br{display:flex;flex-wrap:wrap;justify-content:center;gap:0 32px;margin-bottom:28px}.br a{padding:10px 0}.pk .rug{font-size:56px}.pk h3{font-size:20px;margin:4px 0 8px}.shirt .pk p{margin:0;max-width:36ch}
 .uw>.ml{font-size:clamp(36px,5vw,60px);margin:6px 0 0}.shirt .ml a{text-decoration-thickness:3px;text-underline-offset:8px;overflow-wrap:anywhere}
+@media(max-width:1000px){.pk{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.pk{grid-template-columns:minmax(0,1fr)}.pk .bd{height:240px}.shirt .bd.duo img{width:auto;height:88%}.shirt .bd.duo img+img{margin-left:-14%}}
 </style>
 <div class="shirt" id="sponsors"><h2 class="vh">Sponsors</h2><div class="str"></div>
@@ -129,12 +130,14 @@ footer{padding:clamp(36px,5vw,64px) 0 48px}footer p{margin:0 auto 6px}footer a{d
 <div class="str"></div>
 <article><img class="inv" loading="lazy" src="sponsor-bapoli.webp" width="800" height="448" alt="Pizza's Bapoli" style="width:min(420px,72vw)"><p>Pizza's uit Sint-Lambrechts-Herk<br><a href="https://www.instagram.com/pizzas_bapoli/">@pizzas_bapoli</a></p></article>
 <div class="str"></div>
-<article class="uw" id="sponsor-worden"><div class="rug">UW LOGO HIER</div><p>Drie pakketten voor seizoen 2026-2027. Onze sociale media halen elke maand zo'n 17.000 weergaven bij 2.000 accounts.</p>
+<article class="uw" id="sponsor-worden"><div class="rug">UW LOGO HIER</div><p>Vier pakketten voor seizoen 2026-2027. Onze sociale media halen elke maand zo'n 17.000 weergaven bij 2.000 accounts.</p>
 <div class="pk">
-<div><div class="bd"><img loading="lazy" src="matchday.webp" width="324" height="405" alt="Matchdaybeeld met bovenaan plaats voor uw logo"></div><div class="rug">€50</div><h3>Sociale media</h3><p>Uw naam in onze verhalen op matchdagen en vast in onze bio.</p></div>
-<div><div class="bd"><img loading="lazy" src="pakket-mouw.webp" width="620" height="640" alt="Shirt met uw logo op de mouw"></div><div class="rug">€150</div><h3>Sociale media en mouw</h3><p>Alles van €50, plus uw logo of slogan op de mouw van onze shirts.</p></div>
-<div><div class="bd duo"><img loading="lazy" src="pakket-voor.webp" width="620" height="640" alt="Shirt met uw logo vooraan"><img loading="lazy" src="pakket-achter.webp" width="620" height="640" alt="Shirt met uw logo achteraan"></div><div class="rug">€200</div><h3>Sociale media en hoofdsponsor</h3><p>Alles van €50, plus uw logo groot op de voor- of achterkant van onze shirts.</p></div>
+<div><div class="bd"><img loading="lazy" src="matchday.webp" width="324" height="405" alt="Matchdaybeeld met bovenaan plaats voor uw logo"></div><div class="rug">€50</div><h3>Supporter</h3><p>Elke week in onze verhalen op matchdagen, vast in onze bio, en uw logo met link op deze website.</p></div>
+<div><div class="bd"><img class="ft" loading="lazy" src="actie-1.webp" width="1080" height="622" alt="Spelers van Moos Herk FC tijdens een match" style="object-position:76% 50%"></div><div class="rug">€125</div><h3>Partner</h3><p>Alles van Supporter, plus één filmpje met onze spelers in uw zaak en één winactie of kortingscode.</p></div>
+<div><div class="bd"><img loading="lazy" src="pakket-mouw.webp" width="620" height="640" alt="Shirt met uw logo op de mouw"></div><div class="rug">€250</div><h3>Kledingsponsor</h3><p>Alles van Partner, plus uw logo op één plaats: opwarmtrui, mouw of broekje.</p></div>
+<div><div class="bd duo"><img loading="lazy" src="pakket-voor.webp" width="620" height="640" alt="Shirt met uw logo vooraan"><img loading="lazy" src="pakket-achter.webp" width="620" height="640" alt="Shirt met uw logo achteraan"></div><div class="rug">€400</div><h3>Hoofdsponsor</h3><p>Alles van Partner, plus uw logo groot op de borst of de rug. We nemen dan geen nieuwe sponsor uit uw sector.</p></div>
 </div>
+<div class="br"><a href="sponsorbrochure.html">Bekijk de sponsorbrochure</a><a href="sponsorbrochure.pdf" download="Sponsorbrochure Moos Herk FC.pdf">Download als pdf</a></div>
 <p>Interesse? Mail ons.</p><div class="rug ml"><a href="mailto:moosherkfc@gmail.com?subject=Sponsoring%20Moos%20Herk%20FC">moosherkfc@gmail.com</a></div></article>
 <footer><img loading="lazy" src="logo-wit.webp" width="456" height="475" alt="Moos Herk FC" style="width:120px"><p><a href="https://www.instagram.com/moosherkfc/">@moosherkfc op Instagram</a></p></footer></div>
 <script>(async()=>{
