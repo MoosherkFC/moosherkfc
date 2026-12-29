@@ -44,7 +44,7 @@ address { font-style: normal; }
 .blok { padding-block: clamp(64px, 9vw, 136px); }
 .kopregel { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 40px; margin-bottom: clamp(28px, 4vw, 56px); }
 .kopregel p { color: var(--zacht); }
-.fout { padding-block: 48px; }
+.fout { padding-block: 48px; } .veld .fout { padding: 0; font-weight: 600; }
 
 /* ---------- grote cijfers: --h is de hoogte van het cijfer zelf ---------- */
 .cijfer { display: inline-block; position: relative; top: -.05em; height: calc(var(--h) * 1.03); font: 600 calc(var(--h) / .7)/.72 "Barlow Condensed", "Arial Narrow", sans-serif; white-space: nowrap; vertical-align: top; }
@@ -210,6 +210,7 @@ select { appearance: none; padding-right: 40px; background: var(--wit) url("data
 .nieuws article { display: grid; gap: 14px; align-content: start; }
 .nieuws article img { width: 100%; aspect-ratio: 1.6; object-fit: cover; background: var(--licht); }
 .nieuws article img.los { object-fit: contain; }
+.nieuws iframe { display: block; width: 100%; height: 640px; border: 0; background: #fff; }
 .nieuws .zij { display: grid; gap: 36px; align-content: start; }
 .nieuws .zij article { grid-template-columns: 150px 1fr; gap: 6px 22px; } .nieuws .zij img { aspect-ratio: 1; grid-row: span 4; }
 .nieuws > article h3 { font-size: clamp(30px, 3.4vw, 46px); }
@@ -321,10 +322,6 @@ dialog .top { padding: 56px clamp(20px, 4vw, 48px) 36px; }
 .feiten dt { margin-top: 14px; font-weight: 600; } .feiten dd + dd, .feiten p { font-size: 14px; color: var(--zacht); }
 
 @media (max-width: 860px) { .feiten { grid-template-columns: 1fr 1fr; } }
-.grafiek { position: relative; } .grafiek svg { width: 100%; overflow: visible; font: 13px Barlow, sans-serif; } .grafiek text { fill: var(--zacht); }
-.grafiek .sterk { fill: currentColor; font-weight: 600; }
-.tip { position: absolute; z-index: 2; pointer-events: none; background: var(--zwart); color: var(--wit); padding: 8px 12px; font-size: 14px; line-height: 1.4; white-space: nowrap; transform: translate(-50%, calc(-100% - 12px)); } .zwart .tip { background: var(--wit); color: var(--zwart); }
-.legende { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 16px; font-size: 14px; } .legende i { display: inline-block; width: 14px; height: 14px; margin-right: 8px; vertical-align: -2px; }
 .wissel { display: grid; gap: 2px; margin-top: 32px; }
 .wissel li { display: grid; grid-template-columns: 64px 1fr minmax(110px, 170px) 1fr 64px; gap: 14px; align-items: center; padding: 12px 0; border-top: 1px solid var(--lijn); }
 .wissel b { display: block; height: 22px; } .wissel .a { background: var(--oranje); margin-left: auto; } .wissel .b { background: var(--zwart); }
@@ -380,7 +377,7 @@ main { padding-bottom: clamp(60px, 11vw, 150px); }
 main:has(> .zwart:last-child) { padding: 0; } main:has(> .licht:last-child) { padding: 0; } main > .licht:last-child { padding-bottom: clamp(60px, 11vw, 150px); }
 main:has(> .zwart:last-child) + #voet .skyline { margin: 0; background: #2e2e2e; border-bottom: 1px solid #2e2e2e; }
 #voet .in { display: grid; grid-template-columns: auto 1fr auto; gap: 40px clamp(32px, 6vw, 96px); padding-block: 72px 48px; align-items: start; }
-#voet .in > img { width: 108px; } #voet nav { columns: 2; max-width: 360px; } #voet nav a { display: block; padding: 6px 0; } #voet address { display: grid; } #voet address a { padding: 6px 0; }
+#voet .in > img { width: 108px; } #voet nav { columns: 2; max-width: 360px; } #voet nav a { display: block; padding: 6px 0; margin: 0; } #voet address { display: grid; gap: 12px; justify-items: start; } #voet address a { padding: 6px 0; margin: 0; }
 #voet p { grid-column: 1 / -1; font-size: 14px; color: var(--zacht); max-width: none; } #voet p + p { margin-top: -32px; }
 @media (max-width: 860px) { #voet .in { grid-template-columns: 1fr; } }
 .spring:focus { position: fixed; left: 16px; top: 16px; z-index: 30; width: auto; height: auto; clip-path: none; padding: 12px 18px; background: var(--zwart); color: var(--wit); }
@@ -413,4 +410,5 @@ main:has(> .zwart:last-child) + #voet .skyline { margin: 0; background: #2e2e2e;
   /* het shirt blijft in beeld terwijl je een plaats kiest, behalve als het toetsenbord openstaat */
   .passer .vak { height: min(42svh, 330px); position: sticky; top: var(--kop); z-index: 1; background: var(--zwart); margin-inline: -20px; } .passer:has(input:not([type=checkbox], [type=file]):focus) .vak { position: relative; top: 0; }
   #voet nav a, #voet address a { padding-block: 11px; margin: 0; }
+  .nieuws iframe { height: 440px; }
 }

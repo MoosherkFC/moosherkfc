@@ -10,6 +10,7 @@ site/                 de website zelf
     players.json      spelers
     sponsors.json     sponsors en pakketten
     news.json         nieuws
+    scheldwoorden.json  woorden die de sponsorpagina weigert
     club.json         verhaal, tijdlijn, prijzen, shirts, foto's, zalen
   img/                foto's en logo's
   css/  js/           opmaak en code
@@ -70,17 +71,22 @@ Open het bestand op GitHub, klik op het potlood, pas aan en klik op **Commit cha
 
 ### Statistieken
 
-Die volgen uit `matches.json`: pas de goals en assists aan bij `spelers` van de wedstrijd en topscorers, vormcurve, speler van de maand en vergelijking rekenen zichzelf opnieuw uit.
+Die volgen uit `matches.json`: pas de goals en assists aan bij `spelers` van de wedstrijd en topscorers, speler van de maand en vergelijking rekenen zichzelf opnieuw uit. Bij afgesloten seizoenen staan alleen spelers met minstens 3 matchen of 5 goals (`js/statistieken.js`).
 
 ### Sponsor toevoegen (`sponsors.json`)
 
 Zet het logo in `site/img` (zwart op een doorzichtige achtergrond, png of webp) en kopieer een bestaande sponsor. Op de homepage kleurt het logo vanzelf wit. Prijzen en voordelen staan in hetzelfde bestand bij `pakketten`. De brochure is een apart bestand en verandert niet mee.
 
+### Scheldwoorden (`scheldwoorden.json`)
+
+Een woord bij `overal` telt ook midden in een ander woord, een woord bij `woord` alleen als het los staat. Bij `mag` staan uitzonderingen, zoals familienamen. Alles in kleine letters.
+
 ### Foto's, nieuws en logo's van tegenstanders
 
 - Fotogalerij: `fotos` in `club.json`. Bij `spelers` zet je wie erop staat, dan komt de foto ook op zijn spelerspagina.
-- Nieuws: `news.json`. Het nieuwste wedstrijdnieuws staat groot op de homepage.
-- Tegenstander: `"tegenstanders": { "Los Diablos": { "logo": "img/los-diablos.png" } }` in `club.json`. Zonder logo staat er een schild met initialen.
+- Instagram: de zes nieuwste posts van @moosherkfc staan vanzelf op de homepage. Het account moet openbaar blijven.
+- Eigen nieuws: `news.json`. De drie nieuwste berichten staan naast de posts.
+- Tegenstander: `"tegenstanders": { "Los Diablos": { "logo": "img/ploegen/los-diablos.webp" } }` in `club.json`, vierkant en leesbaar op wit, oranje en zwart. Zonder logo staat er een schild met initialen.
 
 ### Bewegende fotoband (`club.json`)
 

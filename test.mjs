@@ -2,9 +2,10 @@
 import assert from 'node:assert/strict';
 import { readFile, access } from 'node:fs/promises';
 import { leesWedstrijden, leesStand, leesMatch, voegSamen, seizoenVan, PLOEG } from './lees.mjs';
+import { vuil } from './site/js/scheld.js';
 
 const S = new URL('./site/', import.meta.url), data = {};
-for (const n of ['club', 'players', 'matches', 'standings', 'sponsors', 'news']) {
+for (const n of ['club', 'players', 'matches', 'standings', 'sponsors', 'news', 'scheldwoorden']) {
   try { data[n] = JSON.parse(await readFile(new URL(`data/${n}.json`, S), 'utf8')); } catch (e) { throw new Error(`Fout in site/data/${n}.json: ${e.message}. Vaak is het een komma te veel of te weinig.`); }
 }
 const { club, players, matches, standings, sponsors, news } = data;
@@ -51,4 +52,8 @@ assert.equal(na[0].verslag, 'Mooi');
 assert.deepEqual(na[0].score, [6, 7]);
 assert.deepEqual(na[1].score, [5, 1]);
 assert.equal(na.length, 3);
+
+// scheldwoorden: wat tegengehouden wordt, en gewone namen die moeten kunnen
+for (const t of ['kut', 'KLOOTZAK', 'k4nker', 'fuuuck', 'k.u.t', 'k u t', 'kan-ker', 'Bakkerij Hoer', 'wat een kutclub']) assert(vuil(t, data.scheldwoorden), `scheldwoord niet herkend: ${t}`);
+for (const t of ["Pizza's Bapoli", "O'Learys Hasselt", 'Kuttekoven', 'Neukermans', 'Nigeria Food', 'Stichting tegen Kanker', 'Garage Van der Kloot', 'Jan Teeven', 'K&K Dakwerken', 'Orbit Chalet', 'Wij willen graag sponsoren! Kunnen we de kosten aftrekken en een zaal huren?', '']) assert(!vuil(t, data.scheldwoorden), `onterecht geweigerd: ${t}`);
 console.log('Alles in orde.');

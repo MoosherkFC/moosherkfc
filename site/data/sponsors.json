@@ -14,8 +14,8 @@
     {
       "naam": "Pizza's Bapoli",
       "logo": "img/sponsor-bapoli.webp",
-      "breedte": 800,
-      "hoogte": 448,
+      "breedte": 700,
+      "hoogte": 688,
       "tekst": "Pizza's uit Sint-Lambrechts-Herk.",
       "plaats": "Op de rug van onze wedstrijdshirts",
       "link": "https://www.instagram.com/pizzas_bapoli/",
@@ -23,7 +23,7 @@
     }
   ],
   "bereik": [
-    { "cijfer": "17.000", "tekst": "weergaven per maand op onze sociale media, bij benadering" },
+    { "cijfer": "30.000+", "tekst": "weergaven per maand over al onze sociale media samen" },
     { "cijfer": "2.000", "tekst": "accounts die we daarmee bereiken" },
     { "cijfer": "2 op 3", "tekst": "weergaven komen van mensen die ons nog niet volgen" }
   ],

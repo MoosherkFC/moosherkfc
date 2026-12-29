@@ -23,6 +23,21 @@
   "tegenstanders": {
     "FC Qui Est Là": {
       "logo": ""
+    },
+    "FC Diepintglas": {
+      "logo": "img/ploegen/fc-diepintglas.webp"
+    },
+    "Los Diablos": {
+      "logo": "img/ploegen/los-diablos.webp"
+    },
+    "Pilzen United": {
+      "logo": "img/ploegen/pilzen-united.webp"
+    },
+    "Sporting Erma": {
+      "logo": "img/ploegen/sporting-erma.webp"
+    },
+    "Yung Boys Hasselt": {
+      "logo": "img/ploegen/yung-boys-hasselt.webp"
     }
   },
   "bestuur": [

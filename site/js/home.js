@@ -106,5 +106,16 @@ function nieuws(D) {
   // het nieuwste wedstrijdnieuws groot, de rest ernaast
   const eerst = n.find(x => x.link.startsWith('wedstrijden')) ?? n[0];
   const kaart = x => `<article><img${/foto-/.test(x.foto) ? ' class="los"' : ''} src="${esc(x.foto)}" loading="lazy" alt=""><small>${datum(brussel(x.datum, '12:00'), { day: 'numeric', month: 'long', year: 'numeric' })}</small><h3>${esc(x.titel)}</h3><p>${esc(x.tekst)}</p><a class="meer" href="${esc(x.link)}">${esc(x.linktekst)}</a></article>`;
-  $('#nieuws').innerHTML = kaart(eerst) + `<div class="zij">${n.filter(x => x !== eerst).slice(0, 3).map(kaart).join('')}</div>`;
+  const teken = (links, rest) => { $('#nieuws').innerHTML = links + `<div class="zij">${rest.slice(0, 3).map(kaart).join('')}</div>`; };
+  // de zes nieuwste posts, rechtstreeks van Instagram; credentialless laadt ze zonder cookies in Chrome en Edge
+  teken(`<div><iframe credentialless loading="lazy" scrolling="no" src="https://www.instagram.com/${D.club.instagram}/embed/" title="Nieuwste posts van Moos Herk FC op Instagram"></iframe><a class="meer" href="https://www.instagram.com/${D.club.instagram}/">Alle posts op Instagram</a></div>`, n);
+  const kader = $('#nieuws iframe');
+  let gemeld;
+  addEventListener('message', e => {
+    if (e.origin !== 'https://www.instagram.com' || e.source !== kader.contentWindow) return;
+    let m; try { m = JSON.parse(e.data); } catch { return; }
+    if (m.type === 'MEASURE' && m.details.height > 0) { gemeld = true; kader.style.height = m.details.height + 'px'; }
+  });
+  // houdt de browser Instagram tegen, dan komt ons eigen nieuws groot
+  kader.onload = () => setTimeout(() => gemeld || teken(kaart(eerst), n.filter(x => x !== eerst)), 8000);
 }

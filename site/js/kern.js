@@ -7,7 +7,7 @@ export const slug = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, 
 export const stil = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- gegevens ---------- */
-const haal = async naam => {
+export const haal = async naam => {
   const r = await fetch(`data/${naam}.json`);
   if (!r.ok) throw new Error(`data/${naam}.json: status ${r.status}`);
   return r.json();
@@ -116,9 +116,9 @@ export const lzvLink = w => w.id ? `https://www.lzvcup.be/results/detail/${w.id}
 const SCHILD = 'M50 2C66 8 82 13 97 18C100 48 92 82 50 103C8 82 0 48 3 18C18 13 34 8 50 2Z';
 // Embleem van een ploeg. Zonder echt logo tonen we een neutraal schild met initialen.
 export function embleem(D, ploeg) {
-  if (ploeg === PLOEG) return `<img class="embleem" src="img/logo.webp" width="456" height="475" alt="Embleem Moos Herk FC">`;
+  if (ploeg === PLOEG) return `<img class="embleem" src="img/ploegen/moos-herk-fc.webp" width="360" height="360" alt="Embleem Moos Herk FC">`;
   const logo = D.club.tegenstanders[ploeg]?.logo;
-  if (logo) return `<img class="embleem" src="${esc(logo)}" alt="Embleem ${esc(ploeg)}">`;
+  if (logo) return `<img class="embleem" src="${esc(logo)}" width="360" height="360" alt="Embleem ${esc(ploeg)}">`;
   const letters = ploeg.replace(/^FC | FC.?$/g, '').split(' ').map(x => x[0]).join('').slice(0, 3).toUpperCase();
   return `<svg class="embleem leeg" viewBox="0 0 100 105" role="img" aria-label="${esc(ploeg)}, embleem niet beschikbaar"><path d="${SCHILD}"/><text x="50" y="62" text-anchor="middle">${esc(letters)}</text></svg>`;
 }
