@@ -1,14 +1,14 @@
 {
-  "bijgewerkt": "2026-12-28",
+  "bijgewerkt": "2026-12-29",
   "seizoenen": [
     {
       "seizoen": "2026-2027",
       "reeks": "2e Klasse Hasselt",
       "bron": "https://www.lzvcup.be/results/3/3/2",
       "stand": [
-        { "ploeg": "FC Qui Est Là", "gespeeld": 10, "winst": 8, "gelijk": 0, "verlies": 2, "voor": 68, "tegen": 47, "punten": 24 },
+        { "ploeg": "FC Qui Est Là", "gespeeld": 11, "winst": 8, "gelijk": 0, "verlies": 3, "voor": 71, "tegen": 53, "punten": 24 },
+        { "ploeg": "Pilzen United", "gespeeld": 8, "winst": 6, "gelijk": 1, "verlies": 1, "voor": 44, "tegen": 26, "punten": 19 },
         { "ploeg": "FC Diepintglas", "gespeeld": 9, "winst": 5, "gelijk": 1, "verlies": 3, "voor": 53, "tegen": 35, "punten": 16 },
-        { "ploeg": "Pilzen United", "gespeeld": 7, "winst": 5, "gelijk": 1, "verlies": 1, "voor": 38, "tegen": 23, "punten": 16 },
         { "ploeg": "Los Diablos", "gespeeld": 10, "winst": 4, "gelijk": 1, "verlies": 5, "voor": 32, "tegen": 38, "punten": 13 },
         { "ploeg": "Sporting Erma", "gespeeld": 8, "winst": 4, "gelijk": 0, "verlies": 4, "voor": 35, "tegen": 42, "punten": 12 },
         { "ploeg": "Moos Herk FC", "gespeeld": 9, "winst": 4, "gelijk": 0, "verlies": 5, "voor": 45, "tegen": 60, "punten": 12 },
@@ -70,7 +70,8 @@
         { "datum": "2026-12-18", "thuis": "De Wafels", "uit": "Sporting Erma", "score": [2, 8] },
         { "datum": "2026-12-19", "thuis": "Moos Herk FC", "uit": "Yung Boys Hasselt", "score": [7, 4] },
         { "datum": "2026-12-22", "thuis": "Atlético Spanza", "uit": "Los Diablos", "score": [9, 3] },
-        { "datum": "2026-12-26", "thuis": "Moos Herk FC", "uit": "FC Diepintglas", "score": [3, 8] }
+        { "datum": "2026-12-26", "thuis": "Moos Herk FC", "uit": "FC Diepintglas", "score": [3, 8] },
+        { "datum": "2026-12-28", "thuis": "FC Qui Est Là", "uit": "Pilzen United", "score": [3, 6] }
       ]
     },
     {
