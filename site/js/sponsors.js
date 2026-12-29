@@ -33,15 +33,14 @@ start(async D => {
   $('#plek').innerHTML = knoppen(Object.entries(PLEK).map(([k, v]) => [k, v[0]]), plek);
   const wit = beeld => { const f = Math.min(1, 1200 / Math.max(beeld.width, beeld.height)), c = document.createElement('canvas'); c.width = Math.max(1, beeld.width * f); c.height = Math.max(1, beeld.height * f); const X = c.getContext('2d'); X.drawImage(beeld, 0, 0, c.width, c.height); if ($('#wit').checked) { X.globalCompositeOperation = 'source-in'; X.fillStyle = '#f6f6f6'; X.fillRect(0, 0, c.width, c.height); } return c; };
   const teken = () => {
-    const [, soort, hoek, p] = PLEK[plek];
+    const [, soort, , p] = PLEK[plek];
     $('#prijs').innerHTML = `<span class="euro"><span aria-hidden="true">€</span><span class="cijfer" aria-hidden="true">${pakket(p).prijs}</span></span><span><strong>${p}</strong><br><span class="vh">${pakket(p).prijs} euro </span>per seizoen</span>`;
-    s?.zet({ soort, sponsor: { plek, tekst: tekst(), logo: logo && wit(logo) } });
-    s?.draai(hoek);
+    s?.zet({ soort, sponsor: { plek, tekst: tekst(), logo: logo && wit(logo), maat: $('#maat').value / 100 } });
   };
-  keuze($('#plek'), v => { plek = v; teken(); });
+  keuze($('#plek'), v => { plek = v; $('#maat').value = 100; teken(); s?.draai(PLEK[plek][2]); });
   bewaak(invoer, L, true);
   invoer.addEventListener('input', teken);
-  $('#wit').onchange = teken;
+  $('#wit').onchange = $('#maat').oninput = teken;
   $('#logo').onchange = e => {
     const f = e.target.files[0];
     if (!f) { logo = null; return teken(); }
@@ -57,7 +56,7 @@ start(async D => {
   new IntersectionObserver(([e], io) => {
     if (!e.isIntersecting) return;
     io.disconnect();
-    import('./shirt.js').then(async ({ shirt }) => { s = await shirt($('#shirt'), { donker: true, sponsor: { plek: 'borst', tekst: tekst(), logo: null } }); teken(); }).catch(console.error);
+    import('./shirt.js').then(async ({ shirt }) => { s = await shirt($('#shirt'), { donker: true, sponsor: { plek: 'borst', tekst: tekst(), logo: null } }); teken(); s.draai(PLEK[plek][2]); }).catch(console.error);
   }, { rootMargin: '600px' }).observe($('#passen'));
 
   for (const v of ['#zaak', '#naam']) bewaak($(v), L, true);

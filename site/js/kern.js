@@ -116,9 +116,9 @@ export const lzvLink = w => w.id ? `https://www.lzvcup.be/results/detail/${w.id}
 const SCHILD = 'M50 2C66 8 82 13 97 18C100 48 92 82 50 103C8 82 0 48 3 18C18 13 34 8 50 2Z';
 // Embleem van een ploeg. Zonder echt logo tonen we een neutraal schild met initialen.
 export function embleem(D, ploeg) {
-  if (ploeg === PLOEG) return `<img class="embleem" src="img/ploegen/moos-herk-fc.webp" width="360" height="360" alt="Embleem Moos Herk FC">`;
-  const logo = D.club.tegenstanders[ploeg]?.logo;
-  if (logo) return `<img class="embleem" src="${esc(logo)}" width="360" height="360" alt="Embleem ${esc(ploeg)}">`;
+  if (ploeg === PLOEG) return `<img class="embleem eigen" src="img/logo-zwart.webp" width="456" height="475" alt="Embleem Moos Herk FC">`;
+  const { logo, inkt } = D.club.tegenstanders[ploeg] ?? {};
+  if (logo) return `<img class="embleem ${esc(inkt)}" src="${esc(logo)}" width="360" height="360" alt="Embleem ${esc(ploeg)}">`;
   const letters = ploeg.replace(/^FC | FC.?$/g, '').split(' ').map(x => x[0]).join('').slice(0, 3).toUpperCase();
   return `<svg class="embleem leeg" viewBox="0 0 100 105" role="img" aria-label="${esc(ploeg)}, embleem niet beschikbaar"><path d="${SCHILD}"/><text x="50" y="62" text-anchor="middle">${esc(letters)}</text></svg>`;
 }
@@ -129,7 +129,7 @@ const MENU = [['index', 'Home'], ['ploeg', 'Ploeg'], ['wedstrijden', 'Wedstrijde
 export function kader() {
   const hier = document.body.dataset.pagina;
   const links = MENU.map(([p, t]) => `<a href="${p}.html"${p === hier ? ' aria-current="page"' : ''}>${t}</a>`).join('');
-  $('#kop').innerHTML = `<a class="merk" href="index.html"><img src="img/logo.webp" width="456" height="475" alt=""><span>Moos Herk FC</span></a>
+  $('#kop').innerHTML = `<a class="merk" href="index.html"><img src="img/logo-zwart.webp" width="456" height="475" alt=""><span>Moos Herk FC</span></a>
     <button type="button" id="menuknop" aria-expanded="false" aria-controls="menu" ><span>Menu</span><i></i><i></i></button>
     <nav id="menu" aria-label="Hoofdmenu">${links}<div class="acties"><a class="insta" href="https://www.instagram.com/moosherkfc/" aria-label="Moos Herk FC op Instagram">${INSTA}</a><a class="knop oranje" href="sponsors.html#contact">Sponsor worden</a></div></nav>`;
   const knop = $('#menuknop'), zet = open => { document.body.classList.toggle('menu-open', open); knop.setAttribute('aria-expanded', open); $('span', knop).textContent = open ? 'Sluit' : 'Menu'; };

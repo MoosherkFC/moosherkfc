@@ -86,11 +86,15 @@ Een woord bij `overal` telt ook midden in een ander woord, een woord bij `woord`
 - Fotogalerij: `fotos` in `club.json`. Bij `spelers` zet je wie erop staat, dan komt de foto ook op zijn spelerspagina.
 - Instagram: de zes nieuwste posts van @moosherkfc staan vanzelf op de homepage. Het account moet openbaar blijven.
 - Eigen nieuws: `news.json`. De drie nieuwste berichten staan naast de posts.
-- Tegenstander: `"tegenstanders": { "Los Diablos": { "logo": "img/ploegen/los-diablos.webp" } }` in `club.json`, vierkant en leesbaar op wit, oranje en zwart. Zonder logo staat er een schild met initialen.
+- Tegenstander: `"tegenstanders": { "Los Diablos": { "logo": "img/ploegen/los-diablos.webp", "inkt": "inkt-wit" } }` in `club.json`. Vierkant, op een doorzichtige achtergrond. `inkt` is `inkt-zwart` voor een zwart logo, `inkt-wit` voor een wit logo en leeg voor een logo met beide: zo keert de site het om waar het anders niet zichtbaar is. Zonder logo staat er een schild met initialen.
 
 ### Bewegende fotoband (`club.json`)
 
 De twee rijen foto's op de homepage staan bij `fotoband`: eerst de bovenste rij, dan de onderste. Elke foto heeft een grote (`foto`, 1200 x 800) en een kleine versie (`klein`, 600 x 400) in `site/img/band`. De alt-tekst beschrijft wat erop staat. Gebruik in elke rij minstens vier foto's.
+
+### Tijdlijn op de clubpagina (`club.json`)
+
+De jaren staan bij `tijdlijn` en schuiven om de zeven seconden vanzelf door. Begint er bij de LZV Cup een nieuw seizoen, dan komt dat jaartal er vanzelf bij met een korte tekst, tot je zelf een blok met dat jaar toevoegt.
 
 ### Draaiende kledij
 

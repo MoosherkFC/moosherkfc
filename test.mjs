@@ -14,6 +14,8 @@ const { club, players, matches, standings, sponsors, news } = data;
 const beelden = [...club.tijdlijn, ...club.shirts, ...club.fotos, ...club.fotoband.flat(), ...club.fotoband.flat().map(f => ({ foto: f.klein })), ...news, ...players].map(x => x.foto).concat(sponsors.sponsors.map(s => s.logo), Object.values(club.tegenstanders).map(t => t.logo), matches.seizoenen.flatMap(s => s.wedstrijden.flatMap(w => w.fotos))).filter(Boolean);
 for (const b of new Set(beelden)) await access(new URL(b, S)).catch(() => { throw new Error(`Beeld niet gevonden: site/${b}. Let op hoofdletters.`); });
 
+for (const [ploeg, t] of Object.entries(club.tegenstanders)) assert(['', 'inkt-zwart', 'inkt-wit', undefined].includes(t.inkt), `club.json, ${ploeg}: inkt is inkt-zwart, inkt-wit of leeg`);
+
 const namen = new Set(players.map(p => `${p.voornaam} ${p.achternaam}`));
 assert.equal(namen.size, players.length, 'players.json: dezelfde speler staat er twee keer in');
 for (const s of matches.seizoenen) for (const w of s.wedstrijden) {

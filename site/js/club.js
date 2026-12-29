@@ -3,10 +3,18 @@ import { $, $$, start, esc, route, venster, stil } from './kern.js';
 start(D => {
   const c = D.club;
   /* tijdlijn: een gewone scrollstrook, de jaartallen springen ernaartoe */
-  const lijn = $('#tijdlijn'), jaren = $('#jaren');
+  const lijn = $('#tijdlijn'), jaren = $('#jaren'), speel = $('#speel');
+  // een nieuw seizoen bij de LZV Cup krijgt vanzelf een jaartal, tot er een eigen verhaal in club.json staat
+  if (!c.tijdlijn.some(t => t.jaar === D.nu.seizoen)) c.tijdlijn.push({ jaar: D.nu.seizoen, titel: `Nieuw seizoen in ${D.nu.reeks}`, tekst: 'De kalender en de uitslagen staan bij Wedstrijden.', foto: 'img/ploeg.webp', alt: 'Ploegfoto van Moos Herk FC op het gras' });
   lijn.innerHTML = c.tijdlijn.map(t => `<li class="${/kampioen/.test(t.foto) ? 'kampioen' : ''}"><img src="${esc(t.foto)}" alt="${esc(t.alt)}" loading="lazy"><div><h3>${esc(t.titel)}</h3><p>${esc(t.tekst)}</p></div></li>`).join('');
   jaren.innerHTML = c.tijdlijn.map((t, i) => `<button type="button" value="${i}" aria-pressed="${!i}">${esc(t.jaar)}</button>`).join('');
-  jaren.onclick = e => { const b = e.target.closest('button'); if (b) lijn.scrollTo({ left: b.value * lijn.clientWidth, behavior: stil ? 'auto' : 'smooth' }); };
+  const naar = i => lijn.scrollTo({ left: i * lijn.clientWidth, behavior: stil ? 'auto' : 'smooth' });
+  const loop = aan => { jaren.classList.toggle('loopt', aan); speel.textContent = aan ? 'Pauzeer' : 'Speel af'; };
+  loop(!stil);
+  speel.onclick = () => loop(!jaren.classList.contains('loopt'));
+  jaren.onclick = e => { const b = e.target.closest('button'); if (b) { loop(false); naar(b.value); } };
+  jaren.onanimationend = e => naar((+e.target.value + 1) % c.tijdlijn.length);
+  for (const x of ['pointerdown', 'wheel', 'keydown']) lijn.addEventListener(x, () => loop(false), { passive: true });
   lijn.onscroll = () => { const i = Math.round(lijn.scrollLeft / lijn.clientWidth); $$('button', jaren).forEach((b, j) => b.setAttribute('aria-pressed', j === i)); };
 
   $('#naam-uitleg').textContent = c.naamUitleg;

@@ -76,7 +76,7 @@ select { appearance: none; padding-right: 40px; background: var(--wit) url("data
 /* ---------- menu ---------- */
 #kop { position: sticky; top: 0; z-index: 20; height: var(--kop); display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-inline: var(--rand); background: var(--wit); view-transition-name: kop; }
 .merk { white-space: nowrap; display: flex; align-items: center; gap: 12px; text-decoration: none; font: 600 22px/1 "Barlow Condensed", sans-serif; }
-.merk img { width: 50px; }
+.merk img { width: 54px; }
 #menu { display: flex; align-items: center; gap: clamp(14px, 1.9vw, 28px); font-size: 15px; font-weight: 500; }
 #menu > a { position: relative; padding: 12px 0; text-decoration: none; }
 #menu > a::after { content: ""; position: absolute; inset: auto 0 6px; height: 3px; background: linear-gradient(90deg, var(--oranje), var(--oranje)); transform: scaleX(0); transform-origin: left; transition: transform .2s; }
@@ -95,7 +95,7 @@ select { appearance: none; padding-right: 40px; background: var(--wit) url("data
 @media (max-width: 1080px) {
   :root { --kop: 64px; }
   #menuknop { display: flex; }
-  .merk { position: relative; z-index: 2; }
+  .merk { position: relative; z-index: 2; } .merk img { width: 48px; }
   #menu { position: fixed; inset: 0; height: 100dvh; padding: calc(var(--kop) + 20px) var(--rand) 28px; background: var(--wit); flex-direction: column; align-items: stretch; gap: 0; overflow-y: auto; visibility: hidden; transform: translateY(-16px); opacity: 0; transition: opacity .2s, transform .2s, visibility .2s; }
   .menu-open #menu { visibility: visible; transform: none; opacity: 1; }
   html:has(.menu-open) { overflow: hidden; }
@@ -124,6 +124,8 @@ select { appearance: none; padding-right: 40px; background: var(--wit) url("data
 .vak.drie-d { cursor: grab; touch-action: pan-y; }
 .vak.drie-d:active { cursor: grabbing; }
 .vak.drie-d > img { visibility: hidden; }
+.vak > .loep { position: absolute; pointer-events: none; } .vak > canvas.loep { inset: auto; border: 5px solid var(--wit); border-radius: 50%; } .vak > canvas.loep[hidden] { display: none; }
+.vak > svg.loep { inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--wit); stroke-width: 2.5; }
 .hero .vak { position: absolute; left: 50%; top: calc((var(--h) - var(--hs)) * .4); width: var(--hs); height: var(--hs); transform: translateX(-50%); }
 .hero .onder { position: absolute; inset: auto clamp(20px, 2.4vw, 44px) 26px; display: flex; justify-content: space-between; align-items: end; pointer-events: none; }
 .hero .onder > * { pointer-events: auto; }
@@ -159,7 +161,9 @@ select { appearance: none; padding-right: 40px; background: var(--wit) url("data
 .embleem { width: clamp(64px, 7.4vw, 104px); height: auto; }
 .embleem.leeg path { fill: none; stroke: currentColor; stroke-width: 3; }
 .embleem.leeg text { font: 600 32px "Barlow Condensed", sans-serif; fill: currentColor; }
-.oranje-vlak .embleem:not(.leeg), .zwart .embleem:not(.leeg) { filter: none; }
+/* elk logo in de inkt die op de ondergrond past, zonder achtergrond of rand */
+.zwart .inkt-zwart, .inkt-wit { filter: invert(1); } .zwart .inkt-wit, .oranje-vlak .inkt-wit { filter: none; }
+.oranje-vlak .eigen { filter: brightness(0); } .zwart .eigen { content: url(../img/logo-wit.webp); }
 .eind { --h: clamp(60px, 7.6vw, 116px); display: flex; gap: .4vw; }
 .gegevens { display: grid; gap: 2px; }
 .gegevens strong { font: 600 24px/1.15 "Barlow Condensed", sans-serif; }
@@ -184,9 +188,9 @@ select { appearance: none; padding-right: 40px; background: var(--wit) url("data
 .spoor { overflow: hidden; } .lus { display: flex; width: max-content; animation: lus 64s linear infinite; } .spoor + .spoor .lus { animation-duration: 82s; }
 .lus span { display: flex; } .lus img { height: clamp(190px, 23vw, 380px); width: auto; max-width: none; aspect-ratio: 1.5; margin-right: 8px; object-fit: cover; }
 .band.stop .lus { animation-play-state: paused; } @media (hover: hover) { .band:hover .lus { animation-play-state: paused; } }
-.band button { position: absolute; right: var(--rand); bottom: 24px; min-height: 44px; padding: 8px 16px; background: var(--wit); color: var(--zwart); font-weight: 600; font-size: 15px; }
+.band button, #speel { position: absolute; right: var(--rand); bottom: 24px; min-height: 44px; padding: 8px 16px; background: var(--wit); color: var(--zwart); font-weight: 600; font-size: 15px; }
 @keyframes lus { from { transform: translateX(-33.3333%); } to { transform: none; } }
-@media (prefers-reduced-motion: reduce) { .lus span, .band button { display: none; } .spoor { overflow-x: auto; } }
+@media (prefers-reduced-motion: reduce) { .lus span, .band button, #speel { display: none; } .spoor { overflow-x: auto; } }
 
 /* ---------- uitgelichte spelers ---------- */
 .licht-op { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
@@ -344,8 +348,12 @@ dialog .top { padding: 56px clamp(20px, 4vw, 48px) 36px; }
 .tijdlijn img { width: 100%; height: clamp(320px, 54vw, 700px); object-fit: cover; } .tijdlijn .kampioen img { object-fit: contain; background: #040405; }
 .tijdlijn div { padding: clamp(28px, 4vw, 64px) var(--rand) clamp(28px, 4vw, 64px) clamp(24px, 4vw, 64px); display: flex; flex-direction: column; justify-content: end; gap: 18px; }
 .tijdlijn h3 { font-size: clamp(32px, 3.8vw, 54px); }
-.jaren { display: grid; grid-template-columns: repeat(4, 1fr); padding-inline: var(--rand); background: var(--zwart); color: var(--wit); }
+.jaren { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding-inline: var(--rand); background: var(--zwart); color: var(--wit); }
 .jaren button { padding: 18px 0 22px; text-align: left; font: 600 clamp(20px, 2.4vw, 34px)/1 "Barlow Condensed", sans-serif; border-top: 6px solid #444; } .jaren button[aria-pressed=true] { border-color: var(--oranje); }
+/* loopt vanzelf: de streep boven het jaar vult zich, daarna komt het volgende */
+.jaren.loopt button[aria-pressed=true] { border-color: #444; position: relative; } .jaren.loopt button[aria-pressed=true]::before { content: ''; position: absolute; left: 0; top: -6px; width: 100%; height: 6px; background: var(--oranje); transform-origin: left; animation: jaar 7s linear; }
+@keyframes jaar { from { transform: scaleX(0); } }
+section:has(> .tijdlijn) { position: relative; } #speel { top: 96px; bottom: auto; }
 @media (max-width: 860px) { .tijdlijn li { grid-template-columns: 1fr; align-content: start; } .tijdlijn img { height: 72vw; } .tijdlijn div { padding: 28px 20px 40px; justify-content: start; } }
 .kampioenfoto { background: #040405; } .kampioenfoto img { width: min(100%, 1180px, 128svh); margin-inline: auto; } @media (min-width: 900px) { .kampioenfoto img { -webkit-mask: linear-gradient(90deg, transparent, #000 10% 90%, transparent); mask: linear-gradient(90deg, transparent, #000 10% 90%, transparent); } }
 .kast { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2px; } .kast article { padding: clamp(24px, 3vw, 44px); background: var(--grijs); display: grid; gap: 24px; align-content: space-between; min-height: 380px; } .kast article:first-child { background: var(--oranje); color: var(--zwart); --zacht: #111; } .kast .cijfer { --h: clamp(150px, 17vw, 250px); }
@@ -364,6 +372,7 @@ dialog .top { padding: 56px clamp(20px, 4vw, 48px) 36px; }
 .formulier { display: grid; gap: 20px; } .formulier .rij { align-items: center; }
 @media (max-width: 1000px) { .pakketten { grid-template-columns: 1fr 1fr; } } @media (max-width: 860px) { .sponsor, .passer { grid-template-columns: 1fr; } } @media (max-width: 560px) { .pakketten { grid-template-columns: 1fr; } }
 input[type=file] { font-size: 15px; max-width: 100%; } input[type=file]::file-selector-button { font: 600 15px Barlow, sans-serif; min-height: 44px; padding: 8px 16px; margin-right: 12px; border: 0; background: var(--wit); color: var(--zwart); cursor: pointer; }
+input[type=range] { min-height: 44px; accent-color: var(--oranje); }
 .vink { display: flex; gap: 10px; align-items: center; min-height: 44px; } .vink input { width: 20px; height: 20px; accent-color: var(--oranje); }
 
 /* ---------- deelbeelden ---------- */

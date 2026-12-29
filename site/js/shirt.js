@@ -9,7 +9,7 @@ const KIT = {
   keeper: { inkt: '#0e0e10', boord: 0xf67c08, binnen: 0xb85a08 },
 };
 // beeldvulling per kledingstuk: [hoogte, breedte, kijkpunt, dikte van de boord]
-const KADER = { shirt: [1880, 1640, 0], trui: [1840, 1360, -30, 7], broek: [1800, 1460, 0, 5] };
+const KADER = { shirt: [1880, 1640, 0], trui: [1840, 1360, -30, 7], broek: [1840, 1760, -40, 5] };
 const Q = 2048 / 1760;
 // een smartphone krijgt kleinere beelden van de stof
 const MAP = innerWidth <= 860 ? 'img/kledij/klein/' : 'img/kledij/';
@@ -21,8 +21,9 @@ const woord = (X, t, x, y, h, max, hoek = 0) => {
   X.setTransform(1, 0, 0, 1, x, y); X.rotate(hoek);
   X.textAlign = 'center'; X.textBaseline = 'middle';
   X.font = `600 ${h}px "Barlow Condensed","Arial Narrow",sans-serif`;
-  const f = Math.min(1, max / X.measureText(t).width);
+  const b = X.measureText(t).width, f = Math.min(1, max / b);
   X.scale(f, f); X.fillText(t, 0, 0); X.setTransform(1, 0, 0, 1, 0, 0);
+  return b * f;
 };
 const rug = (X, { nr, achternaam }) => {
   X.textAlign = 'center'; X.textBaseline = 'alphabetic';
@@ -35,26 +36,31 @@ const rug = (X, { nr, achternaam }) => {
   for (const d of c) { X.setTransform(Q * z, 0, 0, Q * z, 1024 + x * Q * z, 492 * Q); X.fill(new Path2D(d[1]), 'evenodd'); x += d[0] + gat; }
   X.setTransform(1, 0, 0, 1, 0, 0);
 };
-// Plaats van een sponsor op de stof: [midden x, midden y, letterhoogte, breedte, logohoogte, hoek]
-const PLEK = { borst: [1024, 850, 176, 760, 270, 0], rug: [1024, 1500, 170, 700, 360, 0], mouw: [1652, 664, 72, 200, 150, -.75], trui: [1024, 540, 170, 760, 260, 0], broek: [600, 1690, 130, 440, 200, 0] };
+// Plaats van een sponsor op de stof: [midden x, midden y, letterhoogte, breedte, logohoogte, hoek, speelruimte links, boven, rechts, onder]
+const PLEK = { borst: [1024, 850, 176, 760, 270, 0, 560, 560, 1490, 1650], rug: [1024, 1500, 170, 700, 360, 0, 560, 420, 1490, 1700], mouw: [1652, 664, 72, 200, 150, -.75, 1540, 540, 1780, 790], trui: [1024, 540, 170, 760, 260, 0, 560, 330, 1490, 1650], broek: [560, 1500, 120, 440, 200, 0, 180, 420, 1870, 1590] };
+// hier is de opdruk klein: we tonen er een vergrootglas bij, op deze hoogte
+const LOEP = { mouw: .74, broek: .31 };
 const ACHTERAAN = ['rug', 'trui', 'broek'];
-const sponsor = (X, { plek, tekst, logo }) => {
-  const [x, y, h, max, hoogte, hoek] = PLEK[plek];
-  if (!logo) return woord(X, tekst, x, y, h, max, hoek);
-  const f = Math.min(max / logo.width, hoogte / logo.height);
+// drukt de sponsor en geeft terug waar hij staat: [midden x, midden y, breedte, hoogte, hoek]
+const sponsor = (X, { plek, tekst, logo, maat = 1 }, [dx, dy]) => {
+  const [x0, y0, h, max, hoogte, hoek] = PLEK[plek], x = x0 + dx, y = y0 + dy;
+  if (!logo) return [x, y, woord(X, tekst, x, y, h * maat, max * maat, hoek), h * maat, hoek];
+  const f = Math.min(max / logo.width, hoogte / logo.height) * maat;
   X.setTransform(1, 0, 0, 1, x, y); X.rotate(hoek);
   X.drawImage(logo, -logo.width * f / 2, -logo.height * f / 2, logo.width * f, logo.height * f);
   X.setTransform(1, 0, 0, 1, 0, 0);
+  return [x, y, logo.width * f, logo.height * f, hoek];
 };
 
 /* ---------- model ---------- */
 // Het model is klein opgeslagen: punten als verschil met het vorige punt (in tienden), driehoeken als afstand tot het hoogste punt tot dan
 const pakUit = m => {
   for (const k of ['voor', 'achter']) {
-    const { p, i } = m[k];
+    const { p, i, uv } = m[k];
     for (let j = 3; j < p.length; j++) p[j] += p[j - 3];
+    for (let j = 2; j < uv?.length; j++) uv[j] += uv[j - 2];
     let hoogste = 0;
-    m[k] = { p: p.map(v => v / 10), i: i.map(x => { const v = hoogste - x; if (!x) hoogste++; return v; }) };
+    m[k] = { uv, p: p.map(v => v / 10), i: i.map(x => { const v = hoogste - x; if (!x) hoogste++; return v; }) };
   }
   return m;
 };
@@ -90,7 +96,7 @@ export async function shirt(vak, start = {}) {
   };
   const bouw = async soort => {
     const D = await haalModel(soort), G = new T.Group;
-    const panden = ['voor', 'achter'].map((n, k) => { const p = D[n].p, uv = []; for (let i = 0; i < p.length; i += 3) uv.push(((k ? -p[i] : p[i]) + 880) / 1760, 1 - (860 - p[i + 1]) / 1760); return geo(p, D[n].i, uv); });
+    const panden = ['voor', 'achter'].map((n, k) => { const p = D[n].p, uv = D[n].uv?.map((v, j) => j % 2 ? 1 - v / 1760 : v / 1760) ?? []; if (!uv.length) for (let i = 0; i < p.length; i += 3) uv.push(((k ? -p[i] : p[i]) + 880) / 1760, 1 - (860 - p[i + 1]) / 1760); return geo(p, D[n].i, uv); });
     naad(panden);
     panden.forEach((g, k) => G.add(new T.Mesh(g, stof[k]), new T.Mesh(g, binnen[k])));
     const punten = Array.from({ length: D.kraag.length / 3 }, (_, i) => new T.Vector3(...D.kraag.slice(i * 3, i * 3 + 3)));
@@ -105,9 +111,14 @@ export async function shirt(vak, start = {}) {
 
   /* ---------- stof bedrukken ---------- */
   const haalStof = ({ soort, kit, speler }) => { const n = soort === 'shirt' ? kit : soort; return Promise.all([beeld(n + '-voor'), beeld(n + '-achter'), speler && soort === 'shirt' ? beeld(kit + '-plooi') : null]); };
-  const druk = ([v, a, plooi]) => {
+  let bedrukt, druksel = null, vuil = false;
+  const schuif = {}; // hoe ver de bezoeker zijn logo verplaatste, per plaats
+  // alleen: bij het slepen verandert enkel het pand met het logo
+  const druk = (s, alleen) => {
+    const [v, a, plooi] = bedrukt = s; vuil = false; druksel = null;
     const { kit, soort, speler, sponsor: sp } = st, k = KIT[kit], F = voor.X, A = achter.X;
-    F.drawImage(v, 0, 0, 2048, 2048); A.drawImage(a, 0, 0, 2048, 2048);
+    const doe = [0, 1].map(k => !alleen || pand() === k);
+    if (doe[0]) F.drawImage(v, 0, 0, 2048, 2048); if (doe[1]) A.drawImage(a, 0, 0, 2048, 2048);
     // een plaats leegmaken: een effen stuk stof van de rug eroverheen, met zachte randen zodat je de lap niet ziet
     const m = a.width / 2048, leeg = (X, van, naar, h, rand) => {
       const x = 630, b = 788;
@@ -117,7 +128,13 @@ export async function shirt(vak, start = {}) {
       for (const [g, r] of [[inkt.createLinearGradient(x, 0, x + b, 0), 60 / b], [inkt.createLinearGradient(0, naar, 0, naar + h), rand / h]]) { g.addColorStop(0, '#0000'); g.addColorStop(r, '#000'); g.addColorStop(1 - r, '#000'); g.addColorStop(1, '#0000'); inkt.fillStyle = g; inkt.fillRect(x, naar, b, h); }
       X.drawImage(inkt.canvas, 0, 0);
     };
-    if (soort === 'shirt' && sp?.plek === 'borst') leeg(F, 690, 688, 328, 22);
+    if (soort === 'shirt' && sp?.plek === 'borst') {
+      // eerst de huidige sponsor weg en de strepen doorgetrokken, dan de ruimte vrijmaken waar het nieuwe logo komt
+      const q = v.width / 2048, h = 328 * Math.min(1.5, Math.max(.6, sp.maat ?? 1));
+      leeg(F, 690, 688, 328, 22);
+      F.drawImage(v, 930 * q, 1030 * q, 190 * q, 350 * q, 930, 676, 190, 350);
+      leeg(F, 690, 852 + (schuif.borst?.[1] ?? 0) - h / 2, h, 22);
+    }
     if (soort === 'shirt' && sp?.plek === 'rug') leeg(A, 780, 1270, 478, 40);
     if (speler && soort === 'shirt') {
       inkt.globalCompositeOperation = 'source-over'; inkt.clearRect(0, 0, 2048, 2048); inkt.fillStyle = k.inkt; rug(inkt, speler);
@@ -125,16 +142,80 @@ export async function shirt(vak, start = {}) {
       inkt.globalCompositeOperation = 'source-atop'; inkt.drawImage(plooi, 0, 0, 2048, 2048);
       A.globalAlpha = .97; A.drawImage(inkt.canvas, 0, 0); A.globalAlpha = 1;
     }
-    if (sp) { const X = ACHTERAAN.includes(sp.plek) ? A : F; X.fillStyle = k.inkt; sponsor(X, sp); }
-    voor.t.needsUpdate = achter.t.needsUpdate = true;
+    if (sp) { const X = ACHTERAAN.includes(sp.plek) ? A : F; X.fillStyle = k.inkt; druksel = sponsor(X, sp, schuif[sp.plek] ?? [0, 0]); zoekAnker(); }
+    if (doe[0]) voor.t.needsUpdate = true; if (doe[1]) achter.t.needsUpdate = true;
     binnen[0].color.set(k.binnen); boord.color.set(k.boord);
   };
 
+  /* ---------- logo verplaatsen en vergrootglas ---------- */
+  const pand = () => ACHTERAAN.includes(st.sponsor.plek) ? 1 : 0;
+  let anker = null; // het midden van het logo als punt op het model
+  const zoekAnker = () => {
+    const net = nu.children[pand() * 2], { position: p, normal: n, uv } = net.geometry.attributes, ix = net.geometry.index.array, u = druksel[0] / 2048, v = 1 - druksel[1] / 2048;
+    anker = null;
+    for (let i = 0; i < ix.length; i += 3) {
+      const [a, b, c] = [ix[i], ix[i + 1], ix[i + 2]], x = uv.getX(c), y = uv.getY(c), ax = uv.getX(a) - x, ay = uv.getY(a) - y, bx = uv.getX(b) - x, by = uv.getY(b) - y, d = ax * by - ay * bx;
+      const s = ((u - x) * by - (v - y) * bx) / d, t = ((v - y) * ax - (u - x) * ay) / d;
+      if (s < 0 || t < 0 || s + t > 1) continue;
+      const mix = A => new T.Vector3().addScaledVector(new T.Vector3().fromBufferAttribute(A, a), s).addScaledVector(new T.Vector3().fromBufferAttribute(A, b), t).addScaledVector(new T.Vector3().fromBufferAttribute(A, c), 1 - s - t);
+      anker = { net, p: mix(p), n: mix(n) }; return;
+    }
+  };
+  const straal = new T.Raycaster;
+  // punt van het patroon onder de vinger, of niets als daar geen stof van dit pand is
+  const opStof = e => {
+    const r = R.domElement.getBoundingClientRect();
+    straal.setFromCamera(new T.Vector2((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2), C);
+    const h = straal.intersectObject(nu)[0];
+    return h?.object.material === stof[pand()] ? [h.uv.x * 2048, (1 - h.uv.y) * 2048] : null;
+  };
+  const opLogo = e => {
+    const p = st.sponsor && druksel && opStof(e); if (!p) return null;
+    const [x, y, b, h, hoek] = druksel, dx = p[0] - x, dy = p[1] - y, c = Math.cos(hoek), s = Math.sin(hoek);
+    return Math.abs(dx * c + dy * s) < b / 2 + 40 && Math.abs(dy * c - dx * s) < h / 2 + 40 ? [dx, dy] : null;
+  };
+  const verplaats = (x, y) => {
+    const [x0, y0, , , , , l, b, r, o] = PLEK[st.sponsor.plek];
+    schuif[st.sponsor.plek] = [Math.min(r, Math.max(l, x)) - x0, Math.min(o, Math.max(b, y)) - y0];
+    vuil = true; aan();
+  };
+
+  const loep = document.createElement('canvas'), lijnen = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  loep.className = 'loep'; loep.hidden = true; lijnen.setAttribute('class', 'loep'); lijnen.setAttribute('aria-hidden', 'true');
+  const metLoep = () => LOEP[st.sponsor?.plek];
+  // het kledingstuk schuift opzij, zodat het vergrootglas ernaast past
+  const opzij = () => { const w = vak.clientWidth, h = vak.clientHeight; if (metLoep()) C.setViewOffset(w, h, w * .17, 0, w, h); else C.clearViewOffset(); };
+  const tekenLoep = () => {
+    opzij();
+    const w = vak.clientWidth, h = vak.clientHeight;
+    let toon = metLoep() && anker;
+    if (toon) {
+      nu.updateMatrixWorld();
+      const p = anker.net.localToWorld(anker.p.clone()), afstand = C.position.distanceTo(p);
+      toon = anker.n.clone().transformDirection(anker.net.matrixWorld).dot(C.position.clone().sub(p)) > .12 * afstand;
+      if (toon) {
+        const groot = Math.min(w * .27, h * .3), r = Math.min(groot * .62, Math.max(druksel[2], druksel[3]) * .6 * 1760 / 2048 * h / (2 * afstand * Math.tan(12 * Math.PI / 180)));
+        p.project(C);
+        const x = (p.x + 1) / 2 * w, y = (1 - p.y) / 2 * h, X = w - groot - 6, Y = h * metLoep(), pr = R.getPixelRatio(), d = Math.round(2 * groot * pr);
+        // zelfde camera, kleiner stukje: zo toont het glas echt wat eronder zit
+        C.setViewOffset(w, h, w * .17 + x - r, y - r, 2 * r, 2 * r);
+        R.setViewport(0, 0, 2 * groot, 2 * groot); R.render(S, C); R.setViewport(0, 0, w, h);
+        if (loep.width !== d) loep.width = loep.height = d;
+        const L = loep.getContext('2d'); L.fillStyle = '#242424'; L.fillRect(0, 0, d, d); L.drawImage(R.domElement, 0, R.domElement.height - d, d, d, 0, 0, d, d);
+        loep.style.cssText = `width:${2 * groot}px;height:${2 * groot}px;left:${X - groot}px;top:${Y - groot}px`;
+        const a = Math.atan2(Y - y, X - x), q = Math.acos((r - groot) / Math.hypot(X - x, Y - y)), lijn = t => `M${x + r * Math.cos(t)} ${y + r * Math.sin(t)}L${X + groot * Math.cos(t)} ${Y + groot * Math.sin(t)}`;
+        lijnen.innerHTML = `<circle cx="${x}" cy="${y}" r="${r}"/>${q ? `<path d="${lijn(a + q)}${lijn(a - q)}"/>` : ''}`;
+        opzij();
+      }
+    }
+    loep.hidden = !toon; lijnen.style.display = toon ? '' : 'none';
+  };
+
   /* ---------- bewegen ---------- */
-  let nu = null, hoek = st.hoek ?? 0, doel = null, snel = 6, sleep = null, raf = 0, vorig = 0, zicht = true, kx = 0, ky = 0, tx = 0, ty = 0;
-  const teken = () => { zacht.intensity = st.donker ? 2.9 : 2.05; nu.rotation.set(ky, hoek + kx, 0); R.render(S, C); };
+  let nu = null, hoek = st.hoek ?? 0, doel = null, snel = 6, sleep = null, greep = null, raf = 0, vorig = 0, zicht = true, kx = 0, ky = 0, tx = 0, ty = 0;
+  const teken = () => { zacht.intensity = st.donker ? 2.9 : 2.05; nu.rotation.set(ky, hoek + kx, 0); tekenLoep(); R.render(S, C); };
   const stap = t => {
-    raf = 0; const dt = Math.min(.05, (t - vorig) / 1000 || 0); vorig = t;
+    raf = 0; if (vuil) druk(bedrukt, true); const dt = Math.min(.05, (t - vorig) / 1000 || 0); vorig = t;
     if (!sleep && doel != null) { hoek = stil ? doel : hoek + (doel - hoek) * Math.min(1, dt * snel); if (Math.abs(doel - hoek) < .002) { hoek = doel; doel = null; } }
     kx += (tx - kx) * Math.min(1, dt * 5); ky += (ty - ky) * Math.min(1, dt * 5);
     teken();
@@ -143,28 +224,34 @@ export async function shirt(vak, start = {}) {
   const aan = () => { raf ||= requestAnimationFrame(stap); };
   const naar = (h, s = 6) => { snel = s; doel = h; aan(); };
   const kort = h => h + Math.round((hoek - h) / (2 * Math.PI)) * 2 * Math.PI;
-  const maat = () => { const w = vak.clientWidth, h = vak.clientHeight; if (!w || !h) return; const [H0, B0, y] = KADER[st.soort]; R.setPixelRatio(Math.min(2, devicePixelRatio)); R.setSize(w, h, false); C.aspect = w / h; C.position.set(0, 120, Math.max(H0, B0 / C.aspect) / 2 / Math.tan(12 * Math.PI / 180) + 250); C.lookAt(0, y, 0); C.updateProjectionMatrix(); teken(); };
+  const maat = () => { const w = vak.clientWidth, h = vak.clientHeight; if (!w || !h) return; const [H0, breed, y] = KADER[st.soort], B0 = breed * (metLoep() ? 1.42 : 1); R.setPixelRatio(Math.min(2, devicePixelRatio)); R.setSize(w, h, false); C.aspect = w / h; C.position.set(0, 120, Math.max(H0, B0 / C.aspect) / 2 / Math.tan(12 * Math.PI / 180) + 250); C.lookAt(0, y, 0); C.updateProjectionMatrix(); teken(); };
 
   let beurt = 0;
   const zet = async nieuw => {
-    st = { ...st, ...nieuw };
+    const glas = metLoep(); st = { ...st, ...nieuw };
     const b = ++beurt, [G, s] = await Promise.all([groep(st.soort), haalStof(st)]);
     if (b !== beurt) return;
     const ander = nu !== G;
     if (nu) nu.visible = false;
     nu = G; G.visible = true;
-    druk(s); if (ander) maat(); else aan();
+    druk(s); if (ander || glas !== metLoep()) maat(); else aan();
   };
   await zet({});
   const canvas = R.domElement; canvas.setAttribute('role', 'img'); canvas.setAttribute('aria-label', $label(st));
   maat();
-  vak.append(canvas); vak.classList.add('drie-d');
+  vak.append(canvas, lijnen, loep); vak.classList.add('drie-d');
   new ResizeObserver(maat).observe(vak);
   new IntersectionObserver(([e]) => { zicht = e.isIntersecting; if (zicht) aan(); }).observe(vak);
 
-  vak.addEventListener('pointerdown', e => { sleep = { x: e.clientX, hoek }; doel = null; vak.setPointerCapture(e.pointerId); aan(); });
-  vak.addEventListener('pointermove', e => { if (sleep) { hoek = sleep.hoek + (e.clientX - sleep.x) * .0095; aan(); } });
-  for (const x of ['pointerup', 'pointercancel']) vak.addEventListener(x, () => { sleep = null; });
+  if (st.sponsor) {
+    canvas.tabIndex = 0;
+    canvas.addEventListener('keydown', e => { const p = { ArrowLeft: [-24, 0], ArrowRight: [24, 0], ArrowUp: [0, -24], ArrowDown: [0, 24] }[e.key]; if (p && druksel) { e.preventDefault(); verplaats(druksel[0] + p[0], druksel[1] + p[1]); } });
+    // anders scrolt de pagina mee terwijl je het logo versleept
+    vak.addEventListener('touchstart', e => { if (opLogo(e.touches[0])) e.preventDefault(); }, { passive: false });
+  }
+  vak.addEventListener('pointerdown', e => { greep = opLogo(e); if (greep) { doel = null; vak.setPointerCapture(e.pointerId); return; } sleep = { x: e.clientX, hoek }; doel = null; vak.setPointerCapture(e.pointerId); aan(); });
+  vak.addEventListener('pointermove', e => { if (greep) { const p = opStof(e); if (p) verplaats(p[0] - greep[0], p[1] - greep[1]); return; } if (!sleep && st.sponsor && e.pointerType === 'mouse') vak.style.cursor = opLogo(e) ? 'move' : ''; if (sleep) { hoek = sleep.hoek + (e.clientX - sleep.x) * .0095; aan(); } });
+  for (const x of ['pointerup', 'pointercancel']) vak.addEventListener(x, () => { sleep = greep = null; });
 
   return {
     zet: async o => { await zet(o); canvas.setAttribute('aria-label', $label(st)); },
@@ -174,4 +261,5 @@ export async function shirt(vak, start = {}) {
     kantel: (x, y) => { if (!stil) { tx = x; ty = y; aan(); } },
   };
 }
-const $label = s => s.soort === 'trui' ? 'Opwarmtrui van Moos Herk FC' : s.soort === 'broek' ? 'Broekje van Moos Herk FC' : `${{ thuis: 'Thuisshirt', uit: 'Uitshirt', keeper: 'Keepershirt' }[s.kit]} van Moos Herk FC${s.speler ? `, bedrukt met ${s.speler.achternaam} ${s.speler.nr}` : ''}`;
+const $label = s => (s.sponsor ? 'Verplaats het logo met de pijltjestoetsen. ' : '') + $naam(s);
+const $naam = s => s.soort === 'trui' ? 'Opwarmtrui van Moos Herk FC' : s.soort === 'broek' ? 'Broekje van Moos Herk FC' : `${{ thuis: 'Thuisshirt', uit: 'Uitshirt', keeper: 'Keepershirt' }[s.kit]} van Moos Herk FC${s.speler ? `, bedrukt met ${s.speler.achternaam} ${s.speler.nr}` : ''}`;
