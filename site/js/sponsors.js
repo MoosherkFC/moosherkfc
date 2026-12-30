@@ -21,7 +21,7 @@ function bewaak(veld, L, wissen) {
 start(async D => {
   const L = await haal('scheldwoorden');
   const S = D.sponsors, pakket = n => S.pakketten.find(p => p.naam === n);
-  $('#onze').innerHTML = S.sponsors.map(s => `<article class="sponsor"><img src="${esc(s.logo)}" width="${s.breedte}" height="${s.hoogte}" loading="lazy" alt="Logo ${esc(s.naam)}"><div><h2 style="font-size:clamp(32px,3.6vw,48px)">${esc(s.naam)}</h2><p>${esc(s.tekst)}</p><p class="klein">${esc(s.plaats)}</p><a class="meer" href="${esc(s.link)}">${esc(s.linktekst)}</a></div></article>`).join('');
+  $('#onze').innerHTML = S.sponsors.map(s => `<article class="sponsor"><img src="${esc(s.logo)}" width="${s.breedte}" height="${s.hoogte}" style="width:min(100%,${Math.round(220 * s.breedte / s.hoogte)}px)" loading="lazy" alt="Logo ${esc(s.naam)}"><div><h2 style="font-size:clamp(32px,3.6vw,48px)">${esc(s.naam)}</h2><p>${esc(s.tekst)}</p><p class="klein">${esc(s.plaats)}</p><a class="meer" href="${esc(s.link)}">${esc(s.linktekst)}</a></div></article>`).join('');
   $('#bereik').innerHTML = S.bereik.map(b => `<div style="display:flex;flex-direction:column"><dt style="order:2;margin-top:16px;font-weight:500">${esc(b.tekst)}</dt><dd class="groot" style="font-size:clamp(64px,8vw,116px)">${esc(b.cijfer)}</dd></div>`).join('');
   $('#voorwaarden').textContent = S.voorwaarden;
   $('#pakketlijst').innerHTML = S.pakketten.map(p => `<article><h3>${esc(p.naam)}</h3><div class="euro"><span aria-hidden="true">€</span><span class="cijfer" aria-hidden="true">${p.prijs}</span><span class="vh">${p.prijs} euro per seizoen</span></div><ul>${p.voordelen.map(v => `<li>${esc(v)}</li>`).join('')}</ul><button type="button" class="knop" value="${esc(p.naam)}">Kies ${esc(p.naam)}</button></article>`).join('');

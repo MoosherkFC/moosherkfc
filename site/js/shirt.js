@@ -212,14 +212,20 @@ export async function shirt(vak, start = {}) {
   };
 
   /* ---------- bewegen ---------- */
-  let nu = null, hoek = st.hoek ?? 0, doel = null, snel = 6, sleep = null, greep = null, raf = 0, vorig = 0, zicht = true, kx = 0, ky = 0, tx = 0, ty = 0;
+  let nu = null, hoek = st.hoek ?? 0, doel = null, snel = 6, vaart = 0, sleep = null, greep = null, raf = 0, vorig = 0, zicht = true, kx = 0, ky = 0, tx = 0, ty = 0;
   const teken = () => { zacht.intensity = st.donker ? 2.9 : 2.05; nu.rotation.set(ky, hoek + kx, 0); tekenLoep(); R.render(S, C); };
   const stap = t => {
     raf = 0; if (vuil) druk(bedrukt, true); const dt = Math.min(.05, (t - vorig) / 1000 || 0); vorig = t;
-    if (!sleep && doel != null) { hoek = stil ? doel : hoek + (doel - hoek) * Math.min(1, dt * snel); if (Math.abs(doel - hoek) < .002) { hoek = doel; doel = null; } }
+    if (stil) { hoek = doel ?? hoek; doel = null; vaart = 0; }
+    else if (!sleep) {
+      // met een doel trekt een veer zonder doorslag, zonder doel draait het shirt uit op de snelheid van je vinger
+      if (doel != null) vaart += ((doel - hoek) * (snel * 1.5) ** 2 - vaart * snel * 3) * dt; else vaart *= Math.exp(-dt * 2.6);
+      hoek += vaart * dt;
+      if (Math.abs(vaart) < .01 && (doel == null || Math.abs(doel - hoek) < .002)) { hoek = doel ?? hoek; doel = null; vaart = 0; }
+    }
     kx += (tx - kx) * Math.min(1, dt * 5); ky += (ty - ky) * Math.min(1, dt * 5);
     teken();
-    if (zicht && (sleep || doel != null || Math.abs(tx - kx) + Math.abs(ty - ky) > .002)) aan();
+    if (zicht && (sleep || vaart || doel != null || Math.abs(tx - kx) + Math.abs(ty - ky) > .002)) aan();
   };
   const aan = () => { raf ||= requestAnimationFrame(stap); };
   const naar = (h, s = 6) => { snel = s; doel = h; aan(); };
@@ -249,9 +255,9 @@ export async function shirt(vak, start = {}) {
     // anders scrolt de pagina mee terwijl je het logo versleept
     vak.addEventListener('touchstart', e => { if (opLogo(e.touches[0])) e.preventDefault(); }, { passive: false });
   }
-  vak.addEventListener('pointerdown', e => { greep = opLogo(e); if (greep) { doel = null; vak.setPointerCapture(e.pointerId); return; } sleep = { x: e.clientX, hoek }; doel = null; vak.setPointerCapture(e.pointerId); aan(); });
-  vak.addEventListener('pointermove', e => { if (greep) { const p = opStof(e); if (p) verplaats(p[0] - greep[0], p[1] - greep[1]); return; } if (!sleep && st.sponsor && e.pointerType === 'mouse') vak.style.cursor = opLogo(e) ? 'move' : ''; if (sleep) { hoek = sleep.hoek + (e.clientX - sleep.x) * .0095; aan(); } });
-  for (const x of ['pointerup', 'pointercancel']) vak.addEventListener(x, () => { sleep = greep = null; });
+  vak.addEventListener('pointerdown', e => { greep = opLogo(e); if (greep) { doel = null; vak.setPointerCapture(e.pointerId); return; } sleep = { x: e.clientX, hoek, t: e.timeStamp }; doel = null; vaart = 0; vak.setPointerCapture(e.pointerId); aan(); });
+  vak.addEventListener('pointermove', e => { if (greep) { const p = opStof(e); if (p) verplaats(p[0] - greep[0], p[1] - greep[1]); return; } if (!sleep && st.sponsor && e.pointerType === 'mouse') vak.style.cursor = opLogo(e) ? 'move' : ''; if (sleep) { const h = sleep.hoek + (e.clientX - sleep.x) * .0095, dt = Math.max(1, e.timeStamp - sleep.t) / 1000; vaart = .5 * vaart + .5 * (h - hoek) / dt; sleep.t = e.timeStamp; hoek = h; aan(); } });
+  for (const x of ['pointerup', 'pointercancel']) vak.addEventListener(x, e => { if (sleep && e.timeStamp - sleep.t > 80) vaart = 0; vaart = Math.max(-14, Math.min(14, vaart)); sleep = greep = null; aan(); });
 
   return {
     zet: async o => { await zet(o); canvas.setAttribute('aria-label', $label(st)); },
